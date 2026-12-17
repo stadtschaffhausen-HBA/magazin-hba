@@ -229,6 +229,10 @@ textarea.code{width:100%;height:180px;font:12px/1.4 monospace;border:1px solid #
 .al.wrap2{flex-wrap:wrap}.al.wrap2 .two2{width:100%;padding-left:52px}
 .em{width:42px;height:42px;border-radius:10px;background:#F2F2F2;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;overflow:hidden}
 .em img{width:100%;height:100%;object-fit:cover}
+.em img.pb{object-fit:contain;background:#fff}
+/* Produktbild aus dem Access-Artikelstamm */
+.pbild{height:170px;border-radius:10px;background:#fff;border:1px solid #e4e4e4;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.pbild img{max-width:100%;max-height:100%;object-fit:contain}
 .em.av{background:var(--k);color:var(--y);font-weight:bold;font-size:14px}
 .al .n{flex:1;min-width:0}.al .n b{display:block;font-size:15px;line-height:1.25}.al .n small{display:block;color:var(--g);font-size:12px}
 .stp{display:flex;align-items:center;gap:4px;flex:none}
@@ -402,6 +406,8 @@ function liveStarten(){
   .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},async()=>{await benutzerLaden();liveRender()}).subscribe();
 }
 const art=nr=>S.articles.find(a=>a.nr==nr);
+// Bild für Listen: Produktbild aus Access (Ordner bilder/), sonst Lagerplatz-Foto, sonst Emoji
+const artBild=a=>!a?'📦':a.bild?`<img class="pb" src="bilder/${encodeURIComponent(a.bild)}" alt="" loading="lazy">`:a.foto?`<img src="${a.foto}" alt="">`:a.emo;
 const ortTeile=o=>(o||'').split('|').filter(Boolean);
 const ortKurz=o=>{const t=ortTeile(o);return t.length?t[0].replace('Magazin ','M').replace('Aussenlager','AL')+'›'+t.slice(1).join('›'):'–'};
 const me=()=>S.users.find(u=>u.id===S.me)||(S.me?{id:S.me,name:'…',rolle:'mag'}:null);
@@ -727,7 +733,7 @@ function artListe(mode){
  const st=(nr,f,v)=>v?`<span class="stp"><button data-qty="${nr}" data-f="${f}" data-d="-1" data-mode="${mode}" aria-label="weniger">−</button><b>${v}</b><button data-qty="${nr}" data-f="${f}" data-d="1" data-mode="${mode}" aria-label="mehr">+</button></span>`:`<button class="${mode==='aus'?'add':'z'}" data-qty="${nr}" data-f="${f}" data-d="1" data-mode="${mode}" aria-label="hinzufügen">+</button>`;
  return `<div class="search"><span>🔍</span><input id="listq" placeholder="Artikel oder Nummer …" value="${esc(listQ)}" aria-label="Suchen"></div>
  <div class="chips">${[mode==='aus'?'Häufig':'Alle',...gruppen].map(x=>`<button data-grp="${esc(x)}" class="${!q&&x===g?'a':''}">${esc(x)}</button>`).join('')}</div>
- <div class="list tight">${L.map(a=>{const e=c(a.nr);return `<div class="al ${mode==='nb'?'wrap2':''}"><span class="em">${a.foto?`<img src="${a.foto}" alt="">`:a.emo}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${mode==='nb'?'VPE = '+esc(a.vpe.replace(/^(Pack|Karton|Rolle|Box|Sack) à /,'')) +(a.palVpe?' · Pal. '+a.palVpe+' VPE':''):esc(a.vpe)}${!a.shop?' · nicht im Sortiment':''}</small></span>
+ <div class="list tight">${L.map(a=>{const e=c(a.nr);return `<div class="al ${mode==='nb'?'wrap2':''}"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${mode==='nb'?'VPE = '+esc(a.vpe.replace(/^(Pack|Karton|Rolle|Box|Sack) à /,'')) +(a.palVpe?' · Pal. '+a.palVpe+' VPE':''):esc(a.vpe)}${!a.shop?' · nicht im Sortiment':''}</small></span>
   ${mode==='aus'?st(a.nr,'vpe',e?.vpe||0):`<span class="two2"><span class="mini">VPE ${st(a.nr,'vpe',e?.vpe||0)}</span>${a.palVpe?`<span class="mini">PALETTE ${st(a.nr,'pal',e?.pal||0)}</span>`:''}</span>`}</div>`}).join('')||'<p class="muted" style="padding:10px 0">Nichts gefunden.</p>'}</div>`;
 }
 const summe=mode=>{const c=S.cart[mode];return {n:c.length,vpe:c.reduce((s,x)=>s+(x.vpe||0),0),pal:c.reduce((s,x)=>s+(x.pal||0),0)}};
@@ -749,7 +755,7 @@ function vMAusgabe(){
  if(step===2)return shell('Materialausgabe','Schritt 2 von 3 · Material wählen',null,`${stp}${kopf}${artListe('aus')}`,
   sm.n?`<button class="cartbar" data-go="mausgabe" data-step="3"><span>📤 ${sm.n} Artikel · ${sm.vpe} VPE</span><span>Weiter zum Senden ›</span></button>`:'');
  return shell('Materialausgabe','Schritt 3 von 3 · Kontrollieren und senden',null,`${stp}${kopf}
- <div class="list tight">${S.cart.aus.map((c,i)=>{const a=art(c.artnr);return `<div class="al"><span class="em">${a.emo}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><b style="white-space:nowrap">${c.vpe} VPE</b><button class="att" data-del="${i}" data-mode="aus" aria-label="Entfernen">✕</button></div>`}).join('')}</div>
+ <div class="list tight">${S.cart.aus.map((c,i)=>{const a=art(c.artnr);return `<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><b style="white-space:nowrap">${c.vpe} VPE</b><button class="att" data-del="${i}" data-mode="aus" aria-label="Entfernen">✕</button></div>`}).join('')}</div>
  <label class="f"><span>Bemerkung (optional)</span><input id="ausbem" value="${esc(S.ausBem||'')}"></label>
  <button class="btn" data-sendaus ${sm.n?'':'disabled'}>Ausgabe senden</button><p class="muted" style="text-align:center">Gilt als ausgegeben. Geht an den Admin mit 📄 PDF · 📊 Excel · ⬇ CSV.</p><button class="btn2" data-go="mausgabe" data-step="2">‹ Zurück zum Material</button>`);
 }
@@ -759,7 +765,7 @@ function vMNachschub(){
  const tab=V.tab||'bestellen';
  const sg=seg(tab,[['bestellen','Bestellen'],['unterwegs','Unterwegs · '+S.nbs.filter(n=>['gesendet','bestellt','teil'].includes(n.status)).length],['erhalten','Erhalten']],'mnachschub');
  if(tab==='bestellen'){const sm=summe('nb');
-  if(V.korb)return shell('Warenkorb','Nachschub fürs Magazin','mnachschub',`<div class="list tight">${S.cart.nb.map((c,i)=>{const a=art(c.artnr);return `<div class="al"><span class="em">${a.emo}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr}${c.hinweis?' · '+esc(c.hinweis):''}</small></span><b style="white-space:nowrap">${c.vpe?c.vpe+' VPE':''}${c.vpe&&c.pal?' + ':''}${c.pal?c.pal+' Pal.':''}</b><button class="att" data-del="${i}" data-mode="nb" aria-label="Entfernen">✕</button></div>`}).join('')||'<p class="muted" style="padding:10px 0">Leer.</p>'}</div>
+  if(V.korb)return shell('Warenkorb','Nachschub fürs Magazin','mnachschub',`<div class="list tight">${S.cart.nb.map((c,i)=>{const a=art(c.artnr);return `<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr}${c.hinweis?' · '+esc(c.hinweis):''}</small></span><b style="white-space:nowrap">${c.vpe?c.vpe+' VPE':''}${c.vpe&&c.pal?' + ':''}${c.pal?c.pal+' Pal.':''}</b><button class="att" data-del="${i}" data-mode="nb" aria-label="Entfernen">✕</button></div>`}).join('')||'<p class="muted" style="padding:10px 0">Leer.</p>'}</div>
   <label class="f"><span>Bemerkung an Admin</span><textarea id="nbbem" rows="2">${esc(S.cart.nbBem||'')}</textarea></label><button class="btn" data-sendnb ${sm.n?'':'disabled'}>Nachschub senden</button><button class="btn2" data-go="mnachschub">Weiter auswählen</button><p class="muted">Der Warenkorb bleibt gespeichert, bis du ihn sendest.</p>`);
   return shell('Nachschub bestellen','Material fürs Magazin',null,`${sg}${artListe('nb')}`,sm.n?`<button class="cartbar" data-go="mnachschub" data-korb="1"><span>📦 ${sm.n} Artikel · ${sm.vpe} VPE${sm.pal?' + '+sm.pal+' Pal.':''}</span><span>Warenkorb ›</span></button>`:'')}
  const L=S.nbs.filter(n=>tab==='unterwegs'?['gesendet','bestellt','teil'].includes(n.status):['erhalten','abgeschlossen'].includes(n.status));
@@ -785,13 +791,13 @@ function vMSuche(){
  const zeigen=q||suchF!=='alle';
  return shell('Artikel suchen','Artikel und Lagerort',null,`<div class="search"><span>🔍</span><input id="suchq" placeholder="Name oder Nummer, z. B. papier" value="${esc(suchQ)}" aria-label="Suchen"></div>
  <div class="chips">${[['alle','Alle'],['ohneort','Ohne Lagerort · '+S.articles.filter(a=>!a.ort).length],['ohnefoto','Ohne Foto · '+S.articles.filter(a=>!a.foto).length]].map(([k,t])=>`<button data-sf="${k}" class="${suchF===k?'a':''}">${t}</button>`).join('')}</div>
- ${zeigen?`<h2>${L.length} Treffer</h2><div class="list tight">${L.slice(0,60).map(a=>`<button class="al" data-go="martikel" data-nr="${a.nr}"><span class="em">${a.foto?`<img src="${a.foto}" alt="">`:a.emo}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><span class="loc3">${ortTeile(a.ort).map((x,i)=>`<span>${i===0?x.replace('Magazin ','M').replace('Aussenlager','AL'):x}</span>`).join('')||'<span class="leer">kein Ort</span>'}</span></button>`).join('')}</div><p class="muted">M1 = Magazin 1, dann Regal und Fach.</p>`:'<div class="card muted">Tippe einen Namen oder eine Nummer. Mit den Filtern findest du Artikel ohne Lagerort oder ohne Foto.</div>'}`);
+ ${zeigen?`<h2>${L.length} Treffer</h2><div class="list tight">${L.slice(0,60).map(a=>`<button class="al" data-go="martikel" data-nr="${a.nr}"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><span class="loc3">${ortTeile(a.ort).map((x,i)=>`<span>${i===0?x.replace('Magazin ','M').replace('Aussenlager','AL'):x}</span>`).join('')||'<span class="leer">kein Ort</span>'}</span></button>`).join('')}</div><p class="muted">M1 = Magazin 1, dann Regal und Fach.</p>`:'<div class="card muted">Tippe einen Namen oder eine Nummer. Mit den Filtern findest du Artikel ohne Lagerort oder ohne Foto.</div>'}`);
 }
 function vMArtikel(){
  const a=art(V.nr);if(!a)return vMSuche();const t=ortTeile(a.ort);
- return shell(a.name,'Art.-Nr. '+a.nr,'msuche',`<div class="big3"><div>Raum<b>${esc(t[0]||'–')}</b></div><div>Regal<b>${esc(t[1]||'–')}</b></div><div>Fach<b>${esc(t[2]||'–')}</b></div></div>
+ return shell(a.name,'Art.-Nr. '+a.nr,'msuche',`${a.bild?`<div class="pbild"><img src="bilder/${encodeURIComponent(a.bild)}" alt="Produktbild"></div>`:''}<div class="big3"><div>Raum<b>${esc(t[0]||'–')}</b></div><div>Regal<b>${esc(t[1]||'–')}</b></div><div>Fach<b>${esc(t[2]||'–')}</b></div></div>
  <div class="foto">${a.foto?`<img src="${a.foto}" alt="Foto Lagerplatz">`:'📷 noch kein Foto vom Lagerplatz'}</div>
- <div class="list tight" style="margin-top:10px"><div class="li"><span>Verpackung</span><b>${esc(a.vpe)}</b></div>${a.palVpe?`<div class="li"><span>Palette</span><b>${a.palVpe} VPE</b></div>`:''}<div class="li"><span>Gruppe · Lieferant</span><b>${esc(a.gruppe)} · ${esc(a.lieferant)}</b></div><div class="li"><span>Im Sortiment</span><b>${a.shop?'ja':'nein'}</b></div></div>
+ <div class="list tight" style="margin-top:10px"><div class="li"><span>Verpackung</span><b>${esc(a.vpe)}</b></div>${a.palVpe?`<div class="li"><span>Palette</span><b>${a.palVpe} VPE</b></div>`:''}${a.info?`<div class="li"><span>Angaben</span><b>${esc(a.info)}</b></div>`:''}<div class="li"><span>Gruppe · Lieferant</span><b>${esc(a.gruppe)} · ${esc(a.lieferant)}</b></div><div class="li"><span>Im Sortiment</span><b>${a.shop?'ja':'nein'}</b></div></div>
  <div class="row"><button class="btn2" data-go="mort" data-nr="${a.nr}">✏️ Lagerort ändern</button><label class="btn2" style="text-align:center">📷 Foto<input type="file" accept="image/*" capture="environment" id="fotodirekt" data-nr="${a.nr}" hidden></label></div>
  <button class="btn" data-innb="${a.nr}">📦 In den Nachschub (1 VPE)</button>`);
 }
@@ -906,7 +912,7 @@ function vAArtikel(){
  <select id="bg" aria-label="Gruppe zuweisen"><option value="">Gruppe ▾</option>${gr.slice(1).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
  <select id="bo" aria-label="Raum zuweisen"><option value="">Lagerort ▾</option>${Object.keys(S.lagerorte).map(x=>`<option>${esc(x)}</option>`).join('')}</select>${SEL.size?'<button data-bulk="none">Auswahl leeren</button>':''}</div>
  <div class="scroll"><table><tr><th><input type="checkbox" id="selall" ${allSel?'checked':''} aria-label="Alle gefilterten wählen"></th><th>Bild</th><th>Nr.</th><th>Artikel</th><th>Gruppe</th><th>Lieferant</th><th>Lagerort</th><th>Sortiment</th></tr>
- ${list.slice(0,150).map(a=>`<tr class="${SEL.has(a.nr)?'sel':''}"><td><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="wählen"></td><td style="font-size:20px">${a.emo}</td><td>${a.nr}</td><td>${esc(a.name)}</td><td>${esc(a.gruppe)}</td><td>${esc(a.lieferant)}</td><td>${ortKurz(a.ort)}</td><td><button class="chip ${a.shop?'c-ger':''}" data-shoptog="${a.nr}" style="border:0">${a.shop?'ja':'nein'}</button></td></tr>`).join('')}</table></div>${list.length>150?`<p class="muted">${list.length} Treffer, die ersten 150 werden angezeigt. Mit Suche oder Filter eingrenzen. «Alle wählen» nimmt alle ${list.length}.</p>`:''}
+ ${list.slice(0,150).map(a=>`<tr class="${SEL.has(a.nr)?'sel':''}"><td><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="wählen"></td><td style="font-size:20px"><span class="em" style="width:34px;height:34px">${artBild(a)}</span></td><td>${a.nr}</td><td>${esc(a.name)}</td><td>${esc(a.gruppe)}</td><td>${esc(a.lieferant)}</td><td>${ortKurz(a.ort)}</td><td><button class="chip ${a.shop?'c-ger':''}" data-shoptog="${a.nr}" style="border:0">${a.shop?'ja':'nein'}</button></td></tr>`).join('')}</table></div>${list.length>150?`<p class="muted">${list.length} Treffer, die ersten 150 werden angezeigt. Mit Suche oder Filter eingrenzen. «Alle wählen» nimmt alle ${list.length}.</p>`:''}
  <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Artikelstamm aus Access (Excel/CSV)<input type="file" accept=".xlsx,.xls,.csv,text/csv" id="artcsv" hidden></label><button class="btn2" data-neuart>＋ Neuer Artikel</button></div>
  <p class="muted">Häkchen in der Kopfzeile wählt alle gefilterten Artikel. Im echten Tool kommen die 1381 Artikel mit Bildern aus Access.</p>`);
 }
