@@ -408,7 +408,7 @@ tr.wsel td{background:#FBE3E5}
 .icv{width:52px;height:52px;border-radius:12px}
 .icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
 .icw{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit}
-.icw img{width:60px;height:60px}.icw span{font-size:12px;color:var(--g)}.icw.on{border-color:var(--k);background:#FFFBE0}.icw.on span{color:var(--k);font-weight:700}
+.icw img{width:60px;height:60px}.msgi{border-radius:22%;object-fit:cover;vertical-align:middle;flex:none}.lic img.msgi{margin-right:6px}.icw span{font-size:12px;color:var(--g)}.icw.on{border-color:var(--k);background:#FFFBE0}.icw.on span{color:var(--k);font-weight:700}
 .set{flex-wrap:wrap}.set>span:first-child{flex:1 1 180px}
 .row>*{flex:1 1 130px}
 .alsbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f8dc00;color:#111;padding:8px 14px;font-size:14px}.alsbar button{border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;padding:8px 12px;font-size:14px}
@@ -578,10 +578,40 @@ const LOGO='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEB
 const KEY='magazin-hba-lokal-v1';
 /* ===== App-Icon (Admin wählt, gilt für alle Geräte) ===== */
 const ICON_NAMEN=['Kiste','Munot','M-HBA','Lagerregal','Bestellung','Stapler','Werkzeugkiste','Warenkorb','Strichcode','Lagerhalle'];
-const ICON_STILE=[['einfach','Einfach'],['realistisch','Realistisch'],['hyper','Hyperrealistisch'],['flach','Flach']];
+// Werkhof-Icons (Lieferung 17.12.): je 4 App-Icons gezeichnet und hyperrealistisch
+const WERK_NAMEN=['Lagerregal mit Stadtlogo','Magazin mit Fahrzeug','Kiste vor dem Munot','M-HBA mit Werkzeug'];
+const ICON_STILE=[['werk-gez','Werkhof · gezeichnet',WERK_NAMEN],['werk-hyp','Werkhof · hyperrealistisch',WERK_NAMEN],['einfach','Einfach'],['realistisch','Realistisch'],['hyper','Hyperrealistisch'],['flach','Flach']];
+const stilNamen=st=>ICON_STILE.find(x=>x[0]===st)?.[2]||ICON_NAMEN;
 const ICONKEY='magazin-hba-icon';
 // Pfad zum Icon, z. B. 'einfach/01' -> icons/einfach/01
-function iconPfad(id){return /^(einfach|realistisch|hyper|flach)\/(0[1-9]|10)$/.test(id||'')?'icons/'+id:null}
+function iconPfad(id){return /^(einfach|realistisch|hyper|flach)\/(0[1-9]|10)$/.test(id||'')||/^werk-(gez|hyp)\/0[1-4]$/.test(id||'')?'icons/'+id:null}
+
+/* ===== Push-Icons: pro Meldungsart wählt der Admin ein Bild (gilt für alle Geräte) ===== */
+// Meldungsarten; die Erkennung über den Titel ist gleich wie in der Edge Function «push»
+const PUSH_ARTEN=[['01','Neue Bestellung',/^Neue Bestellung/],['02','Gerichtet, vollständig',/^Gerichtet · vollständig/],['03','Es fehlt etwas / Rest offen',/es fehlt|Rest offen/],
+ ['04','Nachlieferung gerichtet',/^Nachlieferung/],['05','Bitte liefern',/^Bitte liefern/],['06','Hauswart holt ab',/^Hauswart holt ab/],['07','Ausgeliefert / abgeholt',/^(Ausgeliefert|Abgeholt)/],
+ ['08','Warten auf Nachschub',/^Warten/],['09','Materialausgabe',/^Materialausgabe/],['11','Nachschub bestellt',/^Nachschub bestellt/],['12','Nachschub erhalten',/erhalten/],['10','Nachschub-Warenkorb gesendet',/^Nachschub/]];
+const PUSH_STILE=[['gez','Gezeichnet'],['hyp','Hyperrealistisch']];
+const pushArt=titel=>PUSH_ARTEN.find(a=>a[2].test(titel||''))?.[0]||'';
+// Gewähltes Icon einer Art: 'gez/01-1' (Standard: gezeichnet, Variante 1); 'aus' = App-Icon
+const pushIconId=nr=>(S.einst.pushIcons||{})[nr]||('gez/'+nr+'-1');
+const pushIconPfad=id=>/^(gez|hyp)\/(0[1-9]|1[0-2])-[1-4]$/.test(id||'')?'icons/push/'+id+'.png':null;
+const pushIconTitel=id=>{const m=/^(gez|hyp)\/\d+-(\d)$/.exec(id||'');return m?PUSH_STILE.find(x=>x[0]===m[1])[1]+' · Variante '+m[2]:'App-Icon'};
+// Kleines Bild für Meldungslisten
+const msgIcon=(m,gr=34)=>{const nr=pushArt(m.titel),p=nr&&pushIconPfad(pushIconId(nr));return p?`<img src="${p}" alt="" class="msgi" style="width:${gr}px;height:${gr}px">`:'🔔'};
+function pushIconsKarte(){
+ return `<div class="card" style="max-width:620px"><div class="ti">Push-Icons</div><p class="muted" style="margin-top:0">Bild pro Meldungsart, für Push am PC und in der Meldungsliste. iPhone zeigt bei Push immer das App-Icon.</p>
+ <div class="list tight">${[...PUSH_ARTEN].sort((a,b)=>a[0].localeCompare(b[0])).map(([nr,t])=>{const id=pushIconId(nr),p=pushIconPfad(id);
+  return `<button class="li" data-go="apushicon" data-id="${nr}"><span class="lic">${p?`<img src="${p}" alt="" class="msgi" style="width:40px;height:40px">`:'🔔'} <span><b>${t}</b><br><small class="muted">${pushIconTitel(id)}</small></span></span><span>›</span></button>`}).join('')}</div></div>`;
+}
+// Seite «Push-Icon wählen» für eine Meldungsart
+function vAPushIcon(){
+ const nr=V.id,art=PUSH_ARTEN.find(a=>a[0]===nr);if(!art)return shell('Push-Icon','','aeinst" data-tab="meldungen','');
+ const akt=pushIconId(nr);
+ return shell('Push-Icon: '+art[1],'gilt für alle Geräte','aeinst" data-tab="meldungen',PUSH_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${[1,2,3,4].map(v=>{const id=st+'/'+nr+'-'+v;
+  return `<button class="icw ${akt===id?'on':''}" data-pushiconwahl="${nr}|${id}" aria-label="${t} Variante ${v}"><img src="icons/push/${id}.png" alt="" loading="lazy"><span>Variante ${v}</span></button>`}).join('')}</div>`).join('')
+  +`<h2>Ohne eigenes Bild</h2><div class="icg"><button class="icw ${akt==='aus'?'on':''}" data-pushiconwahl="${nr}|aus"><img src="${iconPfad(S.einst.icon)?iconPfad(S.einst.icon)+'.png':'icon-192.png'}" alt=""><span>App-Icon</span></button></div>`);
+}
 // Setzt Icon für Homebildschirm, Browser-Tab und Android-Manifest
 function iconAnwenden(id){
  const p=iconPfad(id);if(!p)return;try{localStorage.setItem(ICONKEY,id)}catch(e){}
@@ -1138,7 +1168,7 @@ function go(v,p={}){if(WAHL.liste&&WAHL.liste!==v)WAHL={liste:null,sel:new Set()
 const MAGNAV=[['mstart','layout-dashboard','Dashboard'],['mauftraege','clipboard-check','Aufträge'],['mausgabe','send','Ausgabe'],['mnachschub','package','Nachschub'],['msuche','search','Suche']];
 const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
 const ADMBOTTOM=[['adash','layout-dashboard','Dashboard'],['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['amehr','menu','Mehr']];
-const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',apdf:'aeingang',anbdet:'anb',aausdet:'aaus',ameld:'adash',aicon:'aeinst'};
+const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',apdf:'aeingang',anbdet:'anb',aausdet:'aaus',ameld:'adash',apushicon:'aeinst',aicon:'aeinst'};
 function badge(k){
  if(k==='mauftraege')return S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)).length;
  if(k==='mnachschub')return S.cart.nb.length;
@@ -1461,7 +1491,7 @@ function vMeld(){
  const wa=wahlAn();if(wa)WREFS=list.map(m=>'msg:'+m.id);
  const gelesen=list.filter(m=>m.read);
  return shell('Meldungen','',isAdm()?'adash':'mstart',`${list.length?wahlKnopf():''}<div class="list tight">${list.map(m=>wa?`<button class="it ${m.read?'read':''} ${WAHL.sel.has('msg:'+m.id)?'wsel':''}" data-wsel="msg:${m.id}"><span class="ic wk"><input type="checkbox" ${WAHL.sel.has('msg:'+m.id)?'checked':''} tabindex="-1" aria-label="wählen"></span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span></button>`
-  :`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
+  :`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${msgIcon(m)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
  ${wa?wahlLeiste(WREFS):`${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}${isAdm()&&gelesen.length?`<button class="btn2 warn2" data-wgelesen>🗑 Gelesene löschen (${gelesen.length})</button>`:''}`}
  <div style="margin-top:18px"></div>${pushKarte()}
  <div class="card"><div class="nr">Angemeldet als</div><div class="ti">${esc(wer())} · ${isAdm()?'Admin':'Magazin'}</div>${echterAdm()&&S.als?'<button class="btn" data-als="">Zurück zur Admin-Ansicht</button>':pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`);
@@ -1762,7 +1792,7 @@ function einstInhalt(k){
  const karte=(t,h)=>`<div class="card"><div class="ti">${t}</div>${h}</div>`;
  if(k==='ansicht')return karte('Ansicht & Bedienung',`<div class="set" style="border-top:0"><span><b>Ansicht</b><br><span class="muted">gilt für dieses Gerät · jetzt: ${({pc:'PC',tablet:'Tablet',handy:'Handy'})[modus()]}</span></span><span class="sw">${sw('auto','Auto')}${sw('pc','PC')}${sw('tablet','Tablet')}${sw('handy','Handy')}</span></div>
  <div class="set"><span><b>Lagerort beim Richten anzeigen</b><br><span class="muted">Standard für den Magaziner</span></span><button class="chip ${S.zeigeOrt?'c-ger':'c-neu'}" data-ortan style="border:0">${S.zeigeOrt?'Ein':'Aus'}</button></div>`);
- if(k==='meldungen')return karte('Meldungen',tg('mail','Meldungen per Mail','mit PDF, Excel, CSV'))+pushKarte()+'<p class="muted">Mail folgt im nächsten Schritt. Push wird pro Gerät eingeschaltet (hier oder unter 🔔 Meldungen).</p>';
+ if(k==='meldungen')return karte('Meldungen',tg('mail','Meldungen per Mail','mit PDF, Excel, CSV'))+pushKarte()+pushIconsKarte()+'<p class="muted">Mail folgt im nächsten Schritt. Push wird pro Gerät eingeschaltet (hier oder unter 🔔 Meldungen).</p>';
  if(k==='scan'){const L=S.articles.flatMap(a=>eanListe(a).map(e=>({a,e}))).sort((x,y)=>(y.e.t||0)-(x.e.t||0));
   return karte('Scannen & QR-Codes',`<div style="margin-top:-4px"></div>${tg2('scan','📷 Scan-Knopf für Magaziner','in Ausgabe, Nachschub und Suche')}${tg2('qr','▦ QR-Code beim Artikel anzeigen','auf der Artikelseite des Magaziners')}${tg2('alleArtikel','📚 Auch Artikel ausserhalb des Sortiments','in Ausgabe und Nachschub suchen und wählen')}${tg2('eanMag','🏷 Magaziner ordnet Strichcodes zu','Aus: nur der Admin ordnet unbekannte Strichcodes zu')}
   <p class="muted" style="margin-bottom:0">QR-Listen und Etiketten druckst du unter <button class="linkbtn" data-go="aartikel">Artikel & Sortiment</button>.</p>`)
@@ -1782,11 +1812,11 @@ function vAEinst(){
  if(!kat)return shell('Einstellungen','Kategorie wählen',null,`<div class="ekach">${EINST_KAT.map(x=>`<button data-go="aeinst" data-tab="${x[0]}"><span class="ei">${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`);
  return shell(kat[2],'Einstellungen','aeinst',einstInhalt(kat[0]));
 }
-function iconTitel(id){if(!iconPfad(id))return 'Standard';const [st,nr]=id.split('/');return ICON_STILE.find(x=>x[0]===st)[1]+' · '+ICON_NAMEN[+nr-1]}
+function iconTitel(id){if(!iconPfad(id))return 'Standard';const [st,nr]=id.split('/');return ICON_STILE.find(x=>x[0]===st)[1]+' · '+stilNamen(st)[+nr-1]}
 // Seite «App-Icon wählen»: alle Icons nach Stil
 function vAIcon(){
  const akt=S.einst.icon||'';
- return shell('App-Icon wählen','gilt für alle Geräte','aeinst" data-tab="icon',ICON_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${ICON_NAMEN.map((n,i)=>{const id=st+'/'+String(i+1).padStart(2,'0');
+ return shell('App-Icon wählen','gilt für alle Geräte','aeinst" data-tab="icon',ICON_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${stilNamen(st).map((n,i)=>{const id=st+'/'+String(i+1).padStart(2,'0');
   return `<button class="icw ${akt===id?'on':''}" data-iconwahl="${id}" aria-label="${t} ${n}"><img src="icons/${id}.png" alt="" loading="lazy"><span>${n}</span></button>`}).join('')}</div>`).join('')
  +`<p class="muted" style="margin-top:16px">📱 iPhone: Ein Icon, das schon auf dem Homebildschirm liegt, ändert sich nicht von selbst. App dort löschen, die Seite in Safari öffnen und über Teilen › «Zum Home-Bildschirm» neu hinzufügen.</p>`);
 }
@@ -1797,7 +1827,7 @@ function vAMehr(){
 
 /* ===== Anzeige ===== */
 const VIEWS={login:vLogin,face:vFace,mstart:vMStart,mauftraege:vMAuftraege,mauftrag:vMAuftrag,mausgabe:vMAusgabe,mnachschub:vMNachschub,mnbdet:vMNbDet,msuche:vMSuche,martikel:vMArtikel,mort:vMOrt,mmeld:vMeld,
- adash:vDash,aeingang:vAEingang,ameld:vMeld,apdf:vAPdf,aauftraege:vAAuftraege,aauftrag:vAAuftrag,anb:vANb,anbdet:vANbDet,aaus:vAAus,aausdet:vAAusDet,aartikel:vAArtikel,abezueger:vABezueger,abenutzer:vABenutzer,aexport:vAExport,aeinst:vAEinst,aicon:vAIcon,amehr:vAMehr};
+ apushicon:vAPushIcon,adash:vDash,aeingang:vAEingang,ameld:vMeld,apdf:vAPdf,aauftraege:vAAuftraege,aauftrag:vAAuftrag,anb:vANb,anbdet:vANbDet,aaus:vAAus,aausdet:vAAusDet,aartikel:vAArtikel,abezueger:vABezueger,abenutzer:vABenutzer,aexport:vAExport,aeinst:vAEinst,aicon:vAIcon,amehr:vAMehr};
 let FACE_OK=false;
 function render(){
  if(!S.me||!geladen){if(V.v!=='login')V={v:'login'}}
@@ -2177,6 +2207,7 @@ document.addEventListener('click',async e=>{
  if(d.dfilt){DFILT=d.dfilt;render();return}
  if(d.allread!==undefined){S.msgs.forEach(m=>{if(fuerMich(m,isAdm()?'admin':'mag'))m.read=true});save();render();return}
  // Richten
+ if(d.pushiconwahl){const [nr,id]=d.pushiconwahl.split('|');if(id!=='aus'&&!pushIconPfad(id))return;S.einst.pushIcons={...(S.einst.pushIcons||{}),[nr]:id};save();toast('✓ Push-Icon gespeichert');render();return}
  if(d.iconwahl){if(!iconPfad(d.iconwahl))return;S.einst.icon=d.iconwahl;save();iconAnwenden(d.iconwahl);toast('✓ App-Icon: '+iconTitel(d.iconwahl));render();return}
  if(d.ortan!==undefined){S.zeigeOrt=!S.zeigeOrt;save();render();return}
  if(d.wahl){const o=S.orders.find(x=>x.id===V.id),p=o.pos[+d.i],min=p.ger0||0;

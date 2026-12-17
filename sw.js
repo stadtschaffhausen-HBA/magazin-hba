@@ -11,8 +11,8 @@ self.addEventListener('push', (e) => {
   e.waitUntil(self.registration.showNotification(titel, {
     body: d.text || '',
     tag: d.msg || undefined,        // gleiche Meldung nicht doppelt
-    icon: 'icon-192.png',
-    badge: 'icon-192.png',
+    icon: d.icon || 'icon-192.png',   // Push-Icon der Meldungsart (vom Admin gewählt)
+    badge: d.badge || 'icon-192.png',
     data: { msg: d.msg || '' },
   }));
 });
