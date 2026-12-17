@@ -33,6 +33,24 @@ const EMOJI: [RegExp, string][] = [
   [/^(Ausgeliefert|Abgeholt)/, "✔️"], [/^Warten/, "⏳"], [/^Materialausgabe/, "🧰"],
   [/^Nachschub bestellt/, "📅"], [/erhalten/, "📦"], [/^Nachschub/, "🛒"],
 ];
+// Meldungsart (Nummer der Push-Icons 01–12), gleiche Regeln wie PUSH_ARTEN in der App
+const ARTEN: [RegExp, string][] = [
+  [/^Neue Bestellung/, "01"], [/^Gerichtet · vollständig/, "02"], [/es fehlt|Rest offen/, "03"], [/^Nachlieferung/, "04"],
+  [/^Bitte liefern/, "05"], [/^Hauswart holt ab/, "06"], [/^(Ausgeliefert|Abgeholt)/, "07"], [/^Warten/, "08"],
+  [/^Materialausgabe/, "09"], [/^Nachschub bestellt/, "11"], [/erhalten/, "12"], [/^Nachschub/, "10"],
+];
+const SEITE = "https://knackebrot85.github.io/magazin-hba/";
+// Bilder für die Nachricht: Push-Icon der Art (vom Admin gewählt) und App-Icon
+async function bilder(titel: string) {
+  const { data } = await admin.from("docs").select("doc").eq("kind", "cfg").eq("id", "einst").maybeSingle();
+  const e = (data?.doc || {}) as { icon?: string; pushIcons?: Record<string, string> };
+  const app = /^(werk-(gez|hyp)\/0[1-4]|(einfach|realistisch|hyper|flach)\/(0[1-9]|10))$/.test(e.icon || "") ? SEITE + "icons/" + e.icon + ".png" : SEITE + "icon-192.png";
+  const nr = ARTEN.find(([r]) => r.test(titel))?.[1];
+  const wahl = nr ? (e.pushIcons?.[nr] || "gez/" + nr + "-1") : "aus";
+  const icon = /^(gez|hyp)\/(0[1-9]|1[0-2])-[1-4]$/.test(wahl) ? SEITE + "icons/push/" + wahl + ".png" : app;
+  return { icon, app };
+}
+
 const mitEmoji = (t: string) => { const e = EMOJI.find(([r]) => r.test(t)); return e ? e[1] + " " + t : "🔔 " + t; };
 
 type Abo = { endpoint: string; p256dh: string; auth: string };
@@ -69,7 +87,8 @@ Deno.serve(async (req) => {
       const ids = (leute || []).map((p) => p.id);
       if (!ids.length) return antwort({ gesendet: 0 });
       const { data: abos } = await admin.from("push_abos").select("endpoint,p256dh,auth").in("user_id", ids);
-      const n = await senden(abos || [], { titel: mitEmoji(m.titel || "Neue Meldung"), text: m.text || "", msg: m.id || "" });
+      const bi = await bilder(m.titel || "");
+      const n = await senden(abos || [], { titel: mitEmoji(m.titel || "Neue Meldung"), text: m.text || "", msg: m.id || "", icon: bi.icon, badge: bi.app });
       return antwort({ gesendet: n });
     }
 
