@@ -29,7 +29,7 @@ header.top{background:#fff;border-bottom:4px solid var(--y);display:flex;align-i
 header.top .t{font-weight:bold;font-size:18px;line-height:1.15}
 header.top .s{font-size:12px;color:var(--g)}
 header.top img{height:36px;margin-left:auto}
-.back{background:none;border:0;font-size:26px;padding:0 6px 0 0;line-height:1}
+.back{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;line-height:1;display:grid;place-items:center;padding:0 0 3px;margin-right:4px;cursor:pointer}.back:hover{background:var(--y);border-color:var(--y)}
 .bell{position:relative;background:none;border:0;font-size:22px;padding:4px}
 .bell i,.badge{font-style:normal;background:var(--rot);color:#fff;font-size:11px;font-weight:bold;border-radius:9px;padding:1px 6px}
 .bell i{position:absolute;top:-2px;right:-6px}
@@ -525,6 +525,58 @@ h2.dh:first-child{margin-top:4px}
 .pan.zu>*:not(h3){display:none}.pan.zu>h3{border-bottom:0}
 .zuk{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-weight:bold;color:inherit;cursor:pointer;text-align:left}
 .zuk .pf{width:16px;color:var(--g);font-size:14px}.zinfo{font-weight:normal;font-size:13px;color:var(--g);margin-left:6px}
+/* ===== Aufträge: Liste und Detail (Admin und Magaziner) ===== */
+.atb{display:flex;gap:10px;align-items:center;margin-bottom:10px}.atb .btn.sm{width:auto;margin:0;white-space:nowrap;min-height:44px}
+.asrch{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
+.asrch input{flex:1;border:0;outline:0;font-size:15px;background:none;min-width:0;padding:10px 0}
+.achips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.achips button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 12px;font-size:13px;white-space:nowrap;display:flex;gap:6px;align-items:center;cursor:pointer}
+.achips b{background:#EDEDED;border-radius:9px;padding:0 6px;font-size:12px}
+.achips button.on{background:var(--k);color:#fff;border-color:var(--k)}.achips button.on b{background:var(--y);color:#000}.achips button.rd b{background:var(--rot);color:#fff}
+.m-handy .achips{flex-wrap:nowrap;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:0 14px 2px}.m-handy .achips button{flex:none}
+.apan{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.atab{width:100%;border-collapse:collapse}
+table.atab th{text-align:left;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--g);padding:10px 12px;border-bottom:1px solid var(--line);background:#FAFAFA}
+table.atab td{padding:10px 12px;border-bottom:1px solid #F0F0F0;vertical-align:middle;font-size:14px}
+table.atab td small{display:block;color:var(--g);font-size:12px;margin-top:2px}table.atab td small.bad{color:var(--rot)}
+table.atab tr.hl td{background:#FFFBE0}table.atab tr.click:hover td{background:#FFF7B0}
+table.atab .bar{display:block;width:110px;margin-top:5px}
+.tagd{display:inline-flex;flex-direction:column;align-items:center;width:44px;border-radius:8px;background:#F1F1F2;padding:3px 0;font-size:10.5px;line-height:1.1;flex:none}.tagd b{font-size:17px}.tagd small{font-size:9.5px;color:var(--g)}
+.tagd.h{background:var(--y)}.tagd.u{background:var(--rot);color:#fff}.tagd.u small{color:#fbd}
+.aklist{display:flex;flex-direction:column;gap:10px}
+.akarte{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid #DDD;border-radius:12px;padding:11px 12px;color:var(--k)}
+.akarte .tx{flex:1;min-width:0}.akarte b.o{display:block;font-size:15.5px}.akarte small{display:block;color:var(--g);font-size:12px;margin-top:2px}.akarte small.bad{color:var(--rot)}
+.akarte .ft{display:flex;align-items:center;gap:8px;margin-top:7px}.akarte .ft .bar{flex:1;margin:0}.akarte .ft small{margin:0}.akarte .go{color:#B0B0B0;font-size:22px}
+.akarte.r{border-left-color:var(--rot)}.akarte.y{border-left-color:var(--y)}.akarte.p{border-left-color:var(--pe)}.akarte.ol{border-left-color:var(--ol)}
+.adet{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.m-tablet .adet,.m-handy .adet{grid-template-columns:1fr}
+.ahd{position:relative;padding:16px 18px;border-bottom:1px solid var(--line)}.ahd h1{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:50px}
+.afakt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}.afakt div{padding:10px 16px;border-right:1px solid #F0F0F0}.afakt span{display:block;font-size:11px;color:var(--g);text-transform:uppercase;letter-spacing:.04em}.afakt b{font-size:14px}
+.m-handy .afakt{grid-template-columns:1fr 1fr}.m-handy .afakt div{border-bottom:1px solid #F0F0F0;padding:8px 12px}
+.astep{display:flex;padding:14px 10px;border-bottom:1px solid var(--line)}.astep div{flex:1;text-align:center;font-size:11.5px;color:var(--g);position:relative}
+.astep i{display:block;width:22px;height:22px;border-radius:50%;background:#E4E4E7;margin:0 auto 5px;position:relative;z-index:1;border:3px solid #fff;box-shadow:0 0 0 1px #DDD}
+.astep div:after{content:'';position:absolute;top:11px;left:50%;width:100%;height:3px;background:#E4E4E7}.astep div:last-child:after{display:none}
+.astep div.d{color:var(--k)}.astep div.d i{background:var(--k)}.astep div.d:after{background:var(--k)}.astep div.c{color:var(--k);font-weight:bold}.astep div.c i{background:var(--y);box-shadow:0 0 0 2px var(--k)}
+.m-handy .astep div{font-size:9.5px}.asum .astep{padding:12px 0;border:0}.asum .astep div{font-size:9.5px}
+table.apos td.ab{width:56px}.ortk{display:inline-block;background:var(--k);color:var(--y);font-size:11.5px;font-weight:bold;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.avl{padding:12px 18px 14px}.avl .h{font-weight:bold;margin-bottom:6px}.avl div:not(.h){display:flex;gap:10px;padding:5px 0;font-size:13px}.avl i{width:10px;height:10px;border-radius:50%;background:var(--k);margin-top:4px;flex:none}.avl small{color:var(--g)}
+.amenu{position:absolute;right:16px;top:14px}.amenu summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:18px;font-weight:bold}.amenu summary::-webkit-details-marker{display:none}
+.amenu>div{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18);width:260px;padding:10px;z-index:20}.amenu .gh{font-size:11px;color:var(--g);font-weight:bold;text-transform:uppercase;margin-bottom:4px}
+.amenu .btn2{margin-top:10px}
+.asticky{position:fixed;left:0;right:0;bottom:64px;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 12px rgba(0,0,0,.06);z-index:6}.asticky .btn{margin:0}
+.m-handy .anurpc{display:none}.m-handy main:has(.asticky){padding-bottom:160px}
+.arich{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.m-tablet .arich{grid-template-columns:minmax(0,1fr) 260px}
+.asum{position:sticky;top:84px}.abig{font-size:34px;font-weight:bold;margin:2px 0 6px}.asum .bar{display:block}
+.aside-act .btn{margin-top:10px}.aside-act small{display:block;color:var(--g);font-size:12.5px;margin-top:6px;text-align:center}
+.r2 .em{width:40px;height:40px}
+.mag.m-pc main:has(.arich),.mag.m-pc main:has(.atab),.mag.m-pc main:has(.aklist){max-width:1280px}
+.mag.m-tablet main>*:not(.dks):not(.dash2):not(.dh):not(.arich):not(.apan):not(.atb):not(.achips){max-width:640px}
+/* Zurück-Knopf und kleiner Auswahl-Knopf */
+.awahl .wtb{margin:-4px 0 10px}.awahl .btn2{width:auto;min-height:34px;padding:6px 14px;font-size:13px;margin:0}
+/* Wer ist online */
+.ddot{width:10px;height:10px;border-radius:50%;background:#C8C8C8;flex:none;display:inline-block}.ddot.on{background:#1E9E45;box-shadow:0 0 0 3px #D6F2DE}
+.donl{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--k);text-align:left}
+.donl .dl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.donl small{color:var(--g)}
 /* Handy-Dashboard kompakt */
 .dhaupt{display:flex;gap:8px;margin:2px 0 10px}
 .dhy{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--y);border:0;border-radius:12px;font-weight:bold;font-size:15px;min-height:50px;color:#000}
@@ -698,13 +750,28 @@ async function allesLaden(){
 async function benutzerLaden(){const {data}=await sb.from('profiles').select('id,name,rolle,geraete,gesperrt,aktiv,pin,pin_gesperrt').order('created_at');S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}))}
 // Live-Änderungen von anderen Geräten
 let liveKanal=null,renderWartet=false;
-function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|hfq)$/.test(a.id)}
+function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|hfq|aufq)$/.test(a.id)}
 function liveRender(){if(tipptGerade()||document.querySelector('.modal')){renderWartet=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(renderWartet&&!tipptGerade()&&!document.querySelector('.modal')){renderWartet=false;render()}},50));
 function liveStarten(){
  if(liveKanal)return;
  liveKanal=sb.channel('magazin').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.kind)return;docUebernehmen(r.kind,r.id,r.doc,p.eventType==='DELETE');liveRender()})
   .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},async()=>{await benutzerLaden();liveRender()}).subscribe();
+}
+/* Wer ist gerade online? (Supabase Realtime «Presence»: jedes offene Gerät meldet sich,
+   beim Schliessen verschwindet es automatisch; es wird nichts in der Datenbank gespeichert) */
+let onlineKanal=null,ONLINE={};
+function onlineStarten(){
+ if(onlineKanal||!S.me)return;
+ onlineKanal=sb.channel('online',{config:{presence:{key:S.me}}});
+ onlineKanal.on('presence',{event:'sync'},()=>{ONLINE=onlineKanal.presenceState()||{};if(['adash','mstart'].includes(V.v))liveRender()})
+  .subscribe(async st=>{if(st==='SUBSCRIBED'){try{await onlineKanal.track({geraet:geraetName(),seit:Date.now()})}catch(e){}}});
+}
+function onlineStoppen(){try{onlineKanal&&sb.removeChannel(onlineKanal)}catch(e){}onlineKanal=null;ONLINE={}}
+// Liste: [{u:Benutzer, geraete:['iPhone','PC'], on:true|false}], Online zuerst
+function onlineListe(){
+ return S.users.filter(u=>!u.gesperrt).map(u=>{const p=ONLINE[u.id]||[];return {u,on:p.length>0,geraete:[...new Set(p.map(x=>x.geraet).filter(Boolean))]}})
+  .sort((a,b)=>(b.on-a.on)||((b.u.aktiv||0)-(a.u.aktiv||0)));
 }
 const art=nr=>S.articles.find(a=>a.nr==nr);
 // Für Belege: gelöschter Artikel zeigt nur noch die Nummer
@@ -1164,7 +1231,16 @@ nachOben.onclick=e=>{e.stopPropagation();window.scrollTo({top:0,behavior:'smooth
 document.body.append(nachOben);
 function nachObenPruefen(){const nav=document.querySelector('nav.bottom');const hatLeiste=!!nav&&nav.getClientRects().length>0&&getComputedStyle(nav).display!=='none';nachOben.classList.toggle('unten',!hatLeiste);nachOben.classList.toggle('zeigen',window.scrollY>300)}
 window.addEventListener('scroll',nachObenPruefen,{passive:true});window.addEventListener('resize',nachObenPruefen);
-function go(v,p={}){if(WAHL.liste&&WAHL.liste!==v)WAHL={liste:null,sel:new Set()};V={v,...p};render();window.scrollTo(0,0)}
+let VERLAUF=[];// zuletzt besuchte Seiten (für «Zurück»)
+const startSeite=()=>isAdm()?'adash':'mstart';
+function go(v,p={}){if(WAHL.liste&&WAHL.liste!==v)WAHL={liste:null,sel:new Set()};
+ const alt={...V};delete alt.m;
+ if(alt.v&&alt.v!==v&&!['login','face'].includes(alt.v)){VERLAUF.push(alt);if(VERLAUF.length>30)VERLAUF.shift()}
+ if(v===startSeite())VERLAUF=[];
+ V={v,...p};render();window.scrollTo(0,0)}
+// Eine Seite zurück; ohne Verlauf zum Dashboard
+function zurueck(){let z;while((z=VERLAUF.pop())&&z.v===V.v&&JSON.stringify(z)===JSON.stringify(V));
+ if(WAHL.liste)WAHL={liste:null,sel:new Set()};V=z||{v:startSeite()};render();window.scrollTo(0,0)}
 const MAGNAV=[['mstart','layout-dashboard','Dashboard'],['mauftraege','clipboard-check','Aufträge'],['mausgabe','send','Ausgabe'],['mnachschub','package','Nachschub'],['msuche','search','Suche']];
 const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
 const ADMBOTTOM=[['adash','layout-dashboard','Dashboard'],['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['amehr','menu','Mehr']];
@@ -1197,7 +1273,9 @@ function profilMenue(){
 }
 function head(t,sub,back){
  const r=isAdm()?'admin':'mag',n=ungelesen(r);
- return `<header class="top">${back?`<button class="back" data-go="${back}" aria-label="Zurück">‹</button>`:''}<div style="min-width:0"><div class="t">${esc(t)}</div>${sub?`<div class="s">${esc(sub)}</div>`:''}</div>
+ // Zurück: zuerst zur vorher besuchten Seite, sonst zur Übersichts-Seite, sonst zum Dashboard
+ const zk=VERLAUF.length||(!back&&V.v!==startSeite())?'<button class="back" data-zurueck aria-label="Zurück">‹</button>':back?`<button class="back" data-go="${back}" aria-label="Zurück">‹</button>`:'';
+ return `<header class="top">${zk}<div style="min-width:0"><div class="t">${esc(t)}</div>${sub?`<div class="s">${esc(sub)}</div>`:''}</div>
  <img src="${LOGO}" alt="Stadt Schaffhausen">${profilMenue()}<button class="bell" data-go="${isAdm()?'ameld':'mmeld'}" aria-label="Meldungen">${ico('bell',22)}${n?`<i>${n}</i>`:''}</button></header>`;
 }
 function shell(t,sub,back,body,extra=''){
@@ -1316,23 +1394,48 @@ function vMStart(){
  <h2>Schnellzugriff</h2><div class="qa"><button data-go="mausgabe"><span>📤</span>Ausgabe erfassen</button><button data-go="mnachschub"><span>📦</span>Nachschub bestellen</button></div>`);
 }
 
+/* ===== Aufträge: gemeinsame Bausteine (Admin und Magaziner) ===== */
+let AUFQ='';// Suchtext in der Auftragsliste
+// Tages-Schild für den Termin: gelb = heute, rot = überfällig (nur offene Aufträge)
+function tagSchild(o){const d=new Date(o.termin),off=!['ausgeliefert','abgeschlossen'].includes(o.status);
+ const u=off&&d<new Date(new Date().setHours(0,0,0,0));
+ return `<span class="tagd ${heute(d)&&off?'h':u?'u':''}" title="${dwt(d)}">${WT[d.getDay()]}<b>${d.getDate()}</b><small>${p2(d.getMonth()+1)}.</small></span>`}
+const artIcon=o=>o.bezug==='Abholen'?'🏃 Abholung':'🚚 Lieferung';
+const aufSuche=L=>{const q=AUFQ.trim().toLowerCase();return q?L.filter(o=>[o.nr,o.objekt,o.besteller,o.ks].join(' ').toLowerCase().includes(q)):L};
+// Farbe des linken Rands einer Auftrags-Karte
+const aufFarbe=o=>({gerichtet:'r',warten:'r',neu:'y',nachrichten:'y',ausliefern:'p',abholung:'p',ausgeliefert:'ol'}[o.status]||'');
+function aufKopf(chips,akt,go,pdf){
+ return `<div class="atb"><label class="asrch"><span>🔍</span><input id="aufq" value="${esc(AUFQ)}" placeholder="Nr., Objekt oder Hauswart suchen …" aria-label="Aufträge suchen"></label>${pdf?`<button class="btn sm" data-go="apdf">＋ ${modus()==='handy'?'PDF':'PDF-Bestellung'}</button>`:''}</div>
+ <div class="achips">${chips.map(([k,t,n,rot])=>`<button class="${akt===k?'on':''} ${rot&&n?'rd':''}" data-go="${go}" data-tab="${k}">${t}<b>${n}</b></button>`).join('')}</div>`}
+// Karte fürs Handy
+function aufKarte(o,ziel,txt){
+ return `<button class="akarte ${aufFarbe(o)}" data-go="${ziel}" data-id="${o.id}">${tagSchild(o)}<span class="tx"><b class="o">${esc(o.objekt)}</b><small>${esc(o.nr)} · ${esc(o.besteller)} · ${artIcon(o)}</small>${txt?`<small class="bad">${txt}</small>`:''}<span class="ft">${oChip(o)}<span class="bar"><i style="width:${fortschritt(o)}%"></i></span><small>${o.pos.filter(p=>p.ger!==null).length}/${o.pos.length}</small></span></span><span class="go">›</span></button>`}
+// Schritt-Anzeige eines Auftrags
+function aufSchritte(o){
+ const S6=['Hochgeladen','Gerichtet','Entscheid','Geliefert','In Access','Fertig'];
+ const i={neu:1,nachrichten:1,gerichtet:2,warten:2,ausliefern:3,abholung:3,ausgeliefert:4,abgeschlossen:6}[o.status]??1;
+ return `<div class="astep">${S6.map((t,k)=>`<div class="${k<i?'d':k===i?'c':''}"><i></i>${t}</div>`).join('')}</div>`}
 /* ===== Magaziner: Aufträge ===== */
 const fortschritt=o=>{const d=o.pos.filter(p=>p.ger!==null).length;return Math.round(d/o.pos.length*100)};
 function vMAuftraege(){
  const tab=V.tab||'richten';
  const L={richten:S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)),wartet:S.orders.filter(o=>['warten','gerichtet'].includes(o.status)),erledigt:S.orders.filter(o=>['ausgeliefert','abgeschlossen'].includes(o.status))};
- const karte=o=>{const f=fehlPos(o),h=heute(o.termin)&&!['ausgeliefert','abgeschlossen'].includes(o.status);
-  return `<button class="oc ${h?'r':o.status==='warten'?'p':''}" data-go="mauftrag" data-id="${o.id}"><span class="top"><span>${esc(o.nr)}</span><span class="when ${h?'h':''}">${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${kurzTag(o.termin)}</span></span><b class="o">${esc(o.objekt)}</b>
-  <span class="top"><span>${o.status==='warten'||o.status==='gerichtet'?(f.length?'fehlt: '+f.map(p=>(p.menge-p.ger)+' '+p.einheit+' '+p.name).join(', '):'beim Admin'):esc(o.besteller)+' · '+o.pos.length+' Positionen'}</span>${oChip(o)}</span>${tab==='richten'?`<span class="bar"><i style="width:${fortschritt(o)}%"></i></span>`:''}</button>`};
- return shell('Aufträge richten','Bestellungen der Hauswarte',null,`${seg(tab,[['richten','Zu richten · '+L.richten.length],['wartet','Wartet · '+L.wartet.length],['erledigt','Erledigt']],'mauftraege')}
- ${L[tab].length?L[tab].map(karte).join(''):`<div class="card muted">${tab==='richten'?'Nichts zu richten. Neue Bestellungen lädt der Admin hoch.':tab==='wartet'?'Kein Auftrag wartet.':'Noch nichts erledigt.'}</div>`}
+ Object.values(L).forEach(x=>x.sort((a,b)=>a.termin<b.termin?-1:1));L.erledigt.reverse();
+ const list=aufSuche(L[tab]);
+ const fehlTxt=o=>['warten','gerichtet'].includes(o.status)?(fehlPos(o).length?'fehlt: '+fehlPos(o).map(p=>(p.menge-p.ger)+' '+p.einheit+' '+p.name).join(', '):'beim Admin'):'';
+ const kopf=aufKopf([['richten','Zu erledigen',L.richten.length,1],['wartet','Wartet',L.wartet.length],['erledigt','Erledigt',L.erledigt.length]],tab,'mauftraege');
+ const leer=`<div class="card muted">${AUFQ?'Kein Auftrag passt zur Suche.':tab==='richten'?'Nichts zu richten. Neue Bestellungen lädt der Admin hoch. 👍':tab==='wartet'?'Kein Auftrag wartet.':'Noch nichts erledigt.'}</div>`;
+ let inhalt;
+ if(modus()==='handy')inhalt=list.length?`<div class="aklist">${list.map(o=>aufKarte(o,'mauftrag',esc(fehlTxt(o)))).join('')}</div>`:leer;
+ else inhalt=list.length?`<div class="apan"><table class="atab"><tr><th>Termin</th><th>Objekt / Hauswart</th><th>Nr.</th><th>Art</th><th>Fortschritt</th><th>Status</th><th></th></tr>${list.map(o=>`<tr class="click" data-go="mauftrag" data-id="${o.id}"><td>${tagSchild(o)}</td><td><b>${esc(o.objekt)}</b><small>${esc(o.besteller)}</small>${fehlTxt(o)?`<small class="bad">${esc(fehlTxt(o))}</small>`:''}</td><td>${esc(o.nr)}</td><td>${artIcon(o)}</td><td>${o.pos.filter(p=>p.ger!==null).length} / ${o.pos.length} Pos.<span class="bar"><i style="width:${fortschritt(o)}%"></i></span></td><td>${oChip(o)}</td><td class="pfeil">›</td></tr>`).join('')}</table></div>`:leer;
+ return shell('Aufträge','Bestellungen der Hauswarte',null,`${kopf}${inhalt}
  ${tab==='wartet'&&L.wartet.length?'<p class="muted">Ist fehlendes Material eingetroffen? Auftrag öffnen und «Nachlieferung richten» tippen.</p>':''}`);
 }
 function posZeile(o,p,i,edit){
  const a=artX(p.artnr),z=posZustand(p),nach=o.status==='nachrichten',ort=S.zeigeOrt;
  const sym={g:'✓',t:'−',f:'✕'}[z]||'';
  let h=`<div class="r2 ${z==='g'&&!edit?'':''}">${edit?`<button class="cb ${z}" data-wahl="${z==='g'?'reset':'g'}" data-i="${i}" aria-label="ganz gerichtet">${sym}</button>`:`<span class="cb ${z}">${sym}</span>`}
- <span class="q">${p.menge}<small>${esc(p.einheit)}</small></span><span class="n">${esc(p.name)}${!p.artnr?' <span class="chip c-ger">eigener</span>':''}<small>${p.artnr||'ohne Nr.'}${ort&&a?' · <b>'+ortKurz(a.ort)+'</b>':''}${p.bem?' · '+esc(p.bem):''}${nach&&p.ger0>0?' · '+p.ger0+' schon gerichtet':''}</small></span>
+ <span class="em">${artBild(a)}</span><span class="q">${p.menge}<small>${esc(p.einheit)}</small></span><span class="n">${esc(p.name)}${!p.artnr?' <span class="chip c-ger">eigener</span>':''}<small>${p.artnr||'ohne Nr.'}${ort&&a?' · <b>'+ortKurz(a.ort)+'</b>':''}${p.bem?' · '+esc(p.bem):''}${nach&&p.ger0>0?' · '+p.ger0+' schon gerichtet':''}</small></span>
  ${edit?`<span class="ib"><button data-wahl="${z==='t'?'reset':'t'}" data-i="${i}" class="${z==='t'?'t':''}" ${p.menge<2?'disabled':''}>−<small>TEIL</small></button><button data-wahl="${z==='f'?'reset':'f'}" data-i="${i}" class="${z==='f'?'f':''}">✕<small>FEHLT</small></button></span>`:''}</div>`;
  if(p.ger!==null&&p.ger<p.menge){const off=p.menge-p.ger;
   h+=`<div class="fx">${z==='t'?'nur '+p.ger+' da · ':''}${off} ${esc(p.einheit)} fehlen${edit?` · <select data-grund="${i}" aria-label="Grund">${GRUENDE.map(g=>`<option ${g===p.grund?'selected':''}>${g}</option>`).join('')}</select>${z==='t'?` <button class="lnk" data-wahl="t" data-i="${i}">Menge ändern</button>`:''}${p.artnr?(p.imKorb?' · ✓ im Nachschub':` <button class="lnk" data-nbpos="${i}">🛒 nachbestellen</button>`):''}`:' · '+esc(p.grund)}</div>`}
@@ -1352,6 +1455,18 @@ function vMAuftrag(){
  else if(['ausliefern','abholung'].includes(o.status)){const ab=o.status==='abholung';
   info=`<div class="msg"><b>Admin: ${ab?'Hauswart holt ab':'Bitte liefern'}${o.restOffen?' · Rest folgt später':''}</b>${esc(o.adminText||'')}</div><label class="f"><span>${ab?'Abgeholt von':'Übergeben an'}</span><input id="uebergabe" value="${esc(o.besteller)}"></label><button class="btn" data-ausgeliefert="${o.id}">${ab?'Abgeholt bestätigen':'Ausgeliefert bestätigen'}</button>`}
  else info=`<div class="hint">Erledigt. Der Admin übernimmt den Auftrag in Access.</div>`;
+ const pc=modus()!=='handy';
+ const kopfM=`<div class="sum2"><span><b class="w">${esc(o.objekt)}</b><small>${artIcon(o)} ${kurzTag(o.termin)} · ${esc(o.besteller)} · ${esc(o.nr)}${o.bem?' · «'+esc(o.bem)+'»':''}</small></span><span><b>${fertig} / ${o.pos.length}</b> erledigt</span></div><div class="bar sq"><i style="width:${fortschritt(o)}%"></i></div>`;
+ if(pc){
+  // PC und Tablet: links die Positionen, rechts Zusammenfassung mit den Knöpfen
+  const knopf=act.replace('<div class="act">','<div class="aside-act">');
+  return shell('Auftrag richten',o.nr,'mauftraege',`<div class="arich"><div>${kopfM}
+  <div class="tools"><span class="muted">${nach?'Nur offene Positionen sind wählbar.':edit?'Kästchen = ganz · rechts Teil oder Fehlt':oChip(o)}</span><button class="tog ${S.zeigeOrt?'on':''}" data-ortan>📍 Lagerort</button></div>
+  <div class="list tight">${liste.map(([p,i])=>posZeile(o,p,i,edit)).join('')}</div>
+  ${erl.length?`<p class="muted">Schon erledigt: ${erl.map(p=>p.menge+' '+esc(p.einheit)+' '+esc(p.name)).join(' · ')}</p>`:''}</div>
+  <div class="card asum"><div class="nr">FORTSCHRITT</div><div class="abig">${fertig} / ${o.pos.length}</div><span class="bar"><i style="width:${fortschritt(o)}%"></i></span>
+  <p style="margin:12px 0 4px">${artIcon(o)} ${kurzTag(o.termin)} · ${esc(o.besteller)}<br><span class="muted">${esc(o.nr)} · KS ${esc(o.ks)}</span></p>${aufSchritte(o)}${knopf}${info}</div></div>`);
+ }
  return shell('Auftrag richten',o.nr,'mauftraege',`<div class="sum2"><span><b class="w">${esc(o.objekt)}</b><small>${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${kurzTag(o.termin)} · ${esc(o.besteller)}${o.bem?' · «'+esc(o.bem)+'»':''}</small></span><span><b>${fertig} / ${o.pos.length}</b> erledigt</span></div><div class="bar sq"><i style="width:${fortschritt(o)}%"></i></div>
  <div class="tools"><span class="muted">${nach?'Nur offene Positionen sind wählbar.':edit?'Kästchen = ganz · rechts Teil oder Fehlt':oChip(o)}</span><button class="tog ${S.zeigeOrt?'on':''}" data-ortan>📍 Lagerort</button></div>
  <div class="list tight">${liste.map(([p,i])=>posZeile(o,p,i,edit)).join('')}</div>
@@ -1573,6 +1688,17 @@ function mAktion(m){const [t,id]=m.ref||[];
  if(t==='nb'){const n=S.nbs.find(x=>x.id===id);return isAdm()&&n?.status==='gesendet'?'Bestellen':isAdm()&&n?.status==='erhalten'?'Abschliessen':'Ansehen'}
  if(t==='aus'){const a=S.ausg.find(x=>x.id===id);return isAdm()&&a&&!a.inAccess?'In Access':'Ansehen'}
  return 'Öffnen'}
+/* Handy: eine Zeile mit den Personen, die gerade online sind */
+function onlineZeile(){
+ const L=onlineListe().filter(x=>x.on);
+ return `<button class="donl" ${isAdm()?'data-go="abenutzer"':''}><span class="ddot on"></span><b>Online:</b><span class="dl">${L.length?L.map(x=>esc(x.u.name.split(' ')[0])+(x.geraete.length?' <small>('+esc(x.geraete.join(', '))+')</small>':'')).join(' · '):'niemand'}</span></button>`;
+}
+/* Dashboard-Bereich «Wer ist online» */
+function onlinePan(){
+ const L=onlineListe(),n=L.filter(x=>x.on).length;
+ return `<div class="pan ${istZu('online')?'zu':''}"><h3>${klappKopf('online','👥 Wer ist online',n+' online')}<span class="n" style="background:#1E7B34">${n}</span>${isAdm()?'<button class="lnk2" data-go="abenutzer">Benutzer ›</button>':''}</h3>
+ <div class="bd">${L.map(x=>`<div class="dmini"><span class="ddot ${x.on?'on':''}"></span><span class="tx"><b>${esc(x.u.name)}${x.u.id===S.me?' <span class="muted">(ich)</span>':''}</b><small>${x.u.rolle==='admin'?'Admin':'Magazin'} · ${x.on?'online'+(x.geraete.length?' auf '+x.geraete.join(', '):''):x.u.aktiv?'zuletzt '+wann(x.u.aktiv):'noch nie angemeldet'}</small></span></div>`).join('')||'<span class="muted">Noch keine Benutzer.</span>'}</div></div>`;
+}
 let KD=[];// Daten der Kacheln, fürs kompakte Handy-Dashboard
 const kachel=(c,ic,z,l,sub,go,extra='')=>(KD.push([c,ic,z,l,sub,go,extra]),`<button class="dk ${c}" ${go?`data-go="${go}"`:''} ${extra}><span class="dk1"><span class="dki">${ico(ic,22)}</span>${z!==''?`<b>${z}</b>`:''}</span><span class="dkl">${esc(l)}</span><small>${esc(sub)}</small><span class="dkg">${ico('chevron-right',18)}</span></button>`);
 let DTAB='glocke';// Handy: welcher Bereich unten offen ist
@@ -1635,9 +1761,9 @@ function vDash(){
   if(DTAB==='glocke')inhalt=(alle.slice(0,4).map(m=>{const k=MKAT[mKat(m)];return `<button class="dz ${m.read?'read':''}" data-openmsg="${m.id}"><span class="dmi ${k[2]}">${ico(k[1],17)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}</small></span><span class="dr"><small>${m.read?'':'<i class="dot"></i>'}${heute(m.t)?zeit(m.t):dch(m.t).slice(0,6)}</small><em>${mAktion(m)} ›</em></span></button>`}).join('')||'<div class="leer">Keine Meldungen.</div>')+`<div class="dfuss"><button data-go="${adm?'ameld':'mmeld'}">Alle ${alle.length} Meldungen ›</button>${un?'<button data-allread>✓ Alle gelesen</button>':''}</div>`;
   if(DTAB==='termine')inhalt=(auf.slice(0,4).map(o=>{const d=new Date(o.termin);return `<button class="dz" data-go="${adm?'aauftrag':'mauftrag'}" data-id="${o.id}"><span class="dd ${heute(d)?'h':''}">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="tx"><b>${esc(o.objekt)}</b><small>${esc(o.nr)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'}</small></span><span class="dr">${oChip(o)}</span></button>`}).join('')||'<div class="leer">Keine Termine.</div>')+`<div class="dfuss"><button data-go="${adm?'aauftraege':'mauftraege'}">Alle Aufträge ›</button></div>`;
   if(DTAB==='nb')inhalt=(nbL.slice(0,4).map(n=>`<button class="dz" data-go="${adm?'anbdet':'mnachschub'}" data-id="${n.id}" ${adm?'':'data-tab="unterwegs"'}><span class="dmi p">${ico('truck',17)}</span><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel${n.liefertermin?' · erwartet '+kurzTag(n.liefertermin):''}</small></span><span class="dr">${nChip(n)}</span></button>`).join('')||'<div class="leer">Nichts unterwegs.</div>')+`<div class="dfuss"><button data-go="${adm?'anb':'mnachschub'}" ${adm?'':'data-tab="unterwegs"'}>Alle Nachbestellungen ›</button></div>`;
-  return shell('Dashboard',gruss()+', '+(wer()||'').split(' ')[0],null,`${top}${grid}<div class="dtabs">${tabs.map(t=>`<button class="${DTAB===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='glocke'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
+  return shell('Dashboard',gruss()+', '+(wer()||'').split(' ')[0],null,`${top}${grid}${onlineZeile()}<div class="dtabs">${tabs.map(t=>`<button class="${DTAB===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='glocke'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
  }
- const rechts=dashTermine(adm?'aauftrag':'mauftrag')+dashNb(adm?'anbdet':'mnachschub',adm?'':'unterwegs');
+ const rechts=onlinePan()+dashTermine(adm?'aauftrag':'mauftrag')+dashNb(adm?'anbdet':'mnachschub',adm?'':'unterwegs');
  return shell(gruss()+', '+(wer()||'').split(' ')[0],modus()==='handy'?dwt(new Date()):(adm?'Admin · ':'')+dwt(new Date())+' · Magazin HBA',null,
   `<h2 class="dh">${ico('layout-dashboard',16)} Arbeiten</h2><div class="dks">${K.join('')}</div>
   <h2 class="dh">${ico('bell',16)} Meldungen und Termine</h2><div class="dash2"><div>${glocke}</div><div>${rechts}</div></div>`);
@@ -1660,9 +1786,15 @@ function vAPdf(){
 }
 function vAAuftraege(){
  const f=V.tab||'offen';
- const list=S.orders.filter(o=>f==='alle'||(f==='offen'?o.status!=='abgeschlossen':o.status==='abgeschlossen'));
- return shell('Aufträge','Bestellungen der Hauswarte',null,`<div class="tb"><span style="flex:1">${seg(f,[['offen','Offen'],['alle','Alle'],['fertig','Abgeschlossen']],'aauftraege')}</span><button class="btn sm" data-go="apdf">＋ PDF-Bestellung</button></div>
- ${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Termin</th><th>Besteller (HW)</th><th>Objekt</th><th>Gerichtet von</th><th>Pos.</th><th>Status</th></tr>${list.map(o=>`${wahlTr('order:'+o.id,`data-go="aauftrag" data-id="${o.id}"`)}<td>${esc(o.nr)}</td><td>${dch(o.termin)}</td><td>${esc(o.besteller)}</td><td>${esc(o.objekt)}</td><td>${esc(gerichtetVon(o))}</td><td>${o.pos.length}</td><td>${oChip(o)}</td></tr>`).join('')}</table></div>${list.length?'':'<p class="muted">Keine Aufträge.</p>'}${wahlLeiste(WREFS=list.map(o=>'order:'+o.id))}`);
+ const F={offen:o=>o.status!=='abgeschlossen',ent:o=>['gerichtet','warten'].includes(o.status),mag:o=>['neu','nachrichten'].includes(o.status),unterwegs:o=>['ausliefern','abholung'].includes(o.status),access:o=>o.status==='ausgeliefert',fertig:o=>o.status==='abgeschlossen',alle:()=>true};
+ const n=k=>S.orders.filter(F[k]).length;
+ const list=aufSuche(S.orders.filter(F[f]||F.offen)).sort((a,b)=>f==='fertig'||f==='alle'?(a.termin<b.termin?1:-1):(a.termin<b.termin?-1:1));
+ const kopf=aufKopf([['offen','Alle offen',n('offen')],['ent','Entscheiden',n('ent'),1],['mag','Im Magazin',n('mag')],['unterwegs','Lieferung/Abholung',n('unterwegs')],['access','In Access?',n('access'),1],['fertig','Abgeschlossen',n('fertig')],['alle','Alle',n('alle')]],f,'aauftraege',true);
+ const leer=`<div class="card muted">${AUFQ?'Kein Auftrag passt zur Suche.':'Keine Aufträge in diesem Filter.'}</div>`;
+ let inhalt;
+ if(modus()==='handy'&&!wahlAn())inhalt=list.length?`<div class="aklist">${list.map(o=>aufKarte(o,'aauftrag','')).join('')}</div>`:leer;
+ else inhalt=list.length?`<div class="apan scroll"><table class="atab"><tr>${wahlTh()}<th>Termin</th><th>Objekt / Hauswart</th><th>Nr.</th><th>Art</th><th>Fortschritt</th><th>Gerichtet von</th><th>Status</th><th></th></tr>${list.map(o=>`${wahlTr('order:'+o.id,`data-go="aauftrag" data-id="${o.id}"`,o.status==='gerichtet'?'hl':'')}<td>${tagSchild(o)}</td><td><b>${esc(o.objekt)}</b><small>${esc(o.besteller)} · KS ${esc(o.ks)}</small></td><td>${esc(o.nr)}</td><td>${artIcon(o)}</td><td>${o.pos.filter(p=>p.ger!==null).length} / ${o.pos.length} Pos.<span class="bar"><i style="width:${fortschritt(o)}%"></i></span></td><td>${esc(gerichtetVon(o))}</td><td>${oChip(o)}</td><td class="pfeil">›</td></tr>`).join('')}</table></div>`:leer;
+ return shell('Aufträge','Bestellungen der Hauswarte',null,`${kopf}<div class="awahl">${wahlKnopf()}</div>${inhalt}${wahlLeiste(WREFS=list.map(o=>'order:'+o.id))}`);
 }
 // Wer hat den Auftrag gerichtet? (aus dem Verlauf)
 const gerichtetVon=o=>{const l=[...(o.log||[])].reverse().find(x=>/gerichtet/i.test(x.x));return l?l.w:'–'};
@@ -1670,21 +1802,29 @@ let entsch=null;
 function vAAuftrag(){
  const o=S.orders.find(x=>x.id===V.id);if(!o)return vAAuftraege();
  const fehl=fehlPos(o),lief=o.bezug!=='Abholen';
- const pl=o.pos.map(p=>{const z=posZustand(p);return `<div class="pl"><span class="q">${p.menge} ${esc(p.einheit)}</span><span class="n">${esc(p.name)}<small>${p.artnr||'eigener Artikel'}${p.imKorb?' · im Nachschub':''}</small></span>${z==='g'?'<span class="ok">✓ ganz</span>':z==='t'?`<span class="bad">${p.ger} von ${p.menge} · ${esc(p.grund)}</span>`:z==='f'?`<span class="bad">fehlt · ${esc(p.grund)}</span>`:'<span class="muted">offen</span>'}</div>`}).join('');
+ const pl0=o.pos.map(p=>{const z=posZustand(p);return `<div class="pl"><span class="q">${p.menge} ${esc(p.einheit)}</span><span class="n">${esc(p.name)}<small>${p.artnr||'eigener Artikel'}${p.imKorb?' · im Nachschub':''}</small></span>${z==='g'?'<span class="ok">✓ ganz</span>':z==='t'?`<span class="bad">${p.ger} von ${p.menge} · ${esc(p.grund)}</span>`:z==='f'?`<span class="bad">fehlt · ${esc(p.grund)}</span>`:'<span class="muted">offen</span>'}</div>`}).join('');
  let rechts='';
  if(o.status==='gerichtet'||o.status==='warten'){
   const opt=fehl.length?[['ausliefern','🚚 Vorhandenes liefern, Rest folgt','Lieferung '+dwt(o.termin)+' · Rest als Nachlieferung'],['abholung','🏃 Vorhandenes abholen lassen, Rest folgt','Hauswart holt ab'],...(o.status!=='warten'?[['warten','⏳ Erst liefern, wenn alles da ist','Auftrag wartet auf Nachschub']]:[])]:[['ausliefern','🚚 Lieferung auslösen','Lieferung '+dwt(o.termin)],['abholung','🏃 Abholung melden','Hauswart holt ab']];
   const rec=lief?'ausliefern':'abholung';if(!entsch||!opt.some(x=>x[0]===entsch))entsch=rec;
-  rechts=`<div class="card"><div class="ti">Entscheid</div>${fehl.length?`<div class="bad" style="margin-bottom:6px">Es fehlen: ${fehl.map(p=>`${p.menge-p.ger} ${esc(p.einheit)} ${esc(p.name)}`).join(', ')}</div>`:'<div class="ok" style="margin-bottom:6px">Alles vollständig gerichtet.</div>'}
+  rechts=`<div class="card"><div class="ti">⚖️ Entscheid</div>${fehl.length?`<div class="bad" style="margin-bottom:6px">Es fehlen: ${fehl.map(p=>`${p.menge-p.ger} ${esc(p.einheit)} ${esc(p.name)}`).join(', ')}</div>`:'<div class="ok" style="margin-bottom:6px">Alles vollständig gerichtet.</div>'}
   ${opt.map(([k,t,s])=>`<button class="dec ${entsch===k?'rec':''}" data-ent="${k}"><b>${t}</b>${s}</button>`).join('')}
   <label class="f" style="margin-top:10px"><span>Nachricht an Magaziner</span><textarea id="atext" rows="2">${entsch==='abholung'?'Hauswart holt ab.':entsch==='warten'?'Bitte warten, bis der Nachschub da ist.':'Bitte am '+dwt(o.termin)+' liefern.'}${fehl.length&&entsch!=='warten'?' Rest folgt nach Eingang.':''}</textarea></label>
-  ${empfWahl(o.an||'')}<button class="btn" data-entsch="${entsch}">An Magaziner senden</button></div>`}
+  ${empfWahl(o.an||'')}<button class="btn ${modus()==='handy'?'anurpc':''}" data-entsch="${entsch}">An Magaziner senden</button></div>`}
  else if(['ausliefern','abholung'].includes(o.status))rechts=`<div class="card"><div class="ti">Beim Magazin</div><p>Wartet auf «${o.status==='abholung'?'Abgeholt':'Ausgeliefert'}» vom Magaziner.</p><button class="btn2" data-adminausg>Selbst als erledigt bestätigen</button></div>`;
  else if(o.status==='ausgeliefert')rechts=`<div class="card"><div class="ti">Abschluss</div><p>Dateien herunterladen und in der Access-Materialverwaltung einlesen.</p>${dateiKnoepfe('order:'+o.id)}<button class="btn" data-abschluss>In Access übernommen · abschliessen</button></div>`;
  else if(['neu','nachrichten'].includes(o.status))rechts=`<div class="card"><div class="ti">Im Magazin</div><p>Der Magaziner ${o.status==='neu'?'richtet den Auftrag':'richtet die Nachlieferung'}.</p></div>`;
  else rechts=`<div class="card"><div class="ti">Abgeschlossen</div>${dateiKnoepfe('order:'+o.id)}</div>`;
- return shell('Auftrag '+o.nr,o.objekt,'aauftraege',`<div class="cols"><div class="card"><div class="nr">${esc(o.nr)} · ${esc(o.besteller)} · KS ${esc(o.ks)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${dwt(o.termin)}</div><div class="ti">${esc(o.objekt)} ${oChip(o)}</div>${pl}
- <h2>Verlauf</h2>${o.log.map(l=>`<div class="nr">${datZeit(l.t)} · ${esc(l.w)}: ${esc(l.x)}</div>`).join('')}</div><div>${rechts}<button class="btn2 warn2" data-del1="order:${o.id}" style="margin-top:12px">🗑 Auftrag löschen</button></div></div>`);
+ // Positionen als Tabelle mit Bild, Lagerort und Ergebnis des Richtens
+ const pc=modus()!=='handy';
+ const zust=p=>{const z=posZustand(p);return z==='g'?'<span class="ok">✓ ganz</span>':z==='t'?`<span class="bad">${p.ger} von ${p.menge}</span><small class="bad">${esc(p.grund)}</small>`:z==='f'?`<span class="bad">fehlt</span><small class="bad">${esc(p.grund)}</small>`:'<span class="muted">offen</span>'};
+ const pos=`<table class="atab apos"><tr><th></th><th>Menge</th><th>Artikel</th>${pc?'<th>Lagerort</th>':''}<th>Gerichtet</th></tr>${o.pos.map(p=>{const a=p.artnr?artX(p.artnr):null;return `<tr><td class="ab"><span class="em">${a?artBild(a):'📦'}</span></td><td><b>${p.menge} ${esc(p.einheit)}</b></td><td><b>${esc(p.name)}</b><small>${p.artnr?'Nr. '+p.artnr:'eigener Artikel'}${p.imKorb?' · im Nachschub':''}</small></td>${pc?`<td>${a&&a.ort?`<span class="ortk">${esc(ortKurz(a.ort))}</span>`:'<span class="muted">–</span>'}</td>`:''}<td>${zust(p)}</td></tr>`}).join('')}</table>`;
+ const fakten=`<div class="afakt"><div><span>Nr.</span><b>${esc(o.nr)}</b></div><div><span>Hauswart</span><b>${esc(o.besteller)}</b></div><div><span>Kostenstelle</span><b>${esc(o.ks)}</b></div><div><span>Art</span><b>${artIcon(o)}</b></div><div><span>Termin</span><b>${dwt(o.termin)}</b></div></div>`;
+ const verlauf=`<div class="avl"><div class="h">Verlauf</div>${[...o.log].reverse().map(l=>`<div><i></i><span>${esc(l.x)} <small>· ${esc(l.w)} · ${datZeit(l.t)}</small></span></div>`).join('')}</div>`;
+ const menue=`<details class="amenu"><summary aria-label="Weitere Aktionen">⋯</summary><div><div class="gh">Dateien</div>${dateiKnoepfe('order:'+o.id)}<button class="btn2 warn2" data-del1="order:${o.id}">🗑 Auftrag löschen</button></div></details>`;
+ const senden=!pc&&(o.status==='gerichtet'||o.status==='warten')?`<div class="asticky"><button class="btn" data-entsch="${entsch}">An Magaziner senden</button></div>`:'';
+ return shell('Auftrag '+o.nr,o.objekt,'aauftraege',`<div class="adet"><div class="apan"><div class="ahd"><h1>${esc(o.objekt)} ${oChip(o)}</h1><span class="muted">Bestellung von ${esc(o.besteller)}</span>${menue}</div>${fakten}${aufSchritte(o)}${pos}${verlauf}</div>
+ <div>${rechts}<p class="muted" style="text-align:center;font-size:12px">Dateien und «Auftrag löschen» unter ⋯ oben rechts</p></div></div>${senden}`);
 }
 const dateiKnoepfe=ref=>`<div><button class="att" data-file="pdf" data-ref="${ref}">📄 PDF</button><button class="att" data-file="xlsx" data-ref="${ref}">📊 Excel</button><button class="att" data-file="csv" data-ref="${ref}">⬇ CSV</button></div>`;
 function vANb(){
@@ -1837,7 +1977,7 @@ function render(){
  if(S.me&&!isAdm()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
- if(fokus&&/^(listq|suchq|afq|hwq|hfq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
+ if(fokus&&/^(listq|suchq|afq|hwq|hfq|aufq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
  if(window.QRCode)document.querySelectorAll('[data-qrbild]').forEach(el=>{try{el.innerHTML=`<img src="${qrBild(el.dataset.qrbild,220)}" alt="QR-Code">`}catch(e){}});
  setTimeout(artLinkPruefen,0);
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
@@ -2155,6 +2295,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button,[data-go],tr[data-go],tr[data-m],tr[data-wsel]');if(!b||b.closest('.modal:not(.maske)')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
  if(d.x!==undefined){if(b.closest('.maske')){delete V.m;MBILD=null;render()}else b.closest('.modal')?.remove();return}
  // Scannen, Strichcodes, Drucken, Schalter
+ if(d.zurueck!==undefined){zurueck();return}
  if(d.scan){scanStart(d.scan);return}
  if(d.lern){scanStart({lern:+d.lern});return}
  if(d.druck){druckDialog(d.druck);return}
@@ -2360,6 +2501,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='afq'){AF.q=t.value;render()}
  if(t.id==='hwq'){hwQ=t.value;render()}
  if(t.id==='hfq'){HF.q=t.value;render()}
+ if(t.id==='aufq'){AUFQ=t.value;render()}
  if(t.id==='ausbem')S.ausBem=t.value;
 });
 document.addEventListener('change',async e=>{const t=e.target;
@@ -2405,13 +2547,13 @@ async function sitzungStarten(){
  if(!ich||ich.gesperrt){geladen=false;await sb.auth.signOut();S.me=null;S.users=[];LOGIN.zustand='gesperrt';render();return}
  try{await allesLaden()}catch(e){console.error(e);LOGIN.zustand='anmelden';LOGIN.fehler='Daten konnten nicht geladen werden. Internet prüfen und Seite neu laden.';S.me=null;render();return}
  sb.from('profiles').update({aktiv:new Date().toISOString()}).eq('id',S.me).then(()=>{});
- liveStarten();V={v:isAdm()?'adash':'mstart'};render();
+ liveStarten();onlineStarten();V={v:isAdm()?'adash':'mstart'};render();
  pushPruefen().then(render);
  const mq=new URLSearchParams(location.search).get('msg');
  if(mq){history.replaceState(null,'',location.pathname);msgOeffnen(mq)}
 }
 async function abmelden(){
- try{liveKanal&&sb.removeChannel(liveKanal)}catch(e){}liveKanal=null;
+ try{liveKanal&&sb.removeChannel(liveKanal)}catch(e){}liveKanal=null;onlineStoppen();
  await sb.auth.signOut();S.me=null;S.als=null;save();geladen=false;FACE_OK=false;LOGIN.fehler='';V={v:'login'};
  ARTEN.forEach(([k,l])=>S[l]=[]);S.users=[];await sitzungStarten();
 }
