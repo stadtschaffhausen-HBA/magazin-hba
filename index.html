@@ -490,6 +490,73 @@ function melden(to,titel,text,ref,anh){
  save();toast('🔔 Gesendet '+(to==='admin'?'an Admin':'an Magazin')+': '+titel);
 }
 const ungelesen=r=>S.msgs.filter(m=>m.to===r&&!m.read).length;
+
+/* ===== Push-Nachrichten (Web-Push) =====
+   Der Server (Edge Function «push») schickt bei jeder neuen Meldung eine Nachricht an alle Geräte
+   der Empfänger-Rolle, auf denen Push eingeschaltet ist. Hier wird nur das Gerät an- und abgemeldet. */
+const PUSH_PUB='BMtuWd_82dwhv6t1y11N4SwNCBQnlgB1KOnyAHM4c7n2ds2y-hjHKWoVKid5H8KlEo-NU_OMEUm4SbafO5PzsAY';
+// Zustand dieses Geräts: laden | nein (Browser kann es nicht) | home (iPhone: erst zum Home-Bildschirm) | aus | ein | blockiert
+let PUSH={z:'laden',geraete:null};
+const istIOS=()=>/iPhone|iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const istHomeApp=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const b64u=t=>{const p='='.repeat((4-t.length%4)%4),r=atob((t+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+let swReg=null;
+async function swStarten(){
+ if(!('serviceWorker' in navigator))return null;
+ try{swReg=await navigator.serviceWorker.register('sw.js');return swReg}catch(e){console.error(e);return null}
+}
+async function pushPruefen(){
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){PUSH.z=istIOS()&&!istHomeApp()?'home':'nein';return}
+ if(Notification.permission==='denied'){PUSH.z='blockiert';return}
+ const r=swReg||await swStarten();const abo=r&&await r.pushManager.getSubscription();
+ PUSH.z=abo&&Notification.permission==='granted'?'ein':'aus';
+}
+async function pushEin(){
+ // Wichtig fürs iPhone: Erlaubnis direkt nach dem Tippen fragen, vor allem anderen
+ const erl=await Notification.requestPermission();
+ if(erl!=='granted'){PUSH.z=erl==='denied'?'blockiert':'aus';toast('Push nicht erlaubt');render();return}
+ try{
+  const r=swReg||await swStarten();await navigator.serviceWorker.ready;
+  let abo=await r.pushManager.getSubscription();
+  if(!abo)abo=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSH_PUB)});
+  const j=abo.toJSON();
+  const {error}=await sb.rpc('push_anmelden',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_geraet:geraetName()});
+  if(error)throw error;
+  PUSH.z='ein';PUSH.geraete=null;toast('✓ Push auf diesem Gerät eingeschaltet');
+ }catch(e){console.error(e);toast('⚠️ Push konnte nicht eingeschaltet werden');await pushPruefen()}
+ render();
+}
+async function pushAus(){
+ try{const r=swReg||await swStarten();const abo=r&&await r.pushManager.getSubscription();
+  if(abo){await sb.rpc('push_abmelden',{p_endpoint:abo.endpoint});await abo.unsubscribe()}}catch(e){console.error(e)}
+ PUSH.z='aus';PUSH.geraete=null;toast('Push auf diesem Gerät ausgeschaltet');render();
+}
+async function pushTest(){
+ const {data,error}=await sb.functions.invoke('push',{body:{aktion:'test'}});
+ if(error){let t=error.message;try{t=(await error.context.json()).fehler||t}catch(x){}toast('⚠️ '+t);return}
+ toast('✓ Test gesendet an '+data.gesendet+' Gerät'+(data.gesendet===1?'':'e'));
+}
+// Geräteliste (Admin: alle, sonst eigene)
+async function pushGeraeteLaden(){const {data}=await sb.from('push_abos').select('user_id,geraet,created_at').order('created_at');PUSH.geraete=data||[];render()}
+function pushKarte(){
+ const z=PUSH.z;
+ const txt={laden:'wird geprüft …',nein:'Dieser Browser kann keine Push-Nachrichten.',blockiert:'Im Browser blockiert. In den Einstellungen des Browsers bzw. iPhones (Mitteilungen › Magazin HBA) erlauben.',
+  home:'Auf dem iPhone geht Push nur in der App vom Home-Bildschirm: in Safari Teilen › «Zum Home-Bildschirm», dann die App dort öffnen.',
+  aus:'Neue Meldungen kommen als Nachricht aufs Gerät, auch wenn die App zu ist.',ein:'Neue Meldungen kommen als Nachricht auf dieses Gerät.'}[z];
+ if(PUSH.geraete===null&&S.me)pushGeraeteLaden();
+ const name=id=>S.users.find(u=>u.id===id)?.name||'?';
+ const gl=(PUSH.geraete||[]).filter(g=>echterAdm()||g.user_id===S.me);
+ return `<div class="card" style="max-width:620px"><div class="set" style="border-top:0;padding-top:0"><span><b>Push auf diesem Gerät</b><br><span class="muted">${txt}</span></span>
+ ${z==='ein'?'<button class="chip c-ger" data-pushaus style="border:0">Ein</button>':z==='aus'?'<button class="chip c-neu" data-pushein style="border:0">Aus</button>':''}</div>
+ ${z==='ein'?'<div class="set"><span><b>Test-Nachricht</b><br><span class="muted">an alle deine Geräte mit Push</span></span><button class="btn2" data-pushtest>Testen</button></div>':''}
+ ${gl.length?`<div class="set"><span><b>Geräte mit Push</b><br><span class="muted">${gl.map(g=>esc((echterAdm()?name(g.user_id)+' · ':'')+(g.geraet||'Gerät')+' · seit '+dch(g.created_at))).join('<br>')}</span></span></div>`:''}</div>`;
+}
+// App-Symbol: Zahl der ungelesenen Meldungen (wo das Gerät es kann)
+function badgeSetzen(){try{if(!S.me||!('setAppBadge' in navigator))return;const n=ungelesen(echterAdm()&&!S.als?'admin':'mag');n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+// Meldung öffnen, wenn eine Push-Nachricht angetippt wurde
+function msgOeffnen(id){const m=S.msgs.find(x=>x.id===id);if(!m)return false;
+ const b=document.createElement('button');b.dataset.openmsg=id;b.style.display='none';document.body.append(b);b.click();b.remove();return true}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.typ==='msg'&&e.data.msg&&S.me&&geladen)msgOeffnen(e.data.msg)});
 const fehlPos=o=>o.pos.filter(p=>p.ger!==null&&p.ger<p.menge);
 const GRUENDE=['nicht an Lager','folgt später','beschädigt','anderes'];
 // Zustand einer Position: g = ganz, t = Teil, f = fehlt, '' = noch nicht gewählt
@@ -971,7 +1038,8 @@ function vMeld(){
  const r=isAdm()?'admin':'mag';const list=S.msgs.filter(m=>m.to===r);
  return shell('Meldungen','',isAdm()?'aeingang':'mstart',`<div class="list tight">${list.map(m=>`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
  ${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}
- <div class="card" style="margin-top:18px"><div class="nr">Angemeldet als</div><div class="ti">${esc(wer())} · ${isAdm()?'Admin':'Magazin'}</div>${echterAdm()&&S.als?'<button class="btn" data-als="">Zurück zur Admin-Ansicht</button>':pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`);
+ <div style="margin-top:18px"></div>${pushKarte()}
+ <div class="card"><div class="nr">Angemeldet als</div><div class="ti">${esc(wer())} · ${isAdm()?'Admin':'Magazin'}</div>${echterAdm()&&S.als?'<button class="btn" data-als="">Zurück zur Admin-Ansicht</button>':pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`);
 }
 
 /* ===== Admin: Eingang «Zu erledigen» ===== */
@@ -1126,16 +1194,17 @@ function vAEinst(){
  const sw=(k,v)=>`<button class="${(S.ansicht||'auto')===k?'on':''}" data-ansicht="${k}">${v}</button>`;
  const tg=(k,t,s)=>`<div class="set"><span><b>${t}</b>${s?'<br><span class="muted">'+s+'</span>':''}</span><button class="chip ${S.einst[k]?'c-ger':'c-neu'}" data-einst="${k}" style="border:0">${S.einst[k]?'Ein':'Aus'}</button></div>`;
  return shell('Einstellungen','',null,`<div class="card" style="max-width:620px"><div class="set"><span><b>Ansicht</b><br><span class="muted">gilt für dieses Gerät · jetzt: ${({pc:'PC',tablet:'Tablet',handy:'Handy'})[modus()]}</span></span><span class="sw">${sw('auto','Auto')}${sw('pc','PC')}${sw('tablet','Tablet')}${sw('handy','Handy')}</span></div>
- ${tg('mail','Meldungen per Mail','mit PDF, Excel, CSV')}${tg('push','Push aufs Handy','')}${tg('face','Face ID','am Handy bei jedem Öffnen')}
+ ${tg('mail','Meldungen per Mail','mit PDF, Excel, CSV')}${tg('face','Face ID','am Handy bei jedem Öffnen')}
  <div class="set"><span><b>Lagerort beim Richten anzeigen</b><br><span class="muted">Standard für den Magaziner</span></span><button class="chip ${S.zeigeOrt?'c-ger':'c-neu'}" data-ortan style="border:0">${S.zeigeOrt?'Ein':'Aus'}</button></div>
  </div>
+ ${pushKarte()}
  <div class="card" style="max-width:620px"><div class="set" style="border-top:0;padding-top:0"><span><b>App-Icon</b><br><span class="muted">für alle Geräte · ${esc(iconTitel(S.einst.icon))}</span></span><img src="${iconPfad(S.einst.icon)?iconPfad(S.einst.icon)+'.png':'icon-192.png'}" alt="" class="icv"><button class="btn2" data-go="aicon">Icon wählen</button></div></div>
  <div class="card" style="max-width:620px"><div class="ti">Lagerorte</div><p class="muted" style="margin-top:0">Pro Zeile ein Raum, dann Doppelpunkt, dann die Regale mit Anzahl Fächern. Beispiel: <code>Magazin 1: A=5, B=5, C=3</code></p>
  <textarea id="lorte" rows="6" class="code" style="height:auto">${esc(Object.entries(S.lagerorte).map(([r,g])=>r+': '+Object.entries(g).map(([k,v])=>k+'='+v).join(', ')).join('\n'))}</textarea>
  <button class="btn" data-lorte>Lagerorte speichern</button></div>
  ${alsKarte()}
  <div class="card" style="max-width:620px"><div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · Admin</div>${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>
- <p class="muted">Mail und Push aufs Handy folgen im nächsten Schritt. Bis dahin erscheinen alle Meldungen bei der Glocke 🔔.</p>`);
+ <p class="muted">Mail folgt im nächsten Schritt. Push wird pro Gerät eingeschaltet (hier oder unter 🔔 Meldungen).</p>`);
 }
 function iconTitel(id){if(!iconPfad(id))return 'Standard';const [st,nr]=id.split('/');return ICON_STILE.find(x=>x[0]===st)[1]+' · '+ICON_NAMEN[+nr-1]}
 // Seite «App-Icon wählen»: alle Icons nach Stil
@@ -1161,7 +1230,7 @@ function render(){
  if(S.me&&isAdm()&&V.v[0]==='m')V={v:'aeingang'};
  if(S.me&&!isAdm()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
- $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();
+ $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
  if(fokus&&/^(listq|suchq|afq|hwq|hfq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
  const dr=$('#drop');if(dr){dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)pdfVerarbeiten(f)}}
@@ -1326,6 +1395,9 @@ document.addEventListener('click',async e=>{
   const pr=await zugangFn({aktion:'pin_setzen',pin});if(!pr)toast('PIN nicht gespeichert: bitte unter Einstellungen neu setzen');
   LOGIN.fehler='';FACE_OK='pin';await sitzungStarten();return}
  if(d.abmelden!==undefined){await abmelden();return}
+ if(d.pushein!==undefined){b.disabled=true;await pushEin();return}
+ if(d.pushaus!==undefined){b.disabled=true;await pushAus();return}
+ if(d.pushtest!==undefined){b.disabled=true;await pushTest();b.disabled=false;return}
  if(d.face!==undefined){LOGIN.fehler='';try{faceNoetig()==='einrichten'?await faceEinrichten():await facePruefen();FACE_OK=true;render()}catch(x){LOGIN.fehler='Face ID hat nicht geklappt. Nochmals tippen.';LOGIN.faceFehler=true;render()}return}
  if(d.ohneface!==undefined){localStorage.setItem(FACEKEY,JSON.stringify({ohne:true,user:S.me}));FACE_OK=true;LOGIN.fehler='';render();return}
  if(d.go){if(['mausgabe','mnachschub'].includes(d.go)&&V.v!==d.go){listQ='';listGrp=''}go(d.go,{id:d.id,nr:d.nr,tab:d.tab,step:d.step?+d.step:undefined,korb:d.korb});return}
@@ -1527,6 +1599,9 @@ async function sitzungStarten(){
  try{await allesLaden()}catch(e){console.error(e);LOGIN.zustand='anmelden';LOGIN.fehler='Daten konnten nicht geladen werden. Internet prüfen und Seite neu laden.';S.me=null;render();return}
  sb.from('profiles').update({aktiv:new Date().toISOString()}).eq('id',S.me).then(()=>{});
  liveStarten();V={v:isAdm()?'aeingang':'mstart'};render();
+ pushPruefen().then(render);
+ const mq=new URLSearchParams(location.search).get('msg');
+ if(mq){history.replaceState(null,'',location.pathname);msgOeffnen(mq)}
 }
 async function abmelden(){
  try{liveKanal&&sb.removeChannel(liveKanal)}catch(e){}liveKanal=null;
