@@ -1057,7 +1057,7 @@ function vAAuftrag(){
  else if(['neu','nachrichten'].includes(o.status))rechts=`<div class="card"><div class="ti">Im Magazin</div><p>Der Magaziner ${o.status==='neu'?'richtet den Auftrag':'richtet die Nachlieferung'}.</p></div>`;
  else rechts=`<div class="card"><div class="ti">Abgeschlossen</div>${dateiKnoepfe('order:'+o.id)}</div>`;
  return shell('Auftrag '+o.nr,o.objekt,'aauftraege',`<div class="cols"><div class="card"><div class="nr">${esc(o.nr)} · ${esc(o.besteller)} · KS ${esc(o.ks)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${dwt(o.termin)}</div><div class="ti">${esc(o.objekt)} ${oChip(o)}</div>${pl}
- <h2>Verlauf</h2>${o.log.map(l=>`<div class="nr">${datZeit(l.t)} · ${esc(l.w)}: ${esc(l.x)}</div>`).join('')}</div>${rechts}</div>`);
+ <h2>Verlauf</h2>${o.log.map(l=>`<div class="nr">${datZeit(l.t)} · ${esc(l.w)}: ${esc(l.x)}</div>`).join('')}</div><div>${rechts}<button class="btn2 warn2" data-odel="${o.id}" style="margin-top:12px">🗑 Auftrag löschen</button></div></div>`);
 }
 const dateiKnoepfe=ref=>`<div><button class="att" data-file="pdf" data-ref="${ref}">📄 PDF</button><button class="att" data-file="xlsx" data-ref="${ref}">📊 Excel</button><button class="att" data-file="csv" data-ref="${ref}">⬇ CSV</button></div>`;
 function vANb(){
@@ -1549,6 +1549,10 @@ document.addEventListener('click',async e=>{
   if(!Object.keys(neu).length){toast('Mindestens ein Raum nötig');return}S.lagerorte=neu;save();toast('Lagerorte gespeichert');render();return}
  if(d.copy){const el=document.getElementById(d.copy);try{await navigator.clipboard.writeText(el.value);toast('Kopiert')}catch(x){el.select();toast('Markiert, bitte kopieren')}return}
  if(d.markacc!==undefined){ESEL.forEach(r=>{const [t,id]=r.split(':');if(t==='order'){const o=S.orders.find(x=>x.id===id);o.status='abgeschlossen';o.inAccess=true}if(t==='aus')S.ausg.find(x=>x.id===id).inAccess=true;if(t==='nb')S.nbs.find(x=>x.id===id).status='abgeschlossen'});toast(ESEL.size+' als «in Access» markiert');ESEL.clear();save();render();return}
+ // Auftrag löschen (nur Admin): verschwindet auf allen Geräten, Meldungen dazu auch
+ if(d.odel&&echterAdm()){const o=S.orders.find(x=>x.id===d.odel);if(!o)return;
+  if(!confirm('Auftrag '+o.nr+' ('+o.objekt+') wirklich löschen? Das kann nicht rückgängig gemacht werden.'))return;
+  S.orders=S.orders.filter(x=>x.id!==o.id);S.msgs=S.msgs.filter(m=>m.ref!=='order:'+o.id&&m.ref!==o.id);save();go('aauftraege');toast('Auftrag '+o.nr+' gelöscht');return}
  if(d.ansicht){S.ansicht=d.ansicht;save();render();return}
  if(d.als!==undefined&&echterAdm()){S.als=d.als||null;V={v:S.als?'mstart':'aeingang'};save();render();scrollTo(0,0);toast(S.als?'Magaziner-Ansicht als '+wer():'Admin-Ansicht');return}
  if(d.einst){S.einst[d.einst]=!S.einst[d.einst];save();render();return}
