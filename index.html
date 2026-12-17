@@ -1892,7 +1892,7 @@ function strichcodeZuordnen(a,code){if(!a)return;
  a.ean=[...eanListe(a).filter(e=>e.c!==code),{c:code,von:wer(),t:Date.now()}];save();toast('✓ Strichcode gehört jetzt zu «'+a.name+'»')}
 // Blatt nach einem Treffer: Artikel, Lagerort, Menge wählen, in den Warenkorb
 function trefferBlatt(a,ctx){
- let ziel=ctx==='aus'&&S.ausKopf?'aus':ctx==='nb'?'nb':null,v=1,pal=0;const t=ortTeile(a.ort);
+ let ziel=ctx==='aus'||ctx==='nb'?ctx:null,v=1,pal=0;const t=ortTeile(a.ort);
  const m=document.createElement('div');m.className='modal';
  const lesen=()=>{const i=m.querySelector('#sq'),p=m.querySelector('#sp');if(i)v=Math.max(0,parseInt(i.value)||0);if(p)pal=Math.max(0,parseInt(p.value)||0)};
  const draw=()=>{const k=ziel&&S.cart[ziel].find(x=>x.artnr==a.nr);
@@ -1903,8 +1903,8 @@ function trefferBlatt(a,ctx){
   ${ziel==='nb'&&a.palVpe?`<div class="card qty"><button data-p="-1" aria-label="weniger Paletten">−</button><span class="qv"><input id="sp" type="number" inputmode="numeric" min="0" value="${pal}" aria-label="Anzahl Paletten"><small>Palette à ${a.palVpe} VPE</small></span><button data-p="1" aria-label="mehr Paletten">+</button></div>`:''}
   <button class="btn" data-rein="weiter">📷 Übernehmen und weiter scannen</button>
   <button class="btn2" data-rein="fertig">✓ Übernehmen und ${ziel==='aus'?'zur Ausgabe':'zum Warenkorb'}</button>`
-  :isAdm()?`<button class="btn" data-ansehen>Artikel öffnen</button>`
-  :`<button class="btn" data-ansehen>Artikel und Lagerort ansehen</button>${S.ausKopf?'<button class="btn2" data-nach="aus">📤 In die laufende Ausgabe</button>':''}<button class="btn2" data-nach="nb">📦 In den Nachschub</button><button class="btn2" data-weiter>📷 Weiter scannen</button>`}
+  :`<h2 style="margin:8px 0 6px">Wofür?</h2><div class="row"><button class="btn" data-nach="aus" style="margin-top:0">📤 ${S.ausKopf?'In die laufende Ausgabe':'Ausgabe'}</button><button class="btn" data-nach="nb" style="margin-top:0">📦 Nachbestellen</button></div>
+  <button class="btn2" data-ansehen>${isAdm()?'Artikel öffnen':'Artikel und Lagerort ansehen'}</button><button class="btn2" data-weiter>📷 Weiter scannen</button>`}
   <button class="btn2" data-x>Abbrechen</button></div>`};
  draw();document.body.append(m);
  m.oninput=()=>lesen();
@@ -1917,8 +1917,11 @@ function trefferBlatt(a,ctx){
   if(d.ansehen!==undefined){m.remove();if(isAdm()){AF.q=String(a.nr);go('aartikel')}else go('martikel',{nr:a.nr});return}
   if(d.rein){if(!v&&!pal){toast('Bitte eine Menge wählen');return}
    const c=S.cart[ziel];let x=c.find(y=>y.artnr==a.nr);if(!x){x={artnr:a.nr,vpe:0,pal:0};c.push(x)}x.vpe=(x.vpe||0)+v;x.pal=(x.pal||0)+pal;save();
-   toast('✓ '+(v?v+' VPE':'')+(v&&pal?' + ':'')+(pal?pal+' Pal.':'')+' · '+a.name);m.remove();
-   if(ziel==='aus'){if(V.v==='mausgabe'&&(V.step||2)===2&&d.rein==='weiter')render();else go('mausgabe',{step:d.rein==='weiter'?2:3})}
+   toast('✓ '+(v?v+' VPE':'')+(v&&pal?' + ':'')+(pal?pal+' Pal.':'')+' · '+a.name+(ziel==='aus'&&!S.ausKopf?' · jetzt Bezüger wählen':''));m.remove();
+   // Admin: Ausgabe und Nachschub laufen in der Magaziner-Ansicht (als ich)
+   if(isAdm()){S.als='ich';save()}
+   if(ziel==='aus'&&!S.ausKopf){go('mausgabe',{step:1})}
+   else if(ziel==='aus'){if(V.v==='mausgabe'&&(V.step||2)===2&&d.rein==='weiter')render();else go('mausgabe',{step:d.rein==='weiter'?2:3})}
    else{if(V.v==='mnachschub'&&!V.tab&&!V.korb&&d.rein==='weiter')render();else go('mnachschub',{korb:d.rein==='weiter'?undefined:1})}
    if(d.rein==='weiter')scanStart(ziel);return}};
 }
