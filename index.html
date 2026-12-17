@@ -198,10 +198,10 @@ label.f input[readonly]{color:var(--g)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* ===== Version 0.3: neue Gestaltung ===== */
 .adm .side{display:none}
-.adm.m-pc .side{display:block;width:232px;background:var(--k);color:#fff;padding:8px 0 20px;flex:none}
-.adm.m-pc .side .gh{font-size:10px;letter-spacing:.08em;color:#9A9A9A;padding:14px 18px 4px;font-weight:bold}
-.adm.m-pc .side button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;text-align:left;padding:10px 18px;font-size:14px;border-left:4px solid transparent}
-.adm.m-pc .side button.a{background:#333;border-left-color:var(--y);font-weight:bold}
+.m-pc .side{display:block;width:232px;background:var(--k);color:#fff;padding:8px 0 20px;flex:none}
+.m-pc .side .gh{font-size:10px;letter-spacing:.08em;color:#9A9A9A;padding:14px 18px 4px;font-weight:bold}
+.m-pc .side button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;text-align:left;padding:10px 18px;font-size:14px;border-left:4px solid transparent}
+.m-pc .side button.a{background:#333;border-left-color:var(--y);font-weight:bold}
 .adm.m-tablet .side{display:block;width:92px;background:var(--k);padding:6px 0;flex:none}
 .adm.m-tablet .side button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;background:none;border:0;color:#ccc;font-size:10.5px;padding:10px 2px;position:relative;border-left:4px solid transparent}
 .adm.m-tablet .side button span{font-size:22px}
@@ -339,6 +339,12 @@ label.f input[readonly]{color:var(--g)}
 @media(max-width:600px){.prof .pt,.prof .pf{display:none}.prof summary{padding:2px;border:0}}
 /* ===== PC-Startseite als Dashboard (nur Admin, Ansicht PC) ===== */
 .adm.m-pc main:has(.dash){max-width:1680px}
+/* Magaziner am PC: Seitenleiste, breitere Seiten, Warenkorb-Leiste unten */
+.mag.m-pc main{max-width:960px;padding-bottom:110px}
+.mag.m-pc main:has(.dash){max-width:1680px}
+.mag.m-pc .cartbar{bottom:20px;left:calc(50% + 116px)}
+.dsuche{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--k);border-radius:12px;padding:14px 16px;margin-bottom:14px;text-align:left;font-size:16px;color:var(--g)}
+.dsuche kbd{margin-left:auto;font:12px Arial;border:1px solid #ccc;border-radius:5px;padding:2px 6px;color:var(--g)}
 .dash{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
 @media(min-width:1700px){.dash{grid-template-columns:minmax(0,1fr) 400px}}
 .dkpi{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -902,18 +908,21 @@ function head(t,sub,back){
  <img src="${LOGO}" alt="Stadt Schaffhausen">${profilMenue()}<button class="bell" data-go="${isAdm()?'ameld':'mmeld'}" aria-label="Meldungen">🔔${n?`<i>${n}</i>`:''}</button></header>`;
 }
 function shell(t,sub,back,body,extra=''){
- const adm=isAdm(),cur=navGroup[V.v]||V.v,mo=adm?modus():'handy';letzterModus=mo;
+ const adm=isAdm(),cur=navGroup[V.v]||V.v,mo=adm?modus():(modus()==='pc'?'pc':'handy');letzterModus=mo;
  const b=k=>{const n=badge(k);return n?`<i class="badge">${n}</i>`:''};
  let nav='',side='';
- if(!adm||mo==='handy'){
+ if(mo==='handy'){
   const items=adm?ADMBOTTOM:MAGNAV;const inBottom=items.some(x=>x[0]===cur);
   nav=`<nav class="bottom">${items.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]||(n[0]==='amehr'&&!inBottom)?'a':''}"><span>${n[1]}</span>${n[2]}${b(n[0])}</button>`).join('')}</nav>`;
+ }else if(!adm){
+  // Magaziner am PC: Seitenleiste statt Leiste unten
+  side=`<div class="side"><div class="gh">MAGAZIN</div>${MAGNAV.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}"><span>${n[1]} ${n[2]}</span>${b(n[0])}</button>`).join('')}<div class="gh"></div><button data-go="mmeld" class="${V.v==='mmeld'?'a':''}"><span>🔔 Meldungen</span>${ungelesen('mag')?`<i class="badge">${ungelesen('mag')}</i>`:''}</button></div>`;
  }else if(mo==='tablet'){
   side=`<div class="side rail">${ADMGRP.flatMap(g=>g[1]).map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}" title="${n[2]}"><span>${n[1]}</span>${n[2].split(' ')[0]}${b(n[0])}</button>`).join('')}</div>`;
  }else{
   side=`<div class="side">${ADMGRP.map(([g,it])=>`<div class="gh">${g}</div>`+it.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}"><span>${n[1]} ${n[2]}</span>${b(n[0])}</button>`).join('')).join('')}</div>`;
  }
- return protoBar()+`<div class="${adm?'adm m-'+mo:'mag'}">`+head(t,sub,back)+`<div class="wrap">${side}<main>${body}</main></div>${nav}${extra}</div>`;
+ return protoBar()+`<div class="${adm?'adm m-'+mo:'mag m-'+mo}">`+head(t,sub,back)+`<div class="wrap">${side}<main>${body}</main></div>${nav}${extra}</div>`;
 }
 const seg=(akt,list,go)=>`<div class="seg3">${list.map(([k,t])=>`<button data-go="${go}" data-tab="${k}" class="${akt===k?'on':''}">${t}</button>`).join('')}</div>`;
 
@@ -974,7 +983,29 @@ function vFace(){
 }
 
 /* ===== Magaziner: Start ===== */
+/* ===== Magaziner: Startseite am PC als Dashboard =====
+   Links die Arbeit (Aufträge richten, wartet, letzte Ausgaben), rechts Termine, Meldungen und Nachschub. */
+function vMDash(){
+ const zuTun=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)).sort((a,b)=>a.termin<b.termin?-1:1);
+ const wartet=S.orders.filter(o=>o.status==='warten');
+ const heuteL=zuTun.filter(o=>heute(o.termin));
+ const unterwegs=S.nbs.filter(n=>['bestellt','teil'].includes(n.status)).length;
+ const k=[[zuTun.length,'Aufträge zu erledigen',zuTun.filter(o=>o.status==='neu').length+' neu zum Richten','r','mauftraege',''],
+  [heuteL.length,'heute fällig',heuteL.filter(o=>o.bezug==='Abholen').length+' Abholung(en) · '+heuteL.filter(o=>o.bezug!=='Abholen').length+' Lieferung(en)','y','mauftraege',''],
+  [wartet.length,'wartet auf Nachlieferung','fehlendes Material','','mauftraege','wartet'],
+  [unterwegs,'Nachschub unterwegs',S.cart.nb.length+' Artikel im Warenkorb','p','mnachschub','unterwegs']];
+ const kpi=`<div class="kpi dkpi" style="grid-template-columns:repeat(4,minmax(0,1fr))">${k.map(x=>`<button class="${x[3]}" data-go="${x[4]}"${x[5]?` data-tab="${x[5]}"`:''}><b>${x[0]}</b>${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div>`;
+ const qa=`<div class="dqa"><button class="y" data-go="mausgabe"><span>📤</span>Ausgabe erfassen</button><button data-go="mnachschub"><span>📦</span>Nachschub bestellen</button><button data-go="mauftraege"><span>✅</span>Aufträge richten</button><button data-go="msuche"><span>🔍</span>Artikel & Lagerort</button></div>`;
+ const tab=`<div class="pan"><h3>Aufträge zu erledigen ${zuTun.length?`<span class="n">${zuTun.length}</span>`:''}<button class="lnk2" data-go="mauftraege">Alle Aufträge ›</button></h3>${zuTun.length?`<table><tr><th>Nr.</th><th>Objekt</th><th>Hauswart</th><th>Termin</th><th>Fortschritt</th><th>Status</th></tr>${zuTun.map(o=>`<tr class="click" data-go="mauftrag" data-id="${o.id}"><td>${esc(o.nr)}</td><td><b>${esc(o.objekt)}</b></td><td>${esc(o.besteller)}</td><td>${o.bezug==='Abholen'?'🏃 Abholung':'🚚 Lieferung'}<br><span class="muted">${kurzTag(o.termin)}</span></td><td>${o.pos.filter(p=>p.ger!==null).length} / ${o.pos.length}<span class="bar"><i style="width:${fortschritt(o)}%"></i></span></td><td>${o.status==='neu'?'<span class="chip c-neu">Richten</span>':oChip(o)}</td></tr>`).join('')}</table>`:'<div class="leer">Alles erledigt. Neue Bestellungen lädt der Admin hoch. 👍</div>'}</div>`;
+ const wt=`<div class="pan"><h3>⏳ Wartet auf Nachlieferung ${wartet.length?`<span class="n">${wartet.length}</span>`:''}</h3>${wartet.length?`<div class="bd">${wartet.map(o=>{const f=fehlPos(o);return `<button class="dmini" data-go="mauftrag" data-id="${o.id}"><span class="tx"><b>${esc(o.nr)} · ${esc(o.objekt)}</b><small>fehlt: ${f.map(p=>(p.menge-p.ger)+' '+esc(p.einheit)+' '+esc(p.name)).join(', ')||'–'}</small></span><span class="go">Öffnen ›</span></button>`}).join('')}</div>`:'<div class="leer">Kein Auftrag wartet.</div>'}</div>`;
+ const au=S.ausg.slice(0,6);
+ const aus=`<div class="pan"><h3>📤 Letzte Ausgaben</h3>${au.length?`<table><tr><th>Nr.</th><th>Datum</th><th>Objekt</th><th>Hauswart</th><th>Artikel</th></tr>${au.map(a=>`<tr><td>${esc(a.nr)}</td><td>${wann(a.t)}</td><td><b>${esc(a.objekt||'')}</b></td><td>${esc(a.hw||'')}</td><td>${a.pos.length}</td></tr>`).join('')}</table>`:'<div class="leer">Noch keine Ausgaben erfasst.</div>'}</div>`;
+ const ms=S.msgs.filter(m=>m.to==='mag').slice(0,5),neuM=ms.filter(m=>!m.read).length;
+ const meld=`<div class="pan"><h3>🔔 Meldungen ${neuM?`<span class="n" style="background:var(--rot)">${neuM}</span>`:''}<button class="lnk2" data-go="mmeld">Alle ›</button></h3>${ms.length?`<div class="bd">${ms.map(m=>`<button class="dmini ${m.read?'':'neu'}" data-openmsg="${m.id}"><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)} · ${wann(m.t)}</small></span></button>`).join('')}</div>`:'<div class="leer">Keine Meldungen.</div>'}</div>`;
+ return shell(gruss()+', '+(wer()||'').split(' ')[0],dwt(new Date())+' · Magazin HBA',null,`<button class="dsuche" data-go="msuche"><span>🔍</span>Artikel, Nummer oder Lagerort suchen …</button>${kpi}${qa}<div class="dash"><div>${tab}${wt}${aus}</div><div>${dashTermine('mauftrag')}${meld}${dashNb('mnachschub','unterwegs')}</div></div>`);
+}
 function vMStart(){
+ if(modus()==='pc')return vMDash();
  const zuTun=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)).sort((a,b)=>a.termin<b.termin?-1:1);
  const wartet=S.orders.filter(o=>o.status==='warten').length;
  const unterwegs=S.nbs.filter(n=>['bestellt','teil'].includes(n.status)).length;
@@ -1177,6 +1208,17 @@ function todoAdmin(){
  S.ausg.filter(a=>!a.inAccess).forEach(a=>T.push({ic:'📤',bg:'#F4F1CC',t:a.nr+' · '+a.objekt,s:'Materialausgabe · '+wann(a.t)+' · 📄 📊 ⬇',chip:['In Access?','c-aus'],go:['aausdet',a.id]}));
  return T;
 }
+/* Bausteine fürs Dashboard (Admin und Magaziner): Termine der nächsten 7 Tage, Nachschub unterwegs */
+function dashTermine(detail){
+ const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'];
+ const tage=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const L=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin).toDateString()===d.toDateString());if(i===0||L.length)tage.push([d,L])}
+ const ueber=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin)<new Date(new Date().setHours(0,0,0,0)));
+ return `<div class="pan"><h3>📅 Termine nächste 7 Tage</h3><div class="bd">${ueber.length?`<div class="warn" style="margin:8px 0">${ueber.length} Auftrag/Aufträge mit Termin in der Vergangenheit</div>`:''}${tage.map(([d,L])=>`<div class="dtag ${heute(d)?'h':''}"><span class="d">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="e">${L.length?L.map(o=>`<button data-go="${detail}" data-id="${o.id}">${o.bezug==='Abholen'?'🏃':'🚚'} ${esc(o.objekt)}</button>`).join(''):'<span class="muted">keine Termine</span>'}</span></div>`).join('')}</div></div>`;
+}
+function dashNb(detail,tab){
+ const L=S.nbs.filter(n=>['bestellt','teil'].includes(n.status));
+ return `<div class="pan"><h3>📦 Nachschub unterwegs ${L.length?`<span class="n">${L.length}</span>`:''}</h3>${L.length?`<div class="bd">${L.map(n=>`<button class="dmini" data-go="${detail}" data-id="${n.id}"${tab?` data-tab="${tab}"`:''}><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel · gesendet ${wann(n.gesendet)}${n.termin?' · erwartet '+dch(n.termin):''}</small></span>${nChip(n)}</button>`).join('')}</div>`:'<div class="leer">Nichts unterwegs.</div>'}</div>`;
+}
 /* ===== Admin: Startseite am PC als Dashboard =====
    Nutzt die ganze Bildschirmbreite: Kennzahlen oben, links die Arbeit (zu erledigen, im Magazin, Aktivitäten),
    rechts der Überblick (Termine der nächsten Tage, Meldungen, Nachschub unterwegs, Team). */
@@ -1204,15 +1246,11 @@ function vADash(){
  S.nbs.forEach(n=>n.gesendet&&ev.push({t:n.gesendet,x:`<b>${esc(n.nr)}</b> · Nachschub gesendet (${n.pos.length} Artikel)`,w:n.von||'',go:['anbdet',n.id]}));
  ev.sort((a,b)=>b.t-a.t);
  const akt=`<div class="pan"><h3>Letzte Aktivitäten</h3>${ev.length?`<div class="bd">${ev.slice(0,8).map(e=>`<div class="dakt"><span class="dz">${wann(e.t)}</span><span style="flex:1">${e.x}${e.w?` <span class="muted">· ${esc(e.w)}</span>`:''}</span></div>`).join('')}</div>`:'<div class="leer">Noch keine Aktivitäten.</div>'}</div>`;
- // Rechts: Termine der nächsten 7 Tage
- const tage=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const L=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin).toDateString()===d.toDateString());if(i===0||L.length)tage.push([d,L])}
- const ueber=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin)<new Date(new Date().setHours(0,0,0,0)));
- const term=`<div class="pan"><h3>📅 Termine nächste 7 Tage</h3><div class="bd">${ueber.length?`<div class="warn" style="margin:8px 0">${ueber.length} Auftrag/Aufträge mit Termin in der Vergangenheit</div>`:''}${tage.map(([d,L])=>`<div class="dtag ${heute(d)?'h':''}"><span class="d">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="e">${L.length?L.map(o=>`<button data-go="aauftrag" data-id="${o.id}">${o.bezug==='Abholen'?'🏃':'🚚'} ${esc(o.objekt)}</button>`).join(''):'<span class="muted">keine Termine</span>'}</span></div>`).join('')}</div></div>`;
+ const term=dashTermine('aauftrag');
  // Rechts: Meldungen
  const ms=S.msgs.filter(m=>m.to==='admin').slice(0,5),neuM=S.msgs.filter(m=>m.to==='admin'&&!m.read).length;
  const meld=`<div class="pan"><h3>🔔 Meldungen ${neuM?`<span class="n" style="background:var(--rot)">${neuM}</span>`:''}<button class="lnk2" data-go="ameld">Alle ›</button></h3>${ms.length?`<div class="bd">${ms.map(m=>`<button class="dmini ${m.read?'':'neu'}" data-openmsg="${m.id}"><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)} · ${wann(m.t)}</small></span></button>`).join('')}</div>`:'<div class="leer">Keine Meldungen.</div>'}</div>`;
- // Rechts: Nachschub unterwegs
- const nb=`<div class="pan"><h3>📦 Nachschub unterwegs ${unterwegs.length?`<span class="n">${unterwegs.length}</span>`:''}</h3>${unterwegs.length?`<div class="bd">${unterwegs.map(n=>`<button class="dmini" data-go="anbdet" data-id="${n.id}"><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel · gesendet ${wann(n.gesendet)}</small></span>${nChip(n)}</button>`).join('')}</div>`:'<div class="leer">Nichts unterwegs.</div>'}</div>`;
+ const nb=dashNb('anbdet');
  // Rechts: Team (zuletzt aktiv)
  const tm=[...S.users].filter(u=>!u.gesperrt).sort((a,b)=>(b.aktiv||0)-(a.aktiv||0));
  const team=`<div class="pan"><h3>👥 Team<button class="lnk2" data-go="abenutzer">Verwalten ›</button></h3><div class="bd">${tm.map(u=>{const on=u.aktiv&&Date.now()-u.aktiv<15*60e3;return `<div class="dmini"><span class="ddot ${on?'on':''}"></span><span class="tx"><b>${esc(u.name)}</b><small>${u.rolle==='admin'?'Admin':'Magazin'} · ${on?'gerade aktiv':u.aktiv?'zuletzt '+wann(u.aktiv):'noch nie angemeldet'}</small></span></div>`}).join('')||'<span class="muted">Noch keine Benutzer.</span>'}</div></div>`;
