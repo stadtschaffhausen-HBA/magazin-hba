@@ -337,6 +337,67 @@ label.f input[readonly]{color:var(--g)}
 .alsbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f8dc00;color:#111;padding:8px 14px;font-size:14px}.alsbar button{border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;padding:8px 12px;font-size:14px}
 .pin{letter-spacing:.35em;font-size:22px;text-align:center;font-variant-numeric:tabular-nums}.pinbox{text-align:left;border:1px solid #e6e6e6;border-radius:12px;padding:10px 12px;margin:10px 0}.pinbox .row input{flex:1;min-width:0;border:1px solid #bbb;border-radius:10px;padding:8px}details.card summary{cursor:pointer;padding:4px 0}.pin::placeholder{letter-spacing:normal;font-size:15px}
 .hfbar{display:flex;gap:8px;flex-wrap:wrap}.hfbar .hf{flex:1;min-width:130px;margin:0}
+/* ===== Scannen, QR-Codes, Einstellungen-Kategorien, Druck ===== */
+.scanbtn{flex:none;background:var(--k);color:#fff;border:0;border-radius:8px;padding:8px 11px;font-size:14px;font-weight:bold;margin-right:-6px;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;background:#FDE7C8;color:#7A4100;border-radius:6px;padding:0 6px;font-weight:bold}
+.modal.scanm{align-items:stretch;background:#000}
+.modal.scanm>div{background:#111;color:#fff;width:min(560px,100%);max-height:none;height:100%;border-radius:0;display:flex;flex-direction:column;padding:12px}
+@media(min-width:700px){.modal.scanm{align-items:center;background:rgba(0,0,0,.6)}.modal.scanm>div{height:auto;border-radius:16px}}
+.scantop b{display:block;font-size:18px}.scantop span{font-size:13px;color:#bbb}
+.scanwrap{flex:1;min-height:240px;margin:10px 0;display:flex;align-items:center;justify-content:center}
+#scanbox{width:100%;border-radius:12px;overflow:hidden;background:#222;position:relative}
+#scanbox video{width:100%!important;height:auto;object-fit:cover}
+.scanmsg{text-align:center;color:#ddd;padding:20px;font-size:16px}.scanmsg small{color:#aaa;font-size:13px}
+.scanknoepfe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.scanknoepfe>*{background:#2b2b2b;color:#fff;border:0;border-radius:10px;padding:12px 6px;font-size:14px;font-weight:bold;text-align:center;cursor:pointer}
+.scantipp{display:flex;gap:8px;margin-top:8px}.scantipp input{flex:1;border:0;border-radius:10px;padding:12px;font-size:16px}.scantipp button{border:0;border-radius:10px;background:var(--y);font-weight:bold;padding:0 18px}
+.tbk{display:flex;gap:12px;align-items:center}.em.gr{width:64px;height:64px;font-size:32px}.tbk .ok{color:#1E7B34;font-weight:bold;font-size:13px}
+.qty .qv{display:flex;flex-direction:column;align-items:center}.qty .qv small{font-size:12px;color:var(--g)}
+.hinw{background:#FFF7CC;border:1px solid #E8D200;border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
+.zuo{flex:none;border:0;background:var(--y);border-radius:8px;padding:8px 10px;font-weight:bold;font-size:13px}
+.qrk{display:flex;gap:12px;align-items:center}.qrimg{width:110px;height:110px;flex:none}.qrimg img{width:100%;height:100%;display:block}
+.schalter{flex:none;width:52px;height:30px;border-radius:15px;border:0;background:#C9C9C9;position:relative;padding:0}
+.schalter i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+.schalter.an{background:#1E7B34}.schalter.an i{left:25px}
+.ekach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ekach button{background:#fff;border:0;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:16px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:120px}
+.ekach .ei,.ekat .ei{font-size:26px;width:46px;height:46px;border-radius:12px;background:#F2F2F2;display:flex;align-items:center;justify-content:center;flex:none}
+.ekach b{font-size:15px;margin-top:4px}.ekach small{color:var(--g);font-size:12.5px;line-height:1.3}
+.einst2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.ekat{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:6px;position:sticky;top:80px}
+.ekat button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;border-radius:10px;padding:8px;text-align:left;border-left:4px solid transparent}
+.ekat button b{display:block;font-size:14.5px}.ekat button small{color:var(--g);font-size:12px}
+.ekat button.on{background:#FFFBD6;border-left-color:var(--y)}.ekat button:hover{background:#F6F6F6}
+.einh .card{max-width:760px!important}
+.rad{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:15px}.rad.dis{color:#aaa}.rad select{padding:6px;border-radius:8px}
+.radrow{display:flex;flex-wrap:wrap;gap:0 16px}
+#druck{display:none}
+@media print{
+ body.drucken>*:not(#druck){display:none!important}
+ body.drucken{background:#fff}
+ body.drucken #druck{display:block}
+ #druck{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.dliste table{width:100%;border-collapse:collapse;font:10.5pt/1.25 Arial,Helvetica,sans-serif;color:#000}
+#druck.dliste thead th{text-align:left;padding:0 0 2mm;font-weight:normal;background:none;color:#000;position:static;border:0}
+#druck.dliste td{background:#fff}
+.dkopf{display:flex;align-items:center;gap:4mm;border-bottom:1.2mm solid #F8DC00;padding-bottom:2mm;font-size:10pt}
+.dkopf img{height:11mm}.dkopf b{font-size:13pt}.dkopf .dd{margin-left:auto;color:#555}
+.dliste td{border-bottom:.3mm solid #ccc;padding:1.2mm 2mm;vertical-align:middle}
+.dliste tr{break-inside:avoid;page-break-inside:avoid}
+.dliste td.q{width:24mm}.dliste td.q img{width:23mm;height:23mm;display:block}
+.dliste td.b{width:15mm;text-align:center}.dliste td.b img{width:14mm;height:14mm;object-fit:contain}.dliste td.b span{font-size:20pt}
+.dliste td.o{font-weight:bold;white-space:nowrap;font-size:12pt;text-align:right}
+.dliste .g{color:#666;font-size:9pt}
+.detik .ep{box-sizing:border-box;width:210mm;height:296mm;padding:var(--pt) 0 0 var(--pl);display:grid;grid-template-columns:repeat(var(--sp),var(--ew));grid-auto-rows:var(--eh);break-after:page;page-break-after:always;overflow:hidden}
+.detik .ep:last-child{break-after:auto;page-break-after:auto}
+.detik .et{box-sizing:border-box;padding:2mm 2.5mm;border:.2mm dashed #aaa;display:flex;align-items:center;gap:2.5mm;overflow:hidden;font:8pt/1.2 Arial,Helvetica,sans-serif;color:#000}
+.detik .et img{width:var(--eq);height:var(--eq);flex:none}
+.detik .g-mittel .et{font-size:9.5pt}
+.detik .g-gross .et{flex-direction:column;justify-content:center;text-align:center;font-size:12pt}
+.mqr{display:flex;gap:12px;align-items:flex-start;border:1px solid #e4e4e4;border-radius:10px;padding:10px;margin:2px 0 8px;background:#fff}
+.mqrt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}.mqr .qrimg{width:96px;height:96px}
+.ean{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:14px}.ean small{font-family:Arial,sans-serif;color:var(--g);font-size:12px}
 </style>
 </head>
 <body>
@@ -939,18 +1000,19 @@ function artListe(mode){
  const vorschlag=oft.filter(a=>!a.fav&&z[a.nr]>=VORSCHLAG_AB);
  const g=listGrp||(favs.length?'Favoriten':oft.length?'Oft':'Alle');
  let L,kat=true;
- if(q)L=S.articles.filter(a=>a.aktiv!==false&&(a.name+' '+a.nr+' '+a.gruppe).toLowerCase().includes(q)).sort(katSort);
+ if(q)L=(ein('alleArtikel')?S.articles:shop).filter(a=>a.aktiv!==false&&((a.name+' '+a.nr+' '+a.gruppe).toLowerCase().includes(q)||eanListe(a).some(e=>e.c===listQ.trim()))).sort(katSort);
  else if(g==='Favoriten')L=favs;
+ else if(g==='Gesamt'&&ein('alleArtikel'))L=S.articles.filter(a=>a.aktiv!==false).sort(katSort);
  else if(g==='Oft'){L=oft;kat=false}
  else L=shop.filter(a=>g==='Alle'||a.gruppe===g).sort(katSort);
  const cart=S.cart[mode];const c=nr=>cart.find(x=>x.artnr==nr);const P=seite('liste'+mode,L,q+'|'+g);
  const st=(nr,f,v)=>v?`<span class="stp"><button data-qty="${nr}" data-f="${f}" data-d="-1" data-mode="${mode}" aria-label="weniger">−</button><b>${v}</b><button data-qty="${nr}" data-f="${f}" data-d="1" data-mode="${mode}" aria-label="mehr">+</button></span>`:`<button class="${mode==='aus'?'add':'z'}" data-qty="${nr}" data-f="${f}" data-d="1" data-mode="${mode}" aria-label="hinzufügen">+</button>`;
- const zeile=a=>{const e=c(a.nr);return `<div class="al ${mode==='nb'?'wrap2':''}">${sternKnopf(a)}<span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${mode==='nb'?'VPE = '+esc(a.vpe.replace(/^(Pack|Karton|Rolle|Box|Sack) à /,'')) +(a.palVpe?' · Pal. '+a.palVpe+' VPE':''):esc(a.vpe)}${!a.shop?' · nicht im Sortiment':''}${z[a.nr]?` · <span class="oft">${z[a.nr]}× bezogen</span>`:''}</small></span>
+ const zeile=a=>{const e=c(a.nr);return `<div class="al ${mode==='nb'?'wrap2':''}">${sternKnopf(a)}<span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${mode==='nb'?'VPE = '+esc(a.vpe.replace(/^(Pack|Karton|Rolle|Box|Sack) à /,'')) +(a.palVpe?' · Pal. '+a.palVpe+' VPE':''):esc(a.vpe)}${!a.shop?' · <span class="tag">nicht im Sortiment</span>':''}${z[a.nr]?` · <span class="oft">${z[a.nr]}× bezogen</span>`:''}</small></span>
   ${mode==='aus'?st(a.nr,'vpe',e?.vpe||0):`<span class="two2"><span class="mini">VPE ${st(a.nr,'vpe',e?.vpe||0)}</span>${a.palVpe?`<span class="mini">PALETTE ${st(a.nr,'pal',e?.pal||0)}</span>`:''}</span>`}</div>`};
  const leer=g==='Favoriten'?'Noch keine Favoriten. Tippe bei einem Artikel auf ☆, um ihn zu merken.':g==='Oft'?'Noch keine Bezüge. Die App lernt mit jeder Ausgabe und Bestellung mit.':'Nichts gefunden.';
  const chip=(k,t)=>`<button data-grp="${esc(k)}" class="${!q&&k===g?'a':''}">${t}</button>`;
- return `<div class="search"><span>🔍</span><input id="listq" placeholder="Artikel, Nummer oder Kategorie …" value="${esc(listQ)}" aria-label="Suchen"></div>
- <div class="chips">${chip('Favoriten','⭐ Favoriten · '+favs.length)}${chip('Oft','🔁 Oft bezogen')}${chip('Alle','Alle')}${gruppen.map(x=>chip(x,(GRUPPEN_EMO[x]||'📦')+' '+esc(x))).join('')}</div>
+ return `<div class="search"><span>🔍</span><input id="listq" placeholder="${ein('scan')?'Name oder Nummer …':'Artikel, Nummer oder Kategorie …'}" value="${esc(listQ)}" aria-label="Suchen">${ein('scan')?`<button class="scanbtn" data-scan="${mode}" aria-label="Mit Kamera scannen">📷 Scannen</button>`:''}</div>
+ <div class="chips">${chip('Favoriten','⭐ Favoriten · '+favs.length)}${chip('Oft','🔁 Oft bezogen')}${chip('Alle','🛒 Sortiment · '+shop.length)}${ein('alleArtikel')?chip('Gesamt','📚 Alle Artikel · '+S.articles.filter(a=>a.aktiv!==false).length):''}${gruppen.map(x=>chip(x,(GRUPPEN_EMO[x]||'📦')+' '+esc(x))).join('')}</div>
  ${!q&&vorschlag.length?`<div class="vorschlag"><span>💡 <b>${vorschlag.length} Artikel</b> ${vorschlag.length===1?'wird':'werden'} oft bezogen: ${esc(vorschlag.slice(0,3).map(a=>a.name).join(', '))}${vorschlag.length>3?' …':''}</span><button data-favalle="${vorschlag.map(a=>a.nr).join(',')}">⭐ Als Favoriten merken</button></div>`:''}
  ${g==='Oft'&&!q&&oft.length?'<p class="muted" style="margin:0 0 8px">Automatisch erkannt: die meistbezogenen Artikel, oben die häufigsten.</p>':''}
  ${P.nav}<div class="list tight">${(kat?zeilenMitKat(P.teil,zeile,L):P.teil.map(zeile).join(''))||`<p class="muted" style="padding:12px 0">${leer}</p>`}</div>${P.nav}`;
@@ -1008,9 +1070,9 @@ function vMNbDet(){
 let suchQ='',suchF='alle';
 function vMSuche(){
  const q=suchQ.toLowerCase();
- let L=S.articles.filter(a=>(isAdm()||a.aktiv!==false)&&(!q||(a.name+' '+a.nr+' '+a.gruppe).toLowerCase().includes(q))&&(suchF==='alle'||(suchF==='fav'?a.fav:suchF==='ohneort'?!a.ort:!a.foto))).sort(katSort);
+ let L=S.articles.filter(a=>(isAdm()||a.aktiv!==false)&&(!q||(a.name+' '+a.nr+' '+a.gruppe).toLowerCase().includes(q)||eanListe(a).some(e=>e.c===suchQ.trim()))&&(suchF==='alle'||(suchF==='fav'?a.fav:suchF==='ohneort'?!a.ort:!a.foto))).sort(katSort);
  const zeigen=true;const P=seite('such',L,q+'|'+suchF);
- return shell('Artikel suchen','Artikel und Lagerort',null,`<div class="search"><span>🔍</span><input id="suchq" placeholder="Name oder Nummer, z. B. papier" value="${esc(suchQ)}" aria-label="Suchen"></div>
+ return shell('Artikel suchen','Artikel und Lagerort',null,`<div class="search"><span>🔍</span><input id="suchq" placeholder="Name oder Nummer, z. B. papier" value="${esc(suchQ)}" aria-label="Suchen">${ein('scan')?'<button class="scanbtn" data-scan="such" aria-label="Mit Kamera scannen">📷 Scannen</button>':''}</div>
  <div class="chips">${[['alle','Alle'],['fav','⭐ Favoriten · '+S.articles.filter(a=>a.fav).length],['ohneort','Ohne Lagerort · '+S.articles.filter(a=>!a.ort).length],['ohnefoto','Ohne Foto · '+S.articles.filter(a=>!a.foto).length]].map(([k,t])=>`<button data-sf="${k}" class="${suchF===k?'a':''}">${t}</button>`).join('')}</div>
  ${zeigen?`<h2>${q||suchF!=='alle'?L.length+' Treffer':'Alle '+L.length+' Artikel'}</h2>${P.nav}<div class="list tight">${zeilenMitKat(P.teil,a=>`<button class="al" data-go="martikel" data-nr="${a.nr}"><span class="em">${artBild(a)}</span><span class="n"><b>${a.fav?'<span style="color:#E0A800">★</span> ':''}${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><span class="loc3">${ortTeile(a.ort).map((x,i)=>`<span>${i===0?x.replace('Magazin ','M').replace('Aussenlager','AL'):x}</span>`).join('')||'<span class="leer">kein Ort</span>'}</span></button>`,L)}</div><p class="muted">M1 = Magazin 1, dann Regal und Fach.</p>`:'<div class="card muted">Tippe einen Namen oder eine Nummer. Mit den Filtern findest du Artikel ohne Lagerort oder ohne Foto.</div>'}`);
 }
@@ -1018,7 +1080,9 @@ function vMArtikel(){
  const a=art(V.nr);if(!a)return vMSuche();const t=ortTeile(a.ort);
  return shell(a.name,'Art.-Nr. '+a.nr,'msuche',`${a.bildEigen||a.bild?`<div class="pbild"><img src="${a.bildEigen||'bilder/'+encodeURIComponent(a.bild)}" alt="Produktbild"></div>`:''}<div class="big3"><div>Raum<b>${esc(t[0]||'–')}</b></div><div>Regal<b>${esc(t[1]||'–')}</b></div><div>Fach<b>${esc(t[2]||'–')}</b></div></div>
  <div class="foto">${a.foto?`<img src="${a.foto}" alt="Foto Lagerplatz">`:'📷 noch kein Foto vom Lagerplatz'}</div>
- <div class="list tight" style="margin-top:10px"><div class="li"><span>Verpackung</span><b>${esc(a.vpe)}</b></div>${a.palVpe?`<div class="li"><span>Palette</span><b>${a.palVpe} VPE</b></div>`:''}${a.info?`<div class="li"><span>Angaben</span><b>${esc(a.info)}</b></div>`:''}<div class="li"><span>Gruppe · Lieferant</span><b>${esc(a.gruppe)} · ${esc(a.lieferant)}</b></div><div class="li"><span>Im Sortiment</span><b>${a.shop?'ja':'nein'}</b></div></div>
+ <div class="list tight" style="margin-top:10px"><div class="li"><span>Verpackung</span><b>${esc(a.vpe)}</b></div>${a.palVpe?`<div class="li"><span>Palette</span><b>${a.palVpe} VPE</b></div>`:''}${a.info?`<div class="li"><span>Angaben</span><b>${esc(a.info)}</b></div>`:''}<div class="li"><span>Gruppe · Lieferant</span><b>${esc(a.gruppe)} · ${esc(a.lieferant)}</b></div><div class="li"><span>Im Sortiment</span><b>${a.shop?'ja':'nein'}</b></div><div class="li"><span>Strichcodes</span><b>${eanListe(a).map(e=>esc(e.c)).join(', ')||'–'}</b></div></div>
+ ${ein('qr')?`<div class="card qrk"><div class="qrimg" data-qrbild="${esc(qrText(a.nr))}"></div><span><b>QR-Code</b><br><span class="muted">Scannen öffnet diesen Artikel. Gedruckt wird er vom Admin unter «Artikel & Sortiment».</span></span></div>`:''}
+ ${ein('scan')&&ein('eanMag')?`<button class="btn2" data-lern="${a.nr}">🏷 Strichcode vom Produkt scannen</button>`:''}
  <div class="row"><button class="btn2" data-go="mort" data-nr="${a.nr}">✏️ Lagerort ändern</button><label class="btn2" style="text-align:center">📷 Foto<input type="file" accept="image/*" capture="environment" id="fotodirekt" data-nr="${a.nr}" hidden></label></div>
  <button class="btn2" data-fav="${a.nr}">${a.fav?'★ Favorit entfernen':'☆ Als Favorit merken'}</button>
  <button class="btn" data-innb="${a.nr}">📦 In den Nachschub (1 VPE)</button>`);
@@ -1130,12 +1194,12 @@ function vAArtikel(){
  const opt=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
  return shell('Artikel & Sortiment',S.articles.length+' Artikel · '+S.articles.filter(a=>a.shop).length+' im Sortiment',null,`
  <div class="row"><label class="f" style="flex:2"><span>Suche</span><input id="afq" value="${esc(AF.q)}"></label><label class="f"><span>Produktgruppe</span><select id="afg">${opt(gr,AF.gruppe)}</select></label><label class="f"><span>Lieferant</span><select id="afl">${opt(li,AF.lief)}</select></label><label class="f"><span>Im Sortiment</span><select id="afs">${opt(['Alle','ja','nein'],AF.shop)}</select></label></div>
- <div class="bulk"><b>${SEL.size} gewählt</b><button class="y" data-bulk="shopja">✓ Ins Sortiment</button><button data-bulk="shopnein">Aus Sortiment</button>
+ <div class="bulk"><b>${SEL.size} gewählt</b><button class="y" data-druck="liste">🖨 QR-Liste</button><button class="y" data-druck="etik">🏷 QR-Etiketten</button><button class="y" data-bulk="shopja">✓ Ins Sortiment</button><button data-bulk="shopnein">Aus Sortiment</button>
  <select id="bl" aria-label="Lieferant zuweisen"><option value="">Lieferant ▾</option>${li.slice(1).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
  <select id="bg" aria-label="Gruppe zuweisen"><option value="">Gruppe ▾</option>${gr.slice(1).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
  <select id="bo" aria-label="Raum zuweisen"><option value="">Lagerort ▾</option>${Object.keys(S.lagerorte).map(x=>`<option>${esc(x)}</option>`).join('')}</select>${SEL.size?'<button data-bulk="none">Auswahl leeren</button>':''}</div>
- ${P.nav}<div class="scroll"><table><tr><th><input type="checkbox" id="selall" ${allSel?'checked':''} aria-label="Alle gefilterten wählen"></th><th>Bild</th><th>Nr.</th><th>Artikel</th><th>Gruppe</th><th>Lieferant</th><th>Lagerort</th><th>Sortiment</th></tr>
- ${P.teil.map(a=>`<tr class="click ${SEL.has(a.nr)?'sel':''}" data-m="art" data-id="${a.nr}" title="Anklicken zum Bearbeiten" style="${a.aktiv===false?'opacity:.55':''}"><td><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="wählen"></td><td style="font-size:20px"><span class="em" style="width:34px;height:34px">${artBild(a)}</span></td><td>${a.nr}</td><td><b>${esc(a.name)}</b>${a.aktiv===false?' <span class="chip c-rot">inaktiv</span>':''}</td><td>${esc(a.gruppe)}</td><td>${esc(a.lieferant)}</td><td>${ortKurz(a.ort)}</td><td><button class="chip ${a.shop?'c-ger':''}" data-shoptog="${a.nr}" style="border:0">${a.shop?'ja':'nein'}</button></td></tr>`).join('')}</table></div>${P.nav}${list.length>PRO_SEITE?`<p class="muted">«Alle wählen» in der Kopfzeile nimmt alle ${list.length} gefilterten Artikel, nicht nur diese Seite.</p>`:''}
+ ${P.nav}<div class="scroll"><table><tr><th><input type="checkbox" id="selall" ${allSel?'checked':''} aria-label="Alle gefilterten wählen"></th><th>Bild</th><th>Nr.</th><th>Artikel</th><th>Gruppe</th><th>Lieferant</th><th>Lagerort</th><th>Strichcode</th><th>Sortiment</th></tr>
+ ${P.teil.map(a=>`<tr class="click ${SEL.has(a.nr)?'sel':''}" data-m="art" data-id="${a.nr}" title="Anklicken zum Bearbeiten" style="${a.aktiv===false?'opacity:.55':''}"><td><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="wählen"></td><td style="font-size:20px"><span class="em" style="width:34px;height:34px">${artBild(a)}</span></td><td>${a.nr}</td><td><b>${esc(a.name)}</b>${a.aktiv===false?' <span class="chip c-rot">inaktiv</span>':''}</td><td>${esc(a.gruppe)}</td><td>${esc(a.lieferant)}</td><td>${ortKurz(a.ort)}</td><td>${eanListe(a).length?'✓ '+eanListe(a).length:'–'}</td><td><button class="chip ${a.shop?'c-ger':''}" data-shoptog="${a.nr}" style="border:0">${a.shop?'ja':'nein'}</button></td></tr>`).join('')}</table></div>${P.nav}${list.length>PRO_SEITE?`<p class="muted">«Alle wählen» in der Kopfzeile nimmt alle ${list.length} gefilterten Artikel, nicht nur diese Seite.</p>`:''}
  <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Artikelstamm aus Access (Excel/CSV)<input type="file" accept=".xlsx,.xls,.csv,text/csv" id="artcsv" hidden></label><button class="btn2" data-neuart>＋ Neuer Artikel</button></div>
  <p class="muted">Zeile anklicken → alle Angaben ansehen und ändern. Häkchen in der Kopfzeile wählt alle gefilterten Artikel.</p>`);
 }
@@ -1190,27 +1254,43 @@ function vAExport(){
  <div class="scroll"><table><tr><th></th><th>Nr.</th><th>Datum</th><th>Art</th><th>Objekt</th><th>KS</th><th>Access</th><th>Dateien</th></tr>${Z.map(z=>`<tr class="${ESEL.has(z.ref)?'sel':''}"><td><input type="checkbox" data-esel="${z.ref}" ${ESEL.has(z.ref)?'checked':''} aria-label="wählen"></td><td>${esc(z.nr)}</td><td>${dch(z.d)}</td><td>${z.art}</td><td>${esc(z.obj)}</td><td>${esc(z.ks)}</td><td>${z.acc?'✓':'☐'}</td><td>${dateiKnoepfe(z.ref)}</td></tr>`).join('')}</table></div>${Z.length?'':'<p class="muted">Keine Einträge für diesen Filter.</p>'}
  <div class="row" style="margin-top:12px"><button class="btn" data-file="csv" data-ref="alle:0">⬇ ${ESEL.size?'Auswahl':'Alles'} als CSV für Access</button><button class="btn2" data-file="xlsx" data-ref="alle:0">📊 Excel</button><button class="btn2" data-markacc ${ESEL.size?'':'disabled'}>✓ Als «in Access» markieren</button></div>`);
 }
+/* Einstellungen in Kategorien: Handy/Tablet = Kacheln, jede öffnet eine eigene Seite;
+   PC = links Kategorien, rechts der Inhalt (nutzt die Breite) */
+const EINST_KAT=[['ansicht','🖥','Ansicht & Bedienung','Gerät, Lagerort beim Richten'],['meldungen','🔔','Meldungen','Mail und Push aufs Handy'],
+ ['scan','📷','Scannen & QR-Codes','Scan-Knopf, QR, Strichcodes'],['lager','🗄','Lagerorte','Räume, Regale, Fächer'],['icon','🎨','App-Icon','Bild auf dem Homebildschirm'],
+ ['wechseln','🔄','Ansicht wechseln','als Magaziner arbeiten'],['konto','👤','Mein Konto','PIN, Face ID, Abmelden']];
+function einstInhalt(k){
+ const sw=(x,v)=>`<button class="${(S.ansicht||'auto')===x?'on':''}" data-ansicht="${x}">${v}</button>`;
+ const tg=(x,t,u)=>`<div class="set"><span><b>${t}</b>${u?'<br><span class="muted">'+u+'</span>':''}</span><button class="chip ${S.einst[x]?'c-ger':'c-neu'}" data-einst="${x}" style="border:0">${S.einst[x]?'Ein':'Aus'}</button></div>`;
+ const tg2=(x,t,u)=>`<div class="set"><span><b>${t}</b>${u?'<br><span class="muted">'+u+'</span>':''}</span><button class="schalter ${ein(x)?'an':''}" data-ein2="${x}" role="switch" aria-checked="${ein(x)}" aria-label="${t}"><i></i></button></div>`;
+ const karte=(t,h)=>`<div class="card"><div class="ti">${t}</div>${h}</div>`;
+ if(k==='ansicht')return karte('Ansicht & Bedienung',`<div class="set" style="border-top:0"><span><b>Ansicht</b><br><span class="muted">gilt für dieses Gerät · jetzt: ${({pc:'PC',tablet:'Tablet',handy:'Handy'})[modus()]}</span></span><span class="sw">${sw('auto','Auto')}${sw('pc','PC')}${sw('tablet','Tablet')}${sw('handy','Handy')}</span></div>
+ <div class="set"><span><b>Lagerort beim Richten anzeigen</b><br><span class="muted">Standard für den Magaziner</span></span><button class="chip ${S.zeigeOrt?'c-ger':'c-neu'}" data-ortan style="border:0">${S.zeigeOrt?'Ein':'Aus'}</button></div>`);
+ if(k==='meldungen')return karte('Meldungen',tg('mail','Meldungen per Mail','mit PDF, Excel, CSV'))+pushKarte()+'<p class="muted">Mail folgt im nächsten Schritt. Push wird pro Gerät eingeschaltet (hier oder unter 🔔 Meldungen).</p>';
+ if(k==='scan'){const L=S.articles.flatMap(a=>eanListe(a).map(e=>({a,e}))).sort((x,y)=>(y.e.t||0)-(x.e.t||0));
+  return karte('Scannen & QR-Codes',`<div style="margin-top:-4px"></div>${tg2('scan','📷 Scan-Knopf für Magaziner','in Ausgabe, Nachschub und Suche')}${tg2('qr','▦ QR-Code beim Artikel anzeigen','auf der Artikelseite des Magaziners')}${tg2('alleArtikel','📚 Auch Artikel ausserhalb des Sortiments','in Ausgabe und Nachschub suchen und wählen')}${tg2('eanMag','🏷 Magaziner ordnet Strichcodes zu','Aus: nur der Admin ordnet unbekannte Strichcodes zu')}
+  <p class="muted" style="margin-bottom:0">QR-Listen und Etiketten druckst du unter <button class="linkbtn" data-go="aartikel">Artikel & Sortiment</button>.</p>`)
+  +karte('Gelernte Strichcodes · '+L.length,L.length?`<div class="list tight">${L.map(({a,e})=>`<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${esc(e.c)} · ${esc(e.von||'–')}${e.t?' · '+dch(e.t):''}</small></span><button class="att" data-eandel="${a.nr}|${esc(e.c)}" aria-label="Strichcode entfernen">✕</button></div>`).join('')}</div>`:'<p class="muted" style="margin:0">Noch keine. Sie entstehen beim Scannen: Einen unbekannten Strichcode ordnet man einmal einem Artikel zu.</p>')}
+ if(k==='lager')return karte('Lagerorte',`<p class="muted" style="margin-top:0">Pro Zeile ein Raum, dann Doppelpunkt, dann die Regale mit Anzahl Fächern. Beispiel: <code>Magazin 1: A=5, B=5, C=3</code></p>
+ <textarea id="lorte" rows="6" class="code" style="height:auto">${esc(Object.entries(S.lagerorte).map(([r,g])=>r+': '+Object.entries(g).map(([x,v])=>x+'='+v).join(', ')).join('\n'))}</textarea>
+ <button class="btn" data-lorte>Lagerorte speichern</button>`);
+ if(k==='icon')return karte('App-Icon',`<div class="set" style="border-top:0"><span><b>Aktuelles Icon</b><br><span class="muted">für alle Geräte · ${esc(iconTitel(S.einst.icon))}</span></span><img src="${iconPfad(S.einst.icon)?iconPfad(S.einst.icon)+'.png':'icon-192.png'}" alt="" class="icv"></div><button class="btn2" data-go="aicon">Icon wählen</button>`);
+ if(k==='wechseln')return alsKarte();
+ return karte('Mein Konto',`<div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · Admin</div>${tg('face','Face ID','am Handy bei jedem Öffnen')}${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button>`);
+}
 function vAEinst(){
- const sw=(k,v)=>`<button class="${(S.ansicht||'auto')===k?'on':''}" data-ansicht="${k}">${v}</button>`;
- const tg=(k,t,s)=>`<div class="set"><span><b>${t}</b>${s?'<br><span class="muted">'+s+'</span>':''}</span><button class="chip ${S.einst[k]?'c-ger':'c-neu'}" data-einst="${k}" style="border:0">${S.einst[k]?'Ein':'Aus'}</button></div>`;
- return shell('Einstellungen','',null,`<div class="card" style="max-width:620px"><div class="set"><span><b>Ansicht</b><br><span class="muted">gilt für dieses Gerät · jetzt: ${({pc:'PC',tablet:'Tablet',handy:'Handy'})[modus()]}</span></span><span class="sw">${sw('auto','Auto')}${sw('pc','PC')}${sw('tablet','Tablet')}${sw('handy','Handy')}</span></div>
- ${tg('mail','Meldungen per Mail','mit PDF, Excel, CSV')}${tg('face','Face ID','am Handy bei jedem Öffnen')}
- <div class="set"><span><b>Lagerort beim Richten anzeigen</b><br><span class="muted">Standard für den Magaziner</span></span><button class="chip ${S.zeigeOrt?'c-ger':'c-neu'}" data-ortan style="border:0">${S.zeigeOrt?'Ein':'Aus'}</button></div>
- </div>
- ${pushKarte()}
- <div class="card" style="max-width:620px"><div class="set" style="border-top:0;padding-top:0"><span><b>App-Icon</b><br><span class="muted">für alle Geräte · ${esc(iconTitel(S.einst.icon))}</span></span><img src="${iconPfad(S.einst.icon)?iconPfad(S.einst.icon)+'.png':'icon-192.png'}" alt="" class="icv"><button class="btn2" data-go="aicon">Icon wählen</button></div></div>
- <div class="card" style="max-width:620px"><div class="ti">Lagerorte</div><p class="muted" style="margin-top:0">Pro Zeile ein Raum, dann Doppelpunkt, dann die Regale mit Anzahl Fächern. Beispiel: <code>Magazin 1: A=5, B=5, C=3</code></p>
- <textarea id="lorte" rows="6" class="code" style="height:auto">${esc(Object.entries(S.lagerorte).map(([r,g])=>r+': '+Object.entries(g).map(([k,v])=>k+'='+v).join(', ')).join('\n'))}</textarea>
- <button class="btn" data-lorte>Lagerorte speichern</button></div>
- ${alsKarte()}
- <div class="card" style="max-width:620px"><div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · Admin</div>${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>
- <p class="muted">Mail folgt im nächsten Schritt. Push wird pro Gerät eingeschaltet (hier oder unter 🔔 Meldungen).</p>`);
+ const k=V.tab;
+ if(modus()==='pc'){const akt=EINST_KAT.some(x=>x[0]===k)?k:'ansicht';
+  return shell('Einstellungen',EINST_KAT.find(x=>x[0]===akt)[2],null,`<div class="einst2"><nav class="ekat" aria-label="Kategorien">${EINST_KAT.map(x=>`<button data-go="aeinst" data-tab="${x[0]}" class="${akt===x[0]?'on':''}"><span class="ei">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('')}</nav><div class="einh">${einstInhalt(akt)}</div></div>`)}
+ const kat=EINST_KAT.find(x=>x[0]===k);
+ if(!kat)return shell('Einstellungen','Kategorie wählen',null,`<div class="ekach">${EINST_KAT.map(x=>`<button data-go="aeinst" data-tab="${x[0]}"><span class="ei">${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`);
+ return shell(kat[2],'Einstellungen','aeinst',einstInhalt(kat[0]));
 }
 function iconTitel(id){if(!iconPfad(id))return 'Standard';const [st,nr]=id.split('/');return ICON_STILE.find(x=>x[0]===st)[1]+' · '+ICON_NAMEN[+nr-1]}
 // Seite «App-Icon wählen»: alle Icons nach Stil
 function vAIcon(){
  const akt=S.einst.icon||'';
- return shell('App-Icon wählen','gilt für alle Geräte','aeinst',ICON_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${ICON_NAMEN.map((n,i)=>{const id=st+'/'+String(i+1).padStart(2,'0');
+ return shell('App-Icon wählen','gilt für alle Geräte','aeinst" data-tab="icon',ICON_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${ICON_NAMEN.map((n,i)=>{const id=st+'/'+String(i+1).padStart(2,'0');
   return `<button class="icw ${akt===id?'on':''}" data-iconwahl="${id}" aria-label="${t} ${n}"><img src="icons/${id}.png" alt="" loading="lazy"><span>${n}</span></button>`}).join('')}</div>`).join('')
  +`<p class="muted" style="margin-top:16px">📱 iPhone: Ein Icon, das schon auf dem Homebildschirm liegt, ändert sich nicht von selbst. App dort löschen, die Seite in Safari öffnen und über Teilen › «Zum Home-Bildschirm» neu hinzufügen.</p>`);
 }
@@ -1232,6 +1312,8 @@ function render(){
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
  if(fokus&&/^(listq|suchq|afq|hwq|hfq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
+ if(window.QRCode)document.querySelectorAll('[data-qrbild]').forEach(el=>{try{el.innerHTML=`<img src="${qrBild(el.dataset.qrbild,220)}" alt="QR-Code">`}catch(e){}});
+ setTimeout(artLinkPruefen,0);
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
  const dr=$('#drop');if(dr){dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)pdfVerarbeiten(f)}}
 }
@@ -1244,6 +1326,186 @@ async function pdfVerarbeiten(f){
 async function nummer(k,pre){const {data,error}=await sb.rpc('naechste_nr',{k});if(error)throw error;return pre+'-'+String(data).padStart(5,'0')+'-'+new Date().getFullYear()}
 function bildLaden(file,cb){const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,480/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};img.src=URL.createObjectURL(file)}
 
+/* ===== Scannen: Strichcode und QR-Code =====
+   Bibliothek «html5-qrcode» (Ordner lib/, Apache-Lizenz) wird erst beim ersten Scan geladen.
+   Unsere QR-Codes enthalten die Web-Adresse der App mit #art=Nummer: So öffnet auch die normale
+   Handy-Kamera direkt den Artikel. Produkt-Strichcodes (EAN) lernt die App: art.ean = [{c,von,t}]. */
+const ein=k=>S.einst[k]!==false; // Schalter in den Einstellungen: Standard eingeschaltet
+const qrText=nr=>location.origin+location.pathname+'#art='+nr;
+const eanListe=a=>(a&&a.ean)||[];
+// Gescannten Code einem Artikel zuordnen: unser QR, gelernter Strichcode, sonst Artikelnummer
+function artZuCode(code){
+ code=String(code||'').trim();
+ const m=code.match(/[#?&]art=(\d+)/)||code.match(/^HBA:(\d+)$/i);
+ if(m)return art(m[1]);
+ const a=S.articles.find(x=>eanListe(x).some(e=>e.c===code));if(a)return a;
+ if(/^\d{1,6}$/.test(code))return art(+code);
+ return null}
+const istAppQr=code=>/[#?&]art=\d+|^HBA:\d+$/i.test(String(code));
+let scanLibLaden=null;
+function scanLib(){
+ if(window.Html5Qrcode)return Promise.resolve();
+ if(!scanLibLaden)scanLibLaden=new Promise((ok,nok)=>{const s=document.createElement('script');s.src='lib/html5-qrcode.min.js';s.onload=ok;s.onerror=()=>{scanLibLaden=null;nok(new Error('Scanner konnte nicht geladen werden'))};document.head.append(s)});
+ return scanLibLaden}
+function scanOpt(){const F=window.Html5QrcodeSupportedFormats||{};
+ return {verbose:false,formatsToSupport:['QR_CODE','EAN_13','EAN_8','UPC_A','UPC_E','CODE_128','CODE_39','ITF'].map(k=>F[k]).filter(x=>x!==undefined),experimentalFeatures:{useBarCodeDetectorIfSupported:true}}}
+// Kurzer Piepton und Vibration bei einem Treffer
+function piep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=1250;g.gain.value=.12;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);setTimeout(()=>c.close(),400)}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}}
+let SCAN=null,LETZT={c:'',t:0}; // laufende Kamera, zuletzt gescannter Code
+async function scanStop(){const s=SCAN;SCAN=null;if(s){try{if(s.isScanning)await s.stop()}catch(e){}try{s.clear()}catch(e){}}}
+// Scanner öffnen. ctx: 'aus' (Ausgabe), 'nb' (Nachschub), 'such' (Suche) oder {lern:Artikelnummer}
+function scanStart(ctx){
+ const lern=ctx&&ctx.lern?art(ctx.lern):null;
+ const m=document.createElement('div');m.className='modal scanm';
+ m.innerHTML=`<div role="dialog" aria-label="Scannen"><div class="scantop"><b>${lern?'Strichcode für «'+esc(lern.name)+'»':'Scannen'}</b><span>${lern?'Strichcode auf der Verpackung ins Feld halten':'Strichcode oder QR-Code ins Feld halten'}</span></div>
+ <div class="scanwrap"><div id="scanbox"><div class="scanmsg">Kamera wird gestartet …</div></div></div>
+ <div class="scanknoepfe"><button data-licht>🔦 Licht</button><label>🖼 Foto wählen<input type="file" accept="image/*" id="scanfoto" hidden></label><button data-zu>✕ Schliessen</button></div>
+ <div class="scantipp"><input id="scancode" inputmode="numeric" placeholder="oder Code / Nummer eintippen" aria-label="Code eintippen"><button data-tipp>OK</button></div></div>`;
+ document.body.append(m);
+ let fertig=false,licht=false;
+ // Gleicher Code kurz nach dem letzten Scan (Kamera noch auf derselben Liste) wird übersprungen
+ const treffer=async(code,getippt)=>{if(fertig)return;if(!getippt&&code===LETZT.c&&Date.now()-LETZT.t<3000)return;LETZT={c:code,t:Date.now()};fertig=true;piep();await scanStop();m.remove();scanErgebnis(code,ctx)};
+ const zu=async()=>{fertig=true;await scanStop();m.remove()};
+ const kamera=async()=>{if(fertig)return;
+  try{await scanLib();if(fertig)return;$('#scanbox').innerHTML='';SCAN=new Html5Qrcode('scanbox',scanOpt());
+   await SCAN.start({facingMode:'environment'},{fps:10,qrbox:(w,h)=>{const b=Math.max(120,Math.min(w*.86,340));return {width:Math.floor(b),height:Math.floor(Math.max(80,Math.min(h*.9,b*.75)))}}},code=>treffer(code),()=>{});
+   if(fertig)scanStop();
+  }catch(x){console.warn(x);const box=$('#scanbox');if(box&&!fertig)box.innerHTML=`<div class="scanmsg">📷 Kamera nicht verfügbar.<br><small>${/Permission|NotAllowed/i.test(String(x&&x.name||x))?'Bitte den Kamera-Zugriff erlauben (iPhone: Einstellungen › Safari › Kamera).':'Mit «Foto wählen» oder Eintippen geht es auch.'}</small></div>`}};
+ m.onclick=async e=>{if(e.target===m){zu();return}const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-zu'))zu();
+  if(t.hasAttribute('data-tipp')){const v=$('#scancode').value.trim();if(v)treffer(v,true)}
+  if(t.hasAttribute('data-licht')){try{licht=!licht;await SCAN.applyVideoConstraints({advanced:[{torch:licht}]})}catch(x){licht=false;toast('Licht geht auf diesem Gerät nicht')}}};
+ $('#scancode').onkeydown=e=>{if(e.key==='Enter'){const v=e.target.value.trim();if(v)treffer(v,true)}};
+ $('#scanfoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;await scanStop();
+  try{await scanLib();const s=new Html5Qrcode('scanbox',scanOpt());const code=await s.scanFile(f,false);try{s.clear()}catch(x){}treffer(code,true)}
+  catch(x){toast('Kein Code im Foto erkannt. Näher und scharf fotografieren.');kamera()}};
+ kamera();
+}
+// Was nach dem Scan passiert
+function scanErgebnis(code,ctx){
+ code=String(code).trim();
+ if(ctx&&ctx.lern){const a=art(ctx.lern);if(istAppQr(code)){toast('Das ist ein QR-Code der App, kein Strichcode vom Produkt');return}strichcodeZuordnen(a,code);render();return}
+ const a=artZuCode(code);
+ if(a){trefferBlatt(a,ctx);return}
+ if(istAppQr(code)){toast('Artikel '+(code.match(/(\d+)\s*$/)||['',''])[1]+' gibt es nicht mehr');return}
+ unbekannt(code,ctx)}
+// Strichcode bei einem Artikel speichern (falls er schon bei einem anderen war: dort entfernen)
+function strichcodeZuordnen(a,code){if(!a)return;
+ S.articles.forEach(x=>{if(x!==a&&eanListe(x).some(e=>e.c===code))x.ean=x.ean.filter(e=>e.c!==code)});
+ a.ean=[...eanListe(a).filter(e=>e.c!==code),{c:code,von:wer(),t:Date.now()}];save();toast('✓ Strichcode gehört jetzt zu «'+a.name+'»')}
+// Blatt nach einem Treffer: Artikel, Lagerort, Menge wählen, in den Warenkorb
+function trefferBlatt(a,ctx){
+ let ziel=ctx==='aus'&&S.ausKopf?'aus':ctx==='nb'?'nb':null,v=1,pal=0;const t=ortTeile(a.ort);
+ const m=document.createElement('div');m.className='modal';
+ const lesen=()=>{const i=m.querySelector('#sq'),p=m.querySelector('#sp');if(i)v=Math.max(0,parseInt(i.value)||0);if(p)pal=Math.max(0,parseInt(p.value)||0)};
+ const draw=()=>{const k=ziel&&S.cart[ziel].find(x=>x.artnr==a.nr);
+  m.innerHTML=`<div role="dialog" aria-label="Artikel gefunden"><div class="tbk"><span class="em gr">${artBild(a)}</span><span><div class="ti" style="margin:0">${esc(a.name)}</div><div class="nr">Nr. ${a.nr} · ${esc(a.vpe)}${a.shop?'':' · <span class="tag">nicht im Sortiment</span>'}</div><div class="ok">✓ gefunden</div></span></div>
+  <div class="big3" style="margin-top:10px"><div>Raum<b>${esc(t[0]||'–')}</b></div><div>Regal<b>${esc(t[1]||'–')}</b></div><div>Fach<b>${esc(t[2]||'–')}</b></div></div>
+  ${ziel?`<h2 style="margin:8px 0 6px">Wie viel ${ziel==='aus'?'ausgeben':'bestellen'}?${k?` <small class="muted">schon im Warenkorb: ${k.vpe} VPE${k.pal?' + '+k.pal+' Pal.':''}</small>`:''}</h2>
+  <div class="card qty"><button data-d="-1" aria-label="weniger">−</button><span class="qv"><input id="sq" type="number" inputmode="numeric" min="0" value="${v}" aria-label="Anzahl VPE"><small>VPE</small></span><button data-d="1" aria-label="mehr">+</button></div>
+  ${ziel==='nb'&&a.palVpe?`<div class="card qty"><button data-p="-1" aria-label="weniger Paletten">−</button><span class="qv"><input id="sp" type="number" inputmode="numeric" min="0" value="${pal}" aria-label="Anzahl Paletten"><small>Palette à ${a.palVpe} VPE</small></span><button data-p="1" aria-label="mehr Paletten">+</button></div>`:''}
+  <button class="btn" data-rein="weiter">📷 Übernehmen und weiter scannen</button>
+  <button class="btn2" data-rein="fertig">✓ Übernehmen und ${ziel==='aus'?'zur Ausgabe':'zum Warenkorb'}</button>`
+  :isAdm()?`<button class="btn" data-ansehen>Artikel öffnen</button>`
+  :`<button class="btn" data-ansehen>Artikel und Lagerort ansehen</button>${S.ausKopf?'<button class="btn2" data-nach="aus">📤 In die laufende Ausgabe</button>':''}<button class="btn2" data-nach="nb">📦 In den Nachschub</button><button class="btn2" data-weiter>📷 Weiter scannen</button>`}
+  <button class="btn2" data-x>Abbrechen</button></div>`};
+ draw();document.body.append(m);
+ m.oninput=()=>lesen();
+ m.onclick=e=>{if(e.target===m){m.remove();return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;lesen();
+  if(d.x!==undefined){m.remove();return}
+  if(d.d){v=Math.max(0,v+ +d.d);draw();return}
+  if(d.p){pal=Math.max(0,pal+ +d.p);draw();return}
+  if(d.nach){ziel=d.nach;draw();return}
+  if(d.weiter!==undefined){m.remove();scanStart(ctx);return}
+  if(d.ansehen!==undefined){m.remove();if(isAdm()){AF.q=String(a.nr);go('aartikel')}else go('martikel',{nr:a.nr});return}
+  if(d.rein){if(!v&&!pal){toast('Bitte eine Menge wählen');return}
+   const c=S.cart[ziel];let x=c.find(y=>y.artnr==a.nr);if(!x){x={artnr:a.nr,vpe:0,pal:0};c.push(x)}x.vpe=(x.vpe||0)+v;x.pal=(x.pal||0)+pal;save();
+   toast('✓ '+(v?v+' VPE':'')+(v&&pal?' + ':'')+(pal?pal+' Pal.':'')+' · '+a.name);m.remove();
+   if(ziel==='aus'){if(V.v==='mausgabe'&&(V.step||2)===2&&d.rein==='weiter')render();else go('mausgabe',{step:d.rein==='weiter'?2:3})}
+   else{if(V.v==='mnachschub'&&!V.tab&&!V.korb&&d.rein==='weiter')render();else go('mnachschub',{korb:d.rein==='weiter'?undefined:1})}
+   if(d.rein==='weiter')scanStart(ziel);return}};
+}
+// Unbekannter Strichcode: einem Artikel zuordnen (Magaziner darf, wenn der Admin es erlaubt)
+function unbekannt(code,ctx){
+ const darf=isAdm()||ein('eanMag');let q='';
+ const m=document.createElement('div');m.className='modal';
+ const zeilen=()=>{const L=q?S.articles.filter(a=>(a.name+' '+a.nr+' '+a.gruppe).toLowerCase().includes(q.toLowerCase())).slice(0,40):[];
+  return L.map(a=>`<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}${a.shop?'':' · <span class="tag">nicht im Sortiment</span>'}</small></span><button class="zuo" data-zu="${a.nr}">Zuordnen</button></div>`).join('')||`<p class="muted" style="padding:6px 0">${q?'Nichts gefunden.':'Namen oder Nummer eintippen, z. B. «seife».'}</p>`};
+ m.innerHTML=`<div role="dialog" aria-label="Strichcode neu"><div class="ti">Strichcode neu</div><div class="nr">${esc(code)}</div>
+ <div class="hinw">Diesen Code kennt die App noch nicht.${darf?' Zu welchem Artikel gehört er? Einmal zuordnen, dann findet der Scan ihn künftig sofort.':' Der Admin kann ihn einem Artikel zuordnen.'}</div>
+ ${darf?`<div class="search"><span>🔍</span><input id="uq" placeholder="Artikel suchen …" aria-label="Artikel suchen"></div><div class="list tight" id="ul">${zeilen()}</div>`:''}
+ <button class="btn2" data-melden>📨 Admin melden: Artikel fehlt</button><button class="btn2" data-weiter>📷 Nochmals scannen</button><button class="btn2" data-x>Abbrechen</button></div>`;
+ document.body.append(m);
+ const uq=m.querySelector('#uq');if(uq){uq.oninput=()=>{q=uq.value;m.querySelector('#ul').innerHTML=zeilen()};if(window.innerWidth>=700)uq.focus()}
+ m.onclick=e=>{if(e.target===m){m.remove();return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!==undefined){m.remove();return}
+  if(d.zu){const a=art(d.zu);strichcodeZuordnen(a,code);m.remove();trefferBlatt(a,ctx);return}
+  if(d.melden!==undefined){melden('admin','Unbekannter Strichcode','Code '+code+' gescannt, kein Artikel gefunden.');m.remove();return}
+  if(d.weiter!==undefined){m.remove();scanStart(ctx);return}};
+}
+// Link aus einem QR-Code (Handy-Kamera): …#art=1234 öffnet den Artikel nach dem Anmelden
+let artAusLink=(location.hash.match(/art=(\d+)/)||[])[1]||null;
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/art=(\d+)/);if(m){artAusLink=m[1];render()}});
+function artLinkPruefen(){
+ if(!artAusLink||!S.me||!geladen||['login','face'].includes(V.v)||document.querySelector('.modal'))return;
+ const nr=artAusLink;artAusLink=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ const a=art(nr);if(a)trefferBlatt(a,'such');else toast('Artikel '+nr+' nicht gefunden')}
+// QR-Code als Bild (PNG) für Druck und Anzeige
+function qrBild(text,px){const d=document.createElement('div');new QRCode(d,{text,width:px,height:px,correctLevel:QRCode.CorrectLevel.M});const c=d.querySelector('canvas');return c?c.toDataURL('image/png'):(d.querySelector('img')?.src||'')}
+
+/* ===== Drucken: QR-Liste und Etiketten (A4) ===== */
+const ETIK={klein:{t:'Klein · 4 × 10 pro Seite (48 × 25 mm)',sp:4,z:10,w:48.5,h:25.4,qr:19},mittel:{t:'Mittel · 3 × 7 pro Seite (70 × 42 mm)',sp:3,z:7,w:70,h:42.3,qr:28},gross:{t:'Gross · 2 × 4 pro Seite (105 × 74 mm)',sp:2,z:4,w:105,h:74.2,qr:44}};
+let DRUCK={was:'',sort:'ort',bilder:true,gr:'mittel',raum:''};
+function druckDialog(typ){
+ const filt=artFilter(),shop=S.articles.filter(a=>a.shop),raeume=[...new Set(S.articles.map(a=>ortTeile(a.ort)[0]).filter(Boolean))].sort();
+ if(!DRUCK.was||(DRUCK.was==='sel'&&!SEL.size))DRUCK.was=SEL.size?'sel':'shop';if(!DRUCK.raum)DRUCK.raum=raeume[0]||'';
+ const m=document.createElement('div');m.className='modal';
+ const r=(k,v,t,dis)=>`<label class="rad ${dis?'dis':''}"><input type="radio" name="${k}" value="${v}" ${DRUCK[k]===v?'checked':''} ${dis?'disabled':''}> ${t}</label>`;
+ m.innerHTML=`<div role="dialog" aria-label="Drucken"><div class="ti">${typ==='liste'?'🖨 QR-Liste drucken':'🏷 QR-Etiketten drucken'}</div>
+ <p class="muted" style="margin-top:0">${typ==='liste'?'Liste zum Aufhängen beim Ausgabetisch: scannen statt suchen.':'Etiketten fürs Regalfach. Tipp: zuerst eine Seite auf normales Papier drucken und vergleichen.'}</p>
+ <div class="nr">WELCHE ARTIKEL?</div>
+ ${r('was','sel','Gewählte Artikel ('+SEL.size+')',!SEL.size)}${r('was','filter','Aktuelle Liste mit Filter ('+filt.length+')')}${r('was','shop','Ganzes Sortiment ('+shop.length+')')}
+ ${raeume.length?`<label class="rad">${`<input type="radio" name="was" value="raum" ${DRUCK.was==='raum'?'checked':''}>`} Ein Raum: <select id="druckraum">${raeume.map(x=>`<option ${x===DRUCK.raum?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`:''}
+ ${r('was','alle','Alle Artikel ('+S.articles.length+')')}
+ <div class="nr" style="margin-top:10px">SORTIERUNG</div><div class="radrow">${r('sort','ort','Lagerort')}${r('sort','gruppe','Kategorie')}${r('sort','nr','Nummer')}${r('sort','name','Name')}</div>
+ ${typ==='liste'?`<label class="rad" style="margin-top:6px"><input type="checkbox" id="druckbild" ${DRUCK.bilder?'checked':''}> Produktbilder mitdrucken</label>`
+ :`<div class="nr" style="margin-top:10px">GRÖSSE</div>${Object.entries(ETIK).map(([k,e])=>r('gr',k,e.t)).join('')}`}
+ <button class="btn" data-los>Vorschau und drucken</button><p class="muted" style="text-align:center;margin:6px 0 0">Im Druckfenster geht auch «Als PDF sichern».</p><button class="btn2" data-x>Abbrechen</button></div>`;
+ document.body.append(m);
+ m.onchange=e=>{const t=e.target;if(t.type==='radio')DRUCK[t.name]=t.value;if(t.id==='druckbild')DRUCK.bilder=t.checked;if(t.id==='druckraum'){DRUCK.raum=t.value;DRUCK.was='raum';m.querySelector('input[name=was][value=raum]').checked=true}};
+ m.onclick=e=>{if(e.target===m){m.remove();return}const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-x')){m.remove();return}
+  if(b.hasAttribute('data-los')){let L=DRUCK.was==='sel'?S.articles.filter(a=>SEL.has(a.nr)):DRUCK.was==='filter'?filt:DRUCK.was==='shop'?shop:DRUCK.was==='raum'?S.articles.filter(a=>ortTeile(a.ort)[0]===DRUCK.raum):S.articles.slice();
+   if(!L.length){toast('Keine Artikel für diese Auswahl');return}m.remove();drucken(L,typ)}};
+}
+function druckSort(L){const o=a=>{const t=ortTeile(a.ort);return t.length?t[0]+'\u0001'+String(t[1]||'').padStart(4,' ')+'\u0001'+String(t[2]||'').padStart(4,'0'):'\uffff'};
+ const f={ort:(a,b)=>o(a).localeCompare(o(b),'de',{numeric:true})||a.nr-b.nr,gruppe:katSort,nr:(a,b)=>a.nr-b.nr,name:(a,b)=>a.name.localeCompare(b.name,'de')}[DRUCK.sort]||((a,b)=>a.nr-b.nr);
+ return L.slice().sort(f)}
+async function drucken(L,typ){
+ if(!window.QRCode){toast('⚠️ QR-Erzeugung nicht geladen. Internet prüfen und Seite neu laden.');return}
+ toast('Druck wird vorbereitet … ('+L.length+' Artikel)');await new Promise(r=>setTimeout(r,40));
+ L=druckSort(L);$('#druck')?.remove();
+ const box=document.createElement('div');box.id='druck';const heute=dch(Date.now());
+ if(typ==='liste'){
+  box.className='dliste';
+  box.innerHTML=`<table><thead><tr><th colspan="${DRUCK.bilder?5:4}"><div class="dkopf"><img src="${LOGO}" alt=""><span><b>Materialliste Magazin HBA</b><br>mit der App scannen › Menge wählen</span><span class="dd">${heute} · ${L.length} Artikel</span></div></th></tr></thead><tbody>${L.map(a=>{const t=ortTeile(a.ort);
+   return `<tr><td class="q"><img src="${qrBild(qrText(a.nr),200)}" alt=""></td>${DRUCK.bilder?`<td class="b">${a.bild?`<img src="bilder/${encodeURIComponent(a.bild)}" alt="">`:`<span>${a.emo||'📦'}</span>`}</td>`:''}<td class="n"><b>${esc(a.name)}</b><br>Nr. ${a.nr} · ${esc(a.vpe)}<br><span class="g">${esc(a.gruppe)}</span></td><td class="o">${t.length?esc(t[0].replace('Magazin ','M').replace('Aussenlager','AL'))+' · '+esc(t[1]||'')+' · '+esc(t[2]||''):'–'}</td></tr>`}).join('')}</tbody></table>`;
+ }else{
+  // Etiketten seitenweise, auf dem A4-Blatt zentriert (passend für Etikettenbogen)
+  const e=ETIK[DRUCK.gr]||ETIK.mittel,n=e.sp*e.z,seiten=[];for(let i=0;i<L.length;i+=n)seiten.push(L.slice(i,i+n));
+  box.className='detik';box.style.cssText=`--ew:${e.w}mm;--eh:${e.h}mm;--eq:${e.qr}mm;--sp:${e.sp};--pt:${Math.max(0,(297-e.z*e.h)/2).toFixed(1)}mm;--pl:${Math.max(0,(210-e.sp*e.w)/2).toFixed(1)}mm`;
+  box.innerHTML=seiten.map(S2=>`<div class="ep g-${DRUCK.gr}">${S2.map(a=>`<div class="et"><img src="${qrBild(qrText(a.nr),240)}" alt=""><span><b>${esc(a.name)}</b><br>Nr. ${a.nr}<br>${esc(ortKurz(a.ort))}</span></div>`).join('')}</div>`).join('');
+ }
+ // Seitenränder: Liste mit Rand, Etiketten randlos (Position stimmt mit dem Bogen)
+ let st=$('#druckseite');if(!st){st=document.createElement('style');st.id='druckseite';document.head.append(st)}
+ st.textContent=typ==='liste'?'@page{size:A4;margin:10mm}':'@page{size:A4;margin:0}';
+ document.body.append(box);document.body.classList.add('drucken','druck-'+typ);
+ await Promise.all([...box.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+ const weg=()=>{document.body.classList.remove('drucken','druck-liste','druck-etik');box.remove();window.removeEventListener('afterprint',weg)};
+ window.addEventListener('afterprint',weg);
+ window.print();
+}
 
 /* ===== Admin: Bearbeiten-Maske für Artikel, Objekt, Hauswart, Kostenstelle =====
    Zeile anklicken → V.m={t,id} → Maske mit allen Angaben. Speichern, Abbrechen, Löschen (wirklich, mit Rückfrage). */
@@ -1276,7 +1538,9 @@ function vMaske(){
    ${mFeld('m_sort','Sortimente (z. B. HWV, HWS)',a.sortimente)}
    <div class="msec">Lager</div><div class="row"><label class="f"><span>Raum</span><select id="m_raum"><option value="">–</option>${raeume.map(x=>`<option ${x===rr?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label class="f"><span>Regal</span><select id="m_regal">${regalOptionen(rr,g)}</select></label>${mFeld('m_fach','Fach',f||'','inputmode="numeric"')}</div>
    ${a.ortMV?mFeld('m_ortmv','Lagerort Access (nur Anzeige)',a.ortMV,'readonly'):''}
-   ${Array.isArray(a.ean)&&a.ean.length?`<div class="mplatz">▦ ${a.ean.length} Strichcode${a.ean.length>1?'s':''} zugeordnet: ${esc(a.ean.map(x=>x.c).join(', '))}</div>`:'<div class="mplatz">▦ Strichcodes / QR: kommt mit dem Scan-Ausbau</div>'}</div></div>
+   <div class="mqr"><div class="qrimg" data-qrbild="${esc(qrText(a.nr))}"></div><div class="mqrt"><b>QR-Code und Strichcodes</b>
+   ${eanListe(a).length?eanListe(a).map(x=>`<span class="ean">${esc(x.c)}<small>${esc(x.von||'')}${x.t?' · '+dch(x.t):''}</small><button class="att" data-eandel="${a.nr}|${esc(x.c)}" aria-label="Strichcode entfernen">✕</button></span>`).join(''):'<span class="muted">Noch kein Strichcode zugeordnet.</span>'}
+   <button class="att" data-lern="${a.nr}">🏷 Strichcode scannen</button></div></div></div></div>
   <div class="msec">Status</div>${statusWahl(a.aktiv===false,'Inaktive Artikel sieht der Magaziner nicht mehr.')}
   <label class="mchk"><input type="checkbox" id="m_shop" ${a.shop?'checked':''}> Im Sortiment (Magaziner-Shop)</label><label class="mchk"><input type="checkbox" id="m_fav" ${a.fav?'checked':''}> ⭐ Favorit</label>
   ${mListe('dl_lief',S.articles.map(x=>x.lieferant))}${mListe('dl_einh',S.articles.map(x=>x.einheit))}${mListe('dl_grp',S.articles.map(x=>x.gruppe))}`}
@@ -1361,6 +1625,12 @@ function hwWahl(h,obj){const o=S.objekte.find(x=>x.name===obj);S.ausKopf={hw:h.n
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button,[data-go],tr[data-go],tr[data-m]');if(!b||b.closest('.modal:not(.maske)')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
  if(d.x!==undefined){if(b.closest('.maske')){delete V.m;MBILD=null;render()}else b.closest('.modal')?.remove();return}
+ // Scannen, Strichcodes, Drucken, Schalter
+ if(d.scan){scanStart(d.scan);return}
+ if(d.lern){scanStart({lern:+d.lern});return}
+ if(d.druck){druckDialog(d.druck);return}
+ if(d.ein2){S.einst[d.ein2]=!ein(d.ein2);save();render();return}
+ if(d.eandel){const [nr,...c]=d.eandel.split('|');const a=art(nr);if(a){a.ean=eanListe(a).filter(e=>e.c!==c.join('|'));save();toast('Strichcode entfernt')}render();return}
  // Bearbeiten-Maske (Admin)
  if(d.m&&b.tagName==='TR'){if(e.target.closest('input,select,label'))return;V.m={t:d.m,id:d.id};MBILD=null;render();return}
  if(d.mneu){if(d.mneu==='art'){neuerArtikel();return}V.m={t:d.mneu,neu:true};MBILD=null;render();return}
