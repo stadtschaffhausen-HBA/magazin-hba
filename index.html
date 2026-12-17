@@ -585,8 +585,9 @@ function vLogin(){
   <div class="card" style="text-align:left"><div class="ti">Admin-Konto einrichten</div>
   <label class="f"><span>Dein Name</span><input id="lname" autocomplete="name"></label>
   <label class="f"><span>Dienst-Mail</span><input id="lmail" type="email" autocomplete="username" inputmode="email"></label>
-  <label class="f"><span>Passwort (mind. 10 Zeichen)</span><input id="lpw" type="password" autocomplete="new-password"></label>
-  <label class="f"><span>Passwort wiederholen</span><input id="lpw2" type="password" autocomplete="new-password"></label>
+  <label class="f"><span>PIN (6 Ziffern, zum Anmelden auf jedem Gerät)</span><input id="lpin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+  <label class="f"><span>Notfall-Passwort (mind. 10 Zeichen, nur falls der PIN gesperrt ist)</span><input id="lpw" type="password" autocomplete="new-password"></label>
+  <label class="f"><span>Notfall-Passwort wiederholen</span><input id="lpw2" type="password" autocomplete="new-password"></label>
   <button class="btn" data-einrichten>Konto einrichten</button></div></div>`;
  if(z==='gesperrt')return kopf+`<div class="warn">Dieses Gerät ist gesperrt oder der Zugang wurde entfernt. Bitte beim Admin einen neuen Zugang (Link oder QR-Code) verlangen.</div><button class="btn2" data-abmelden>Zurück zur Anmeldung</button></div>`;
  return kopf+f+`<div class="card" style="text-align:left"><div class="ti">Anmelden</div>
@@ -994,12 +995,14 @@ document.addEventListener('click',async e=>{
   b.disabled=true;const r=await zugangFn({aktion:'pin_pruefen',pin});b.disabled=false;if(!r){LOGIN.fehler='PIN falsch.';render();return}FACE_OK=true;LOGIN.fehler='';render();return}
  if(d.anmelden!==undefined){const mail=$('#lmail').value.trim(),pw=$('#lpw').value;if(!mail||!pw){LOGIN.fehler='Bitte Mail und Passwort eingeben.';render();return}
   b.disabled=true;const {error}=await sb.auth.signInWithPassword({email:mail,password:pw});if(error){LOGIN.fehler='Anmeldung fehlgeschlagen. Mail oder Passwort falsch.';b.disabled=false;render();return}LOGIN.fehler='';await sitzungStarten();return}
- if(d.einrichten!==undefined){const name=$('#lname').value.trim(),mail=$('#lmail').value.trim(),pw=$('#lpw').value,pw2=$('#lpw2').value;
-  LOGIN.fehler=!name||!mail?'Bitte Name und Mail eingeben.':pw.length<10?'Das Passwort braucht mindestens 10 Zeichen.':pw!==pw2?'Die Passwörter sind nicht gleich.':'';if(LOGIN.fehler){render();return}
+ if(d.einrichten!==undefined){const name=$('#lname').value.trim(),mail=$('#lmail').value.trim(),pw=$('#lpw').value,pw2=$('#lpw2').value,pin=$('#lpin').value.trim();
+  LOGIN.fehler=!name||!mail?'Bitte Name und Mail eingeben.':!/^\d{6}$/.test(pin)?'Der PIN muss genau 6 Ziffern haben.':pw.length<10?'Das Passwort braucht mindestens 10 Zeichen.':pw!==pw2?'Die Passwörter sind nicht gleich.':'';if(LOGIN.fehler){render();return}
   b.disabled=true;const r=await sb.auth.signUp({email:mail,password:pw,options:{data:{name}}});
   if(r.error){LOGIN.fehler='Einrichten fehlgeschlagen: '+r.error.message;render();return}
   const {error}=await sb.auth.signInWithPassword({email:mail,password:pw});if(error){LOGIN.fehler='Konto erstellt, Anmeldung fehlgeschlagen: '+error.message;LOGIN.zustand='anmelden';render();return}
-  LOGIN.fehler='';await sitzungStarten();return}
+  // PIN gleich speichern (Anmelden auf jedem Gerät mit Name + PIN)
+  const pr=await zugangFn({aktion:'pin_setzen',pin});if(!pr)toast('PIN nicht gespeichert: bitte unter Einstellungen neu setzen');
+  LOGIN.fehler='';FACE_OK='pin';await sitzungStarten();return}
  if(d.abmelden!==undefined){await abmelden();return}
  if(d.face!==undefined){LOGIN.fehler='';try{faceNoetig()==='einrichten'?await faceEinrichten():await facePruefen();FACE_OK=true;render()}catch(x){LOGIN.fehler='Face ID hat nicht geklappt. Nochmals tippen.';LOGIN.faceFehler=true;render()}return}
  if(d.ohneface!==undefined){localStorage.setItem(FACEKEY,JSON.stringify({ohne:true,user:S.me}));FACE_OK=true;LOGIN.fehler='';render();return}
