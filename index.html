@@ -509,7 +509,7 @@ function parseSpalten(items,datei){
  const e={datei,nr:'',objekt:'',besteller:'',ks:'',bezug:'',termin:'',adresse:'',bem:'',pos:[]};
  const gleich=(a,b)=>a.p===b.p&&Math.abs(a.y-b.y)<=4.5;
  // Kopfzeile der Positionen suchen
- const kPos=items.find(i=>/^Pos\.?$/.test(i.s)&&items.some(j=>gleich(i,j)&&/^Menge$/.test(j.s)));
+ const kPos=items.find(i=>/^Pos?\.?$/.test(i.s)&&items.some(j=>gleich(i,j)&&/^Menge$/.test(j.s)));
  if(!kPos)return e;
  const kopf=items.filter(j=>gleich(kPos,j)).sort((a,b)=>a.x-b.x).map(j=>({k:j.s.replace(/\.$/,''),x:j.x}));
  const spalte=x=>{let c=null;for(const h of kopf)if(x>=h.x-8)c=h.k;return c||kopf[0].k};
@@ -530,6 +530,8 @@ function parseSpalten(items,datei){
  e.termin=datumAusText(f['Gewünschter Termin']||f['Termin']||'');
  const adr=f['Lieferadresse']||'';e.adresse=/^\(/.test(adr)?'':adr;
  e.bem=f['Bemerkung']||'';
+ // «–» heisst: leer
+ ['objekt','besteller','bezug','adresse','bem'].forEach(k=>{if(/^[–-]$/.test(e[k]))e[k]=''});
  // Ende der Positionen: «4 Positionen» oder Seitenende
  const ende=items.find(i=>i.p===kPos.p&&i.y<kPos.y&&/^\d+\s+Positionen?$/.test(i.s));
  const imBereich=i=>i.p===kPos.p?(i.y<kPos.y-3&&(!ende||i.y>ende.y+2)):i.p>kPos.p&&(!ende||i.p<ende.p);
