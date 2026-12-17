@@ -67,6 +67,12 @@ h2{font-size:15px;margin:18px 0 8px;color:var(--g)}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;font-size:14px}
 .pager button{border:1px solid #ccc;background:#fff;border-radius:10px;padding:10px 14px;font-weight:bold;font-size:14px;min-width:96px}
 .pager button:disabled{opacity:.35}
+.pager .pe{min-width:0}.pager .pi{flex:1;text-align:center;line-height:1.25}.pager .pi small{display:block}
+.pob{display:block;margin:4px auto 14px;border:0;background:none;color:var(--g);font-weight:bold;font-size:14px;padding:8px 14px;cursor:pointer}
+.abc{display:flex;flex-wrap:wrap;gap:6px}
+.abc button{min-width:36px;height:36px;border:1px solid #ccc;background:#fff;border-radius:18px;font-weight:bold;font-size:14px;padding:0 10px;cursor:pointer}
+.abc button.an{background:var(--k);color:var(--y);border-color:var(--k)}
+.m-handy .abc{gap:5px}.m-handy .abc button{min-width:32px;height:32px;padding:0 7px;font-size:13px}
 #nachoben{position:fixed;right:16px;bottom:96px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--k);color:var(--y);font-size:24px;font-weight:bold;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer;display:none}
 #nachoben.zeigen{display:block}
 #nachoben.unten{bottom:24px}
@@ -136,7 +142,7 @@ label.f input,label.f select,label.f textarea{width:100%;border:0;padding:3px 0;
 .m-pc .fbar,.m-tablet .fbar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
 .m-pc .fanz,.m-tablet .fanz{grid-column:1/-1}
 .pager small{color:var(--g)}
-.m-handy .pager button{min-width:0;padding:9px 12px}
+.m-handy .pager button{min-width:44px;padding:9px 10px}.m-handy .pager button span{display:none}.m-handy .pager{gap:6px}
 .chips button{flex:none;border:1px solid #ccc;background:#fff;border-radius:16px;padding:7px 12px;font-size:13px;font-weight:bold}
 .chips button.a{background:var(--k);color:#fff;border-color:var(--k)}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -782,7 +788,7 @@ async function allesLaden(){
 async function benutzerLaden(){const {data}=await sb.from('profiles').select('id,name,rolle,geraete,gesperrt,aktiv,pin,pin_gesperrt').order('created_at');S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}))}
 // Live-Änderungen von anderen Geräten
 let liveKanal=null,renderWartet=false;
-function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|hfq|aufq)$/.test(a.id)}
+function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|hfq|aufq|bzq)$/.test(a.id)}
 function liveRender(){if(tipptGerade()||document.querySelector('.modal')){renderWartet=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(renderWartet&&!tipptGerade()&&!document.querySelector('.modal')){renderWartet=false;render()}},50));
 function liveStarten(){
@@ -1509,13 +1515,16 @@ function vMAuftrag(){
 
 /* ===== Magaziner: Artikel-Listen mit −/+ (Ausgabe und Nachschub) ===== */
 let listQ='',listGrp='';
-/* Seitenweise Anzeige: 100 Artikel pro Seite. Wechselt der Filter (sig), beginnt es wieder bei Seite 1. */
+/* Seitenweise Anzeige: Handy 25, PC/Tablet 50 pro Seite. Wechselt der Filter (sig), beginnt es wieder bei Seite 1.
+   Blätterleiste oben (navOben) und unten (nav): « Anfang · ‹ Zurück · Seite x/y · Weiter › · Ende », unten zusätzlich «↑ Nach oben». */
 const PG={};
 const proSeite=()=>modus()==='handy'?25:50; // Handy: kurze Seiten, PC/Tablet: 50
 function seite(key,L,sig){const p=PG[key]=PG[key]&&PG[key].sig===sig?PG[key]:{n:1,sig};const PRO_SEITE=proSeite();const max=Math.max(1,Math.ceil(L.length/PRO_SEITE));if(p.n>max)p.n=max;
  const von=(p.n-1)*PRO_SEITE;
- const nav=max<2?'':`<div class="pager"><button data-pg="${key}" data-pn="${p.n-1}" ${p.n<2?'disabled':''} aria-label="Vorherige Seite">‹ Zurück</button><span>Seite <b>${p.n}</b>/${max}<small> · ${von+1}–${Math.min(von+PRO_SEITE,L.length)} von ${L.length}</small></span><button data-pg="${key}" data-pn="${p.n+1}" ${p.n>=max?'disabled':''} aria-label="Nächste Seite">Weiter ›</button></div>`;
- return {teil:L.slice(von,von+PRO_SEITE),nav}}
+ const kn=(n,txt,lbl,cls,aus)=>`<button class="${cls}" data-pg="${key}" data-pn="${n}" ${aus?'disabled':''} aria-label="${lbl}" title="${lbl}">${txt}</button>`;
+ const leiste=unten=>`<div class="pager${unten?' unten':''}">${kn(1,'«<span> Anfang</span>','Erste Seite','pe',p.n<2)}${kn(p.n-1,'‹<span> Zurück</span>','Vorherige Seite','pz',p.n<2)}<span class="pi">Seite <b>${p.n}</b>/${max}<small>${von+1}–${Math.min(von+PRO_SEITE,L.length)} von ${L.length}</small></span>${kn(p.n+1,'<span>Weiter </span>›','Nächste Seite','pz',p.n>=max)}${kn(max,'<span>Ende </span>»','Letzte Seite','pe',p.n>=max)}</div>`;
+ const nav=max<2?(L.length>12?'<button class="pob" data-nachoben>↑ Nach oben</button>':''):leiste(true)+'<button class="pob" data-nachoben>↑ Nach oben</button>';
+ return {teil:L.slice(von,von+PRO_SEITE),nav,navOben:max<2?'':leiste(false)}}
 function haeufig(){const z={};S.ausg.forEach(a=>a.pos.forEach(p=>z[p.artnr]=(z[p.artnr]||0)+ausMg(p).m));S.orders.forEach(o=>o.pos.forEach(p=>{if(p.artnr)z[p.artnr]=(z[p.artnr]||0)+p.menge}));return Object.keys(z).sort((a,b)=>z[b]-z[a]).map(Number)}
 /* Materialliste für Ausgabe und Nachschub:
    ⭐ Favoriten (vom Team festgelegt, gemeinsam gespeichert), 🔁 Oft bezogen (automatisch aus Ausgaben/Bestellungen bzw. Nachschub),
@@ -1558,7 +1567,7 @@ function artListe(mode){
  <div class="fanz">${L.length} ${L.length===1?'Artikel':'Artikel'}${q?' gefunden':''}</div></div>
  ${!q&&vorschlag.length?`<div class="vorschlag"><span>💡 <b>${vorschlag.length} Artikel</b> ${vorschlag.length===1?'wird':'werden'} oft bezogen: ${esc(vorschlag.slice(0,3).map(a=>a.name).join(', '))}${vorschlag.length>3?' …':''}</span><button data-favalle="${vorschlag.map(a=>a.nr).join(',')}">⭐ Als Favoriten merken</button></div>`:''}
  ${g==='Oft'&&!q&&oft.length?'<p class="muted" style="margin:0 0 8px">Automatisch erkannt: die meistbezogenen Artikel, oben die häufigsten.</p>':''}
- ${modus()==='handy'?'':P.nav}<div class="list tight">${(kat?zeilenMitKat(P.teil,zeile,L):P.teil.map(zeile).join(''))||`<p class="muted" style="padding:12px 0">${leer}</p>`}</div>${P.nav}`;
+ ${P.navOben}<div class="list tight">${(kat?zeilenMitKat(P.teil,zeile,L):P.teil.map(zeile).join(''))||`<p class="muted" style="padding:12px 0">${leer}</p>`}</div>${P.nav}`;
 }
 const summe=mode=>{const c=mode==='aus'?ausKorb():S.cart[mode];return {n:c.length,vpe:c.reduce((s,x)=>s+(x.vpe||0),0),pal:c.reduce((s,x)=>s+(x.pal||0),0)}};
 /* Ausgabe: Einheit pro Position (wie in Access: Stk., VPE oder Palette).
@@ -1607,19 +1616,43 @@ function ausOffenKarte(){const L=ausOffenAlle();if(!L.length)return '';
  <p class="muted" style="margin:6px 2px 0">Tippe auf eine Ausgabe, um weiterzumachen. Oder wähle unten einen neuen Bezüger.</p></div>`}
 
 /* ===== Magaziner: Ausgabe (3 Schritte) ===== */
-let hwQ='';
+let hwQ='',hwF='',hwB=''; // Suche, Filter (Dropdown), Buchstabe
 function vMAusgabe(){
  // Ohne Schritt (Menü, Dashboard) beginnt es bei der Übersicht: offene Ausgaben + Bezüger wählen
  const k=S.ausKopf,step=k&&V.step>1?V.step:1;
  const stp=`<div class="step3">${['Bezüger','Material','Senden'].map((t,i)=>{const n=i+1,cls=n<step?'ok':n===step?'now':'';
   return n<step||(n===2&&step===1&&k)?`<button class="${cls}" data-go="mausgabe" data-step="${n}">${n} ${t}${n<step?' ✓':''}</button>`:`<div class="${cls}">${n} ${t}</div>`}).join('')}</div>`;
  const neben=!k&&S.cart.aus.length?`<div class="hint" style="margin-bottom:10px">📦 ${S.cart.aus.length} Artikel schon gewählt. Wähle jetzt den Bezüger.</div>`:'';
- if(step===1){const q=hwQ.toLowerCase();const rec=(S.hwRecent||[]).map(n=>S.hw.find(h=>h.name===n)).filter(Boolean);
-  const akt=S.hw.filter(h=>!h.inaktiv);const alle=q?akt.filter(h=>(h.name+' '+hwObj(h).join(' ')).toLowerCase().includes(q)):[...rec.filter(h=>!h.inaktiv),...akt.filter(h=>!rec.includes(h))];
+ if(step===1){
+  /* Bezüger wählen: nicht alle auf einmal. Suche (Name, Objekt, KS) + Dropdown «Anzeigen»
+     (Zuletzt gewählt · Alle A–Z · Objekte ohne Hauswart · pro Kostenstelle), A–Z-Buchstaben, seitenweise. */
+  const q=hwQ.toLowerCase().trim();const akt=S.hw.filter(h=>!h.inaktiv).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const rec=(S.hwRecent||[]).map(n=>akt.find(h=>h.name===n)).filter(Boolean);
   const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const dir=S.objekte.filter(o=>o.direkt&&!o.inaktiv&&!objHatHw(o.name)&&(!q||(o.name+' '+(o.kurz||'')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'de'));
-  return shell('Materialausgabe',V.wechsel?'Bezüger ändern':'Schritt 1 von 3 · Wer holt ab?',V.wechsel?'mausgabe:2':null,`${stp}${V.wechsel?`<div class="hint" style="margin-bottom:10px">Anderer Bezüger für diese Ausgabe (${S.cart.aus.length} Artikel bleiben).</div>`:neben+ausOffenKarte()+(ausOffenAlle().length?'<h2>Neue Ausgabe</h2>':'')}<div class="search"><span>🔍</span><input id="hwq" placeholder="Hauswart oder Objekt suchen …" value="${esc(hwQ)}" aria-label="Hauswart oder Objekt suchen"></div>
-  <h2>${q?'Treffer':rec.length?'Zuletzt und alle':'Alle Hauswarte'}</h2><div class="list tight">${alle.map(h=>{const o=S.objekte.find(x=>x.name===h.objekt);return `<button class="al" data-hw="${esc(h.name)}"><span class="em av">${ini(h.name)}</span><span class="n"><b>${esc(h.name)}</b><small>${hwObj(h).length>1?hwObj(h).length+' Objekte · '+esc(hwObj(h).slice(0,2).join(', '))+' …':esc(h.objekt)+' · KS '+esc(o?.ks||'–')}</small></span><span style="font-size:22px">›</span></button>`}).join('')}</div>${q&&!alle.length&&!dir.length?'<p class="muted">Nichts gefunden.</p>':''}
+  const hwKs=h=>hwObj(h).map(n=>S.objekte.find(o=>o.name===n)?.ks).filter(Boolean);
+  const dirAlle=S.objekte.filter(o=>o.direkt&&!o.inaktiv&&!objHatHw(o.name)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const ksL=[...new Set(akt.flatMap(hwKs))].sort((a,b)=>String(a).localeCompare(String(b),'de',{numeric:true}));
+  let f=hwF||(rec.length?'zuletzt':'alle');if(f==='ohne'&&!dirAlle.length||f.startsWith('ks:')&&!ksL.includes(f.slice(3)))f=rec.length?'zuletzt':'alle';
+  let L,dir=[];
+  if(q){L=akt.filter(h=>(h.name+' '+hwObj(h).join(' ')+' '+hwKs(h).join(' ')).toLowerCase().includes(q));dir=dirAlle.filter(o=>(o.name+' '+(o.kurz||'')+' '+(o.ks||'')).toLowerCase().includes(q))}
+  else if(f==='zuletzt')L=rec;
+  else if(f==='ohne'){L=[];dir=dirAlle}
+  else L=f.startsWith('ks:')?akt.filter(h=>hwKs(h).includes(f.slice(3))):akt;
+  // Buchstaben A–Z (nur bei «Alle» oder Kostenstelle, ab 15 Einträgen)
+  const bst=!q&&f!=='zuletzt'&&f!=='ohne'&&L.length>=15?[...new Set(L.map(h=>h.name[0].toUpperCase()))].sort((a,b)=>a.localeCompare(b,'de')):[];
+  if(bst.length&&hwB&&bst.includes(hwB))L=L.filter(h=>h.name[0].toUpperCase()===hwB);
+  const P=seite('hw',L,q+'|'+f+'|'+hwB);
+  const opt=(k,t)=>`<option value="${esc(k)}" ${!q&&k===f?'selected':''}>${t}</option>`;
+  const ksName=k=>S.ks.find(x=>String(x.nr)===String(k))?.name||'';
+  const wahl=`<select id="hwgrp" aria-label="Anzeigen">${q?'<option selected disabled>Suche in allen Hauswarten</option>':''}<optgroup label="Schnellwahl">${opt('zuletzt','🕘 Zuletzt gewählt ('+rec.length+')')}${opt('alle','👥 Alle Hauswarte A–Z ('+akt.length+')')}${dirAlle.length?opt('ohne','🏫 Objekte ohne Hauswart ('+dirAlle.length+')'):''}</optgroup>${ksL.length?`<optgroup label="Nach Kostenstelle">${ksL.map(k=>opt('ks:'+k,'KS '+esc(k)+(ksName(k)?' · '+esc(ksName(k)):'')+' ('+akt.filter(h=>hwKs(h).includes(k)).length+')')).join('')}</optgroup>`:''}</select>`;
+  const bar=`<div class="fbar"><div class="search"><span>🔍</span><input id="hwq" placeholder="Name, Objekt oder KS suchen …" value="${esc(hwQ)}" aria-label="Hauswart oder Objekt suchen">${q?'<button class="qx" data-hwqx aria-label="Suche löschen">✕</button>':''}</div>
+  <div class="fsel"><label class="fdd"><span class="lb">Anzeigen</span>${wahl}</label></div>
+  ${bst.length?`<div class="abc"><button class="${hwB&&bst.includes(hwB)?'':'an'}" data-hwb="">Alle</button>${bst.map(x=>`<button class="${x===hwB?'an':''}" data-hwb="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+  <div class="fanz">${q?L.length+dir.length+' gefunden':f==='zuletzt'?'Die letzten '+rec.length+' Bezüger auf diesem Gerät':f==='ohne'?dir.length+' Objekte':L.length+' Hauswarte'}</div></div>`;
+  const hwZeile=h=>{const o=S.objekte.find(x=>x.name===h.objekt);return `<button class="al" data-hw="${esc(h.name)}"><span class="em av">${ini(h.name)}</span><span class="n"><b>${esc(h.name)}</b><small>${hwObj(h).length>1?hwObj(h).length+' Objekte · '+esc(hwObj(h).slice(0,2).join(', '))+' …':esc(h.objekt)+' · KS '+esc(o?.ks||'–')}</small></span><span style="font-size:22px">›</span></button>`};
+  const leer=q?'Nichts gefunden. Anders schreiben oder oben «Alle Hauswarte A–Z» wählen.':f==='zuletzt'?'Noch niemand gewählt. Suche oben einen Namen oder wähle «Alle Hauswarte A–Z».':'Keine Hauswarte.';
+  return shell('Materialausgabe',V.wechsel?'Bezüger ändern':'Schritt 1 von 3 · Wer holt ab?',V.wechsel?'mausgabe:2':null,`${stp}${V.wechsel?`<div class="hint" style="margin-bottom:10px">Anderer Bezüger für diese Ausgabe (${S.cart.aus.length} Artikel bleiben).</div>`:neben+ausOffenKarte()+(ausOffenAlle().length?'<h2>Neue Ausgabe</h2>':'')}${bar}
+  ${f!=='ohne'||q?`${P.navOben}<div class="list tight">${P.teil.map(hwZeile).join('')}</div>${P.nav}`:''}${!L.length&&!dir.length?`<p class="muted" style="padding:8px 2px">${leer}</p>`:''}
   ${dir.length?`<h2>Objekte ohne festen Hauswart</h2><div class="list tight">${dir.map(o=>`<button class="al" data-objwahl="${esc(o.name)}"><span class="em">🏫</span><span class="n"><b>${esc(o.name)}</b><small>KS ${esc(o.ks||'–')}</small></span><span style="font-size:22px">›</span></button>`).join('')}</div>`:''}
   <p class="muted">Objekt und Kostenstelle kommen aus der Vorlage und lassen sich im nächsten Schritt ändern. Fehlt jemand? Der Admin ergänzt ihn unter «Bezüger & Objekte».</p>`)}
  const sm=summe('aus');
@@ -1664,7 +1697,7 @@ function vMSuche(){
  const zeigen=true;const P=seite('such',L,q+'|'+suchF);
  return shell('Artikel suchen','Artikel und Lagerort',null,`<div class="search"><span>🔍</span><input id="suchq" placeholder="Name oder Nummer, z. B. papier" value="${esc(suchQ)}" aria-label="Suchen">${ein('scan')?'<button class="scanbtn" data-scan="such" aria-label="Mit Kamera scannen">📷 Scannen</button>':''}</div>
  <div class="chips">${[['alle','Alle'],['fav','⭐ Favoriten · '+S.articles.filter(a=>a.fav).length],['ohneort','Ohne Lagerort · '+S.articles.filter(a=>!a.ort).length],['ohnefoto','Ohne Foto · '+S.articles.filter(a=>!a.foto).length]].map(([k,t])=>`<button data-sf="${k}" class="${suchF===k?'a':''}">${t}</button>`).join('')}</div>
- ${zeigen?`<h2>${q||suchF!=='alle'?L.length+' Treffer':'Alle '+L.length+' Artikel'}</h2>${P.nav}<div class="list tight">${zeilenMitKat(P.teil,a=>`<button class="al" data-go="martikel" data-nr="${a.nr}"><span class="em">${artBild(a)}</span><span class="n"><b>${a.fav?'<span style="color:#E0A800">★</span> ':''}${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><span class="loc3">${ortTeile(a.ort).map((x,i)=>`<span>${i===0?x.replace('Magazin ','M').replace('Aussenlager','AL'):x}</span>`).join('')||'<span class="leer">kein Ort</span>'}</span></button>`,L)}</div><p class="muted">M1 = Magazin 1, dann Regal und Fach.</p>`:'<div class="card muted">Tippe einen Namen oder eine Nummer. Mit den Filtern findest du Artikel ohne Lagerort oder ohne Foto.</div>'}`);
+ ${zeigen?`<h2>${q||suchF!=='alle'?L.length+' Treffer':'Alle '+L.length+' Artikel'}</h2>${P.navOben}<div class="list tight">${zeilenMitKat(P.teil,a=>`<button class="al" data-go="martikel" data-nr="${a.nr}"><span class="em">${artBild(a)}</span><span class="n"><b>${a.fav?'<span style="color:#E0A800">★</span> ':''}${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><span class="loc3">${ortTeile(a.ort).map((x,i)=>`<span>${i===0?x.replace('Magazin ','M').replace('Aussenlager','AL'):x}</span>`).join('')||'<span class="leer">kein Ort</span>'}</span></button>`,L)}</div><p class="muted">M1 = Magazin 1, dann Regal und Fach.</p>`:'<div class="card muted">Tippe einen Namen oder eine Nummer. Mit den Filtern findest du Artikel ohne Lagerort oder ohne Foto.</div>'}`);
 }
 function vMArtikel(){
  const a=art(V.nr);if(!a)return vMSuche();const t=ortTeile(a.ort);
@@ -1951,11 +1984,13 @@ function vAArtikel(){
  <select id="bl" aria-label="Lieferant zuweisen"><option value="">Lieferant ▾</option>${li.slice(1).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
  <select id="bg" aria-label="Gruppe zuweisen"><option value="">Gruppe ▾</option>${gr.slice(1).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
  <select id="bo" aria-label="Raum zuweisen"><option value="">Lagerort ▾</option>${Object.keys(S.lagerorte).map(x=>`<option>${esc(x)}</option>`).join('')}</select>${SEL.size?'<button data-bulk="none">Auswahl leeren</button>':''}</div>
- ${P.nav}<div class="scroll"><table><tr><th><input type="checkbox" id="selall" ${allSel?'checked':''} aria-label="Alle gefilterten wählen"></th><th>Bild</th><th>Nr.</th><th>Artikel</th><th>Gruppe</th><th>Lieferant</th><th>Lagerort</th><th>Strichcode</th><th>Sortiment</th></tr>
- ${P.teil.map(a=>`<tr class="click ${SEL.has(a.nr)?'sel':''}" data-m="art" data-id="${a.nr}" title="Anklicken zum Bearbeiten" style="${a.aktiv===false?'opacity:.55':''}"><td><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="wählen"></td><td style="font-size:20px"><span class="em" style="width:34px;height:34px">${artBild(a)}</span></td><td>${a.nr}</td><td><b>${esc(a.name)}</b>${a.aktiv===false?' <span class="chip c-rot">inaktiv</span>':''}</td><td>${esc(a.gruppe)}</td><td>${esc(a.lieferant)}</td><td>${ortKurz(a.ort)}</td><td>${eanListe(a).length?'✓ '+eanListe(a).length:'–'}</td><td><button class="chip ${a.shop?'c-ger':''}" data-shoptog="${a.nr}" style="border:0">${a.shop?'ja':'nein'}</button></td></tr>`).join('')}</table></div>${P.nav}${list.length>PRO_SEITE?`<p class="muted">«Alle wählen» in der Kopfzeile nimmt alle ${list.length} gefilterten Artikel, nicht nur diese Seite.</p>`:''}
+ ${P.navOben}<div class="scroll"><table><tr><th><input type="checkbox" id="selall" ${allSel?'checked':''} aria-label="Alle gefilterten wählen"></th><th>Bild</th><th>Nr.</th><th>Artikel</th><th>Gruppe</th><th>Lieferant</th><th>Lagerort</th><th>Strichcode</th><th>Sortiment</th></tr>
+ ${P.teil.map(a=>`<tr class="click ${SEL.has(a.nr)?'sel':''}" data-m="art" data-id="${a.nr}" title="Anklicken zum Bearbeiten" style="${a.aktiv===false?'opacity:.55':''}"><td><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="wählen"></td><td style="font-size:20px"><span class="em" style="width:34px;height:34px">${artBild(a)}</span></td><td>${a.nr}</td><td><b>${esc(a.name)}</b>${a.aktiv===false?' <span class="chip c-rot">inaktiv</span>':''}</td><td>${esc(a.gruppe)}</td><td>${esc(a.lieferant)}</td><td>${ortKurz(a.ort)}</td><td>${eanListe(a).length?'✓ '+eanListe(a).length:'–'}</td><td><button class="chip ${a.shop?'c-ger':''}" data-shoptog="${a.nr}" style="border:0">${a.shop?'ja':'nein'}</button></td></tr>`).join('')}</table></div>${P.nav}${list.length>proSeite()?`<p class="muted">«Alle wählen» in der Kopfzeile nimmt alle ${list.length} gefilterten Artikel, nicht nur diese Seite.</p>`:''}
  <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Artikelstamm aus Access (Excel/CSV)<input type="file" accept=".xlsx,.xls,.csv,text/csv" id="artcsv" hidden></label><button class="btn2" data-neuart>＋ Neuer Artikel</button></div>
  <p class="muted">Zeile anklicken → alle Angaben ansehen und ändern. Häkchen in der Kopfzeile wählt alle gefilterten Artikel.</p>`);
 }
+/* Filter für «Bezüger & Objekte»: Suche, Status (aktiv/inaktiv), Kostenstelle, Herkunft bzw. Hauswart; seitenweise */
+let BZ={q:'',st:'alle',ks:'alle',her:'alle',hw:'alle'};
 function vABezueger(){
  const t=V.tab||'hw';
  const tabs=seg(t,[['hw','Hauswarte · '+S.hw.length],['obj','Objekte · '+S.objekte.length],['ks','Kostenstellen · '+S.ks.length]],'abezueger');
@@ -1963,17 +1998,41 @@ function vABezueger(){
  const st=(inaktiv,attr)=>`<button class="chip ${inaktiv?'c-rot':'c-ger'}" style="border:0" ${attr}>${inaktiv?'inaktiv':'aktiv'}</button>`;
  const zeile=(id,such,inaktiv,zellen)=>`<tr class="click" data-m="${t}" data-id="${esc(id)}" data-such="${esc(such.toLowerCase())}" style="${inaktiv?'opacity:.55':''}" title="Anklicken zum Bearbeiten">${zellen}<td class="pfeil">›</td></tr>`;
  let tab='',hinweis='';
- if(t==='hw'){tab=`<tr><th>Name</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>${S.hw.map(h=>{const L=hwObj(h);return zeile(h.name,h.name+' '+L.join(' '),h.inaktiv,`<td><b>${esc(h.name)}</b>${h.funktion?`<br><small class="muted">${esc(h.funktion)}</small>`:''}</td><td>${esc(L[0]||'–')}${L.length>1?` <span class="chip">+${L.length-1}</span>`:''}</td><td>${st(h.inaktiv,`data-hwtog="${esc(h.name)}"`)}</td><td>${her(h)}</td>`)}).join('')}`;
+ const herK=x=>x.neu?'neu':x.geaendert?'geaendert':'access';
+ const hwKs=h=>hwObj(h).map(n=>S.objekte.find(o=>o.name===n)?.ks).filter(Boolean).map(String);
+ const ksL=[...new Set(S.ks.map(k=>String(k.nr)))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
+ const qq=BZ.q.toLowerCase().trim(),stOk=ina=>BZ.st==='alle'||(BZ.st==='inaktiv')===!!ina;
+ const sel=(k,lbl,opts)=>`<label class="f hf"><span>${lbl}</span><select data-bz="${k}">${opts.map(([v,x])=>`<option value="${esc(v)}" ${BZ[k]===v?'selected':''}>${x}</option>`).join('')}</select></label>`;
+ const stSel=(L,ina)=>sel('st','Status',[['alle','Alle ('+L.length+')'],['aktiv','✅ Nur aktive ('+L.filter(x=>!ina(x)).length+')'],['inaktiv','⛔ Nur inaktive ('+L.filter(ina).length+')']]);
+ const ksSel=()=>sel('ks','Kostenstelle',[['alle','Alle'],...ksL.map(k=>[k,'KS '+esc(k)+(S.ks.find(x=>String(x.nr)===k)?.name?' · '+esc(S.ks.find(x=>String(x.nr)===k).name):'')])]);
+ const herSel=()=>sel('her','Herkunft',[['alle','Alle'],['access','Aus Access'],['neu','Neu in App'],['geaendert','Geändert']]);
+ let L=[],gesamt=0,filter='',kopfz='',zeileF;
+ if(t==='hw'){gesamt=S.hw.length;filter=stSel(S.hw,h=>h.inaktiv)+ksSel()+herSel();
+  L=S.hw.filter(h=>stOk(h.inaktiv)&&(BZ.ks==='alle'||hwKs(h).includes(BZ.ks))&&(BZ.her==='alle'||herK(h)===BZ.her)&&(!qq||(h.name+' '+(h.funktion||'')+' '+hwObj(h).join(' ')).toLowerCase().includes(qq))).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  kopfz='<tr><th>Name</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>';
+  zeileF=h=>{const O=hwObj(h);return zeile(h.name,'',h.inaktiv,`<td><b>${esc(h.name)}</b>${h.funktion?`<br><small class="muted">${esc(h.funktion)}</small>`:''}</td><td>${esc(O[0]||'–')}${O.length>1?` <span class="chip">+${O.length-1}</span>`:''}</td><td>${st(h.inaktiv,`data-hwtog="${esc(h.name)}"`)}</td><td>${her(h)}</td>`)};
   hinweis='Der Magaziner sieht bei der Ausgabe nur aktive Hauswarte.'}
- if(t==='obj'){tab=`<tr><th>Objekt</th><th>KS</th><th>Hauswart</th><th>Ohne HW wählbar</th><th>Status</th><th></th></tr>${S.objekte.map(o=>{const hws=S.hw.filter(h=>hwObj(h).includes(o.name)).map(h=>h.name),fix=objHatHw(o.name);
-   return zeile(o.name,o.name+' '+(o.kurz||'')+' '+o.ks+' '+hws.join(' '),o.inaktiv,`<td><b>${esc(o.name)}</b>${o.kurz?`<br><small class="muted">${esc(o.kurz)}</small>`:''}</td><td>${esc(o.ks||'–')}</td><td>${hws.length?esc(hws[0])+(hws.length>1?` <span class="chip">+${hws.length-1}</span>`:''):'<span class="muted">–</span>'}</td><td>${fix&&!o.direkt?'<small class="muted">hat HW</small>':`<button class="chip ${o.direkt?'c-ger':''}" style="border:0" data-objdir="${esc(o.name)}">${o.direkt?'ja':'nein'}</button>`}</td><td>${st(o.inaktiv,`data-objtog="${esc(o.name)}"`)}</td>`)}).join('')}`;
+ if(t==='obj'){gesamt=S.objekte.length;filter=stSel(S.objekte,o=>o.inaktiv)+ksSel()+sel('hw','Hauswart',[['alle','Alle'],['mit','Mit Hauswart'],['ohne','Ohne Hauswart'],['direkt','Ohne HW wählbar']]);
+  const hwsVon=o=>S.hw.filter(h=>hwObj(h).includes(o.name)).map(h=>h.name);
+  L=S.objekte.filter(o=>{const hws=hwsVon(o);return stOk(o.inaktiv)&&(BZ.ks==='alle'||String(o.ks)===BZ.ks)&&(BZ.hw==='alle'||(BZ.hw==='mit'?hws.length>0:BZ.hw==='ohne'?!hws.length:!!o.direkt))&&(!qq||(o.name+' '+(o.kurz||'')+' '+o.ks+' '+hws.join(' ')).toLowerCase().includes(qq))}).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  kopfz='<tr><th>Objekt</th><th>KS</th><th>Hauswart</th><th>Ohne HW wählbar</th><th>Status</th><th></th></tr>';
+  zeileF=o=>{const hws=hwsVon(o),fix=objHatHw(o.name);
+   return zeile(o.name,'',o.inaktiv,`<td><b>${esc(o.name)}</b>${o.kurz?`<br><small class="muted">${esc(o.kurz)}</small>`:''}</td><td>${esc(o.ks||'–')}</td><td>${hws.length?esc(hws[0])+(hws.length>1?` <span class="chip">+${hws.length-1}</span>`:''):'<span class="muted">–</span>'}</td><td>${fix&&!o.direkt?'<small class="muted">hat HW</small>':`<button class="chip ${o.direkt?'c-ger':''}" style="border:0" data-objdir="${esc(o.name)}">${o.direkt?'ja':'nein'}</button>`}</td><td>${st(o.inaktiv,`data-objtog="${esc(o.name)}"`)}</td>`)};
   hinweis='«Ohne HW wählbar» = ja: Der Magaziner kann das Objekt bei der Ausgabe direkt wählen, auch ohne Hauswart.'}
- if(t==='ks'){tab=`<tr><th>Nr.</th><th>Bezeichnung</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>${S.ks.map(k=>zeile(k.nr,k.nr+' '+k.name,k.aktiv===false,`<td><b>${esc(k.nr)}</b></td><td>${esc(k.name)}</td><td>${S.objekte.filter(o=>String(o.ks)===String(k.nr)).length}</td><td>${st(k.aktiv===false,`data-kstog="${esc(k.nr)}"`)}</td><td>${her(k)}</td>`)).join('')}`}
+ if(t==='ks'){gesamt=S.ks.length;filter=stSel(S.ks,k=>k.aktiv===false)+herSel();
+  L=S.ks.filter(k=>stOk(k.aktiv===false)&&(BZ.her==='alle'||herK(k)===BZ.her)&&(!qq||(k.nr+' '+k.name).toLowerCase().includes(qq))).sort((a,b)=>String(a.nr).localeCompare(String(b.nr),'de',{numeric:true}));
+  kopfz='<tr><th>Nr.</th><th>Bezeichnung</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>';
+  zeileF=k=>zeile(k.nr,'',k.aktiv===false,`<td><b>${esc(k.nr)}</b></td><td>${esc(k.name)}</td><td>${S.objekte.filter(o=>String(o.ks)===String(k.nr)).length}</td><td>${st(k.aktiv===false,`data-kstog="${esc(k.nr)}"`)}</td><td>${her(k)}</td>`)}
+ const P=seite('bz'+t,L,t+JSON.stringify(BZ));
+ const aktivF=BZ.q||BZ.st!=='alle'||(t!=='ks'&&BZ.ks!=='alle')||(t!=='obj'&&BZ.her!=='alle')||(t==='obj'&&BZ.hw!=='alle');
+ tab=kopfz+P.teil.map(zeileF).join('');
  const nm={hw:'Hauswart',obj:'Objekt',ks:'Kostenstelle'}[t];
  return shell('Bezüger & Objekte','Hauswarte, Objekte, Kostenstellen',null,`${tabs}
- <div class="row" style="align-items:center"><div class="search" style="flex:1;margin:0"><span>🔍</span><input id="bzq" placeholder="${nm} suchen …" aria-label="Suchen"></div><button class="btn" data-mneu="${t}" style="flex:none;width:auto;margin:0;padding:12px 18px">＋ ${nm}</button></div>
+ <div class="row" style="align-items:center"><div class="search" style="flex:1;margin:0"><span>🔍</span><input id="bzq" placeholder="${nm} suchen …" value="${esc(BZ.q)}" aria-label="Suchen">${BZ.q?'<button class="qx" data-bzqx aria-label="Suche löschen">✕</button>':''}</div><button class="btn" data-mneu="${t}" style="flex:none;width:auto;margin:0;padding:12px 18px">＋ ${nm}</button></div>
  <p class="muted" style="margin:8px 0">Zeile anklicken → alle Angaben ansehen und ändern. ${hinweis}</p>
- <div class="scroll"><table class="mtab">${tab}</table></div>
+ <div class="hfbar" style="margin-top:8px">${filter}</div>
+ <div class="muted" style="margin:6px 0 4px">${L.length} von ${gesamt}${aktivF?' · <button data-bzreset style="border:0;background:none;color:var(--pe);font-weight:bold;font-size:13px;padding:0;cursor:pointer">Filter zurücksetzen</button>':''}</div>
+ ${P.navOben}<div class="scroll"><table class="mtab">${tab}</table></div>${L.length?'':'<p class="muted" style="padding:10px 2px">Nichts gefunden. Filter anpassen oder zurücksetzen.</p>'}${P.nav}
  <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Aus Access laden (CSV)<input type="file" accept=".csv,text/csv" id="vcsv" hidden></label><button class="btn2" data-file="csv" data-ref="vorlagen:${t}">📤 Neue + geänderte an Access (CSV)</button></div>`);
 }
 const ZUGANG={};
@@ -2064,7 +2123,7 @@ function render(){
  if(S.me&&!isAdm()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
- if(fokus&&/^(listq|suchq|afq|hwq|hfq|aufq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
+ if(fokus&&/^(listq|suchq|afq|hwq|hfq|aufq|bzq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
  if(window.QRCode)document.querySelectorAll('[data-qrbild]').forEach(el=>{try{el.innerHTML=`<img src="${qrBild(el.dataset.qrbild,220)}" alt="QR-Code">`}catch(e){}});
  setTimeout(artLinkPruefen,0);
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
@@ -2380,7 +2439,7 @@ function mLoeschen(){const m=V.m,e=mDatensatz(m);if(!e)return;
 
 /* ===== Klicks ===== */
 // Ausgabe: Hauswart und Objekt übernehmen
-function hwWahl(h,obj){const o=S.objekte.find(x=>x.name===obj);const kopf={hw:h.name,objekt:obj,ks:o?.ks||''};if(V.wechsel)S.ausKopf=kopf;else ausNeu(kopf);S.hwRecent=[h.name,...(S.hwRecent||[]).filter(n=>n!==h.name)].slice(0,3);hwQ='';listQ='';listGrp='';save();go('mausgabe',{step:2})}
+function hwWahl(h,obj){const o=S.objekte.find(x=>x.name===obj);const kopf={hw:h.name,objekt:obj,ks:o?.ks||''};if(V.wechsel)S.ausKopf=kopf;else ausNeu(kopf);S.hwRecent=[h.name,...(S.hwRecent||[]).filter(n=>n!==h.name)].slice(0,8);hwQ='';listQ='';listGrp='';save();go('mausgabe',{step:2})}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button,[data-go],tr[data-go],tr[data-m],tr[data-wsel]');if(!b||b.closest('.modal:not(.maske)')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
  if(d.x!==undefined){if(b.closest('.maske')){delete V.m;MBILD=null;render()}else b.closest('.modal')?.remove();return}
@@ -2466,6 +2525,11 @@ document.addEventListener('click',async e=>{
  if(d.fav){const a=art(d.fav);a.fav=!a.fav;save();toast(a.fav?'⭐ Als Favorit gemerkt':'Favorit entfernt');render();return}
  if(d.favalle){const L=d.favalle.split(',').map(art).filter(Boolean);L.forEach(a=>a.fav=true);save();toast('⭐ '+L.length+' Favoriten gemerkt');render();return}
  if(d.pg){PG[d.pg].n=+d.pn;render();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(d.bzqx!==undefined){BZ.q='';render();return}
+ if(d.bzreset!==undefined){BZ={q:'',st:'alle',ks:'alle',her:'alle',hw:'alle'};render();return}
+ if(d.nachoben!==undefined){window.scrollTo({top:0,behavior:'smooth'});return}
+ if(d.hwb!==undefined){hwB=d.hwb;render();return}
+ if(d.hwqx!==undefined){hwQ='';render();return}
  if(d.grp){listGrp=d.grp;listQ='';render();return}
  if(d.qx!==undefined){listQ='';render();return}
  if(d.qty&&d.mode==='aus'){const c=ausKorb();let x=c.find(y=>y.artnr==d.qty);if(!x){x={artnr:+d.qty,menge:0,einh:EWAHL[d.qty]||stdEinh(art(+d.qty))};c.push(x)}x.menge=Math.max(0,(x.menge||0)+ +d.d);if(!x.menge)c.splice(c.indexOf(x),1);save();render();return}
@@ -2589,7 +2653,7 @@ async function artikelImport(file){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.m&&!document.querySelector('.modal:not(.maske)')){delete V.m;MBILD=null;render()}});
 document.addEventListener('input',e=>{const t=e.target;
- if(t.id==='bzq'){const q=t.value.toLowerCase();document.querySelectorAll('tr[data-such]').forEach(r=>r.style.display=r.dataset.such.includes(q)?'':'none');return}
+ if(t.id==='bzq'){BZ.q=t.value;render();return}
  if(t.id==='m_hwq'){const q=t.value.toLowerCase();document.querySelectorAll('.maske .objwahl label').forEach(l=>l.style.display=l.dataset.on.includes(q)?'':'none');return}
  if(t.id==='hwobjq'){const q=t.value.toLowerCase();document.querySelectorAll('.objwahl label').forEach(l=>l.style.display=l.dataset.on.includes(q)?'':'none');return}
  if(t.id==='listq'){listQ=t.value;render()}
@@ -2607,9 +2671,11 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.classList?.contains('hwo')){const n=$('#objn');if(n)n.textContent=document.querySelectorAll('.hwo:checked').length+' gewählt';return}
  if(t.name==='hwstd'){const c=t.closest('label').querySelector('.hwo');if(c&&!c.checked){c.checked=true;const n=$('#objn');if(n)n.textContent=document.querySelectorAll('.hwo:checked').length+' gewählt'}return}
  if(t.dataset.hf){HF[t.dataset.hf]=t.value;render();return}
+ if(t.dataset.bz){BZ[t.dataset.bz]=t.value;render();return}
  if(t.dataset.grund){const o=S.orders.find(x=>x.id===V.id);o.pos[+t.dataset.grund].grund=t.value;save();return}
  if(t.id==='kobj'){const o=S.objekte.find(x=>x.name===t.value);S.ausKopf.objekt=t.value;if(o){S.ausKopf.ks=o.ks}save();render();return}
  if(t.id==='kks'){S.ausKopf.ks=t.value;save();render();return}
+ if(t.id==='hwgrp'){hwF=t.value;hwB='';hwQ='';render();window.scrollTo(0,0);return}
  if(t.id==='listgrp'){listGrp=t.value;listQ='';render();window.scrollTo(0,0);return}
  if(t.id==='or'){const a=art(V.nr);a.ort=[t.value,Object.keys(S.lagerorte[t.value])[0],'1'].join('|');render()}
  if(t.id==='og'){const a=art(V.nr);a.ort=[$('#or').value,t.value,'1'].join('|');render()}
