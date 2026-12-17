@@ -366,6 +366,8 @@ label.f input[readonly]{color:var(--g)}
 .wtb .btn2{width:auto;margin:0;padding:8px 14px}
 td.wk,th.wk{width:44px;text-align:center}
 .wk input{width:22px;height:22px;pointer-events:none;accent-color:var(--rot)}
+.mtab .wk input{pointer-events:auto;cursor:pointer;accent-color:#1A1A1A}
+.mtab tr.wsel td{background:#FFF3A8}
 tr.wsel td{background:#FBE3E5}
 .wbar{position:sticky;bottom:0;z-index:7;margin:12px -4px 0;background:#fff;border:2px solid var(--rot);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
 .m-handy .wbar{bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -374,6 +376,7 @@ tr.wsel td{background:#FBE3E5}
 .wbar button{margin:0;width:auto;padding:10px 14px}
 .wbar .del{background:var(--rot);color:#fff;border:0;border-radius:10px;font-weight:700}
 .wbar .del:disabled{opacity:.4}
+.wbar.zbar{border-color:var(--k)}
 .it.wsel{background:#FBE3E5}
 .it .wk{display:flex;align-items:center}
 .dlist{margin:8px 0 12px;padding:0;list-style:none;max-height:40vh;overflow:auto}
@@ -1630,7 +1633,7 @@ function vMAusgabe(){
   const rec=(S.hwRecent||[]).map(n=>akt.find(h=>h.name===n)).filter(Boolean);
   const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
   const hwKs=h=>hwObj(h).map(n=>S.objekte.find(o=>o.name===n)?.ks).filter(Boolean);
-  const dirAlle=S.objekte.filter(o=>o.direkt&&!o.inaktiv&&!objHatHw(o.name)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const dirAlle=S.objekte.filter(o=>objDirekt(o)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
   const ksL=[...new Set(akt.flatMap(hwKs))].sort((a,b)=>String(a).localeCompare(String(b),'de',{numeric:true}));
   let f=hwF||(rec.length?'zuletzt':'alle');if(f==='ohne'&&!dirAlle.length||f.startsWith('ks:')&&!ksL.includes(f.slice(3)))f=rec.length?'zuletzt':'alle';
   let L,dir=[];
@@ -1641,7 +1644,7 @@ function vMAusgabe(){
   // Buchstaben A–Z (nur bei «Alle» oder Kostenstelle, ab 15 Einträgen)
   const bst=!q&&f!=='zuletzt'&&f!=='ohne'&&L.length>=15?[...new Set(L.map(h=>h.name[0].toUpperCase()))].sort((a,b)=>a.localeCompare(b,'de')):[];
   if(bst.length&&hwB&&bst.includes(hwB))L=L.filter(h=>h.name[0].toUpperCase()===hwB);
-  const P=seite('hw',L,q+'|'+f+'|'+hwB);
+  const P=seite('hw',L,q+'|'+f+'|'+hwB),PD=seite('hwdir',dir,q+'|'+f);
   const opt=(k,t)=>`<option value="${esc(k)}" ${!q&&k===f?'selected':''}>${t}</option>`;
   const ksName=k=>S.ks.find(x=>String(x.nr)===String(k))?.name||'';
   const wahl=`<select id="hwgrp" aria-label="Anzeigen">${q?'<option selected disabled>Suche in allen Hauswarten</option>':''}<optgroup label="Schnellwahl">${opt('zuletzt','🕘 Zuletzt gewählt ('+rec.length+')')}${opt('alle','👥 Alle Hauswarte A–Z ('+akt.length+')')}${dirAlle.length?opt('ohne','🏫 Objekte ohne Hauswart ('+dirAlle.length+')'):''}</optgroup>${ksL.length?`<optgroup label="Nach Kostenstelle">${ksL.map(k=>opt('ks:'+k,'KS '+esc(k)+(ksName(k)?' · '+esc(ksName(k)):'')+' ('+akt.filter(h=>hwKs(h).includes(k)).length+')')).join('')}</optgroup>`:''}</select>`;
@@ -1653,7 +1656,7 @@ function vMAusgabe(){
   const leer=q?'Nichts gefunden. Anders schreiben oder oben «Alle Hauswarte A–Z» wählen.':f==='zuletzt'?'Noch niemand gewählt. Suche oben einen Namen oder wähle «Alle Hauswarte A–Z».':'Keine Hauswarte.';
   return shell('Materialausgabe',V.wechsel?'Bezüger ändern':'Schritt 1 von 3 · Wer holt ab?',V.wechsel?'mausgabe:2':null,`${stp}${V.wechsel?`<div class="hint" style="margin-bottom:10px">Anderer Bezüger für diese Ausgabe (${S.cart.aus.length} Artikel bleiben).</div>`:neben+ausOffenKarte()+(ausOffenAlle().length?'<h2>Neue Ausgabe</h2>':'')}${bar}
   ${f!=='ohne'||q?`${P.navOben}<div class="list tight">${P.teil.map(hwZeile).join('')}</div>${P.nav}`:''}${!L.length&&!dir.length?`<p class="muted" style="padding:8px 2px">${leer}</p>`:''}
-  ${dir.length?`<h2>Objekte ohne festen Hauswart</h2><div class="list tight">${dir.map(o=>`<button class="al" data-objwahl="${esc(o.name)}"><span class="em">🏫</span><span class="n"><b>${esc(o.name)}</b><small>KS ${esc(o.ks||'–')}</small></span><span style="font-size:22px">›</span></button>`).join('')}</div>`:''}
+  ${dir.length?`<h2>Objekte ohne festen Hauswart</h2>${PD.navOben}<div class="list tight">${PD.teil.map(o=>`<button class="al" data-objwahl="${esc(o.name)}"><span class="em">🏫</span><span class="n"><b>${esc(o.name)}</b><small>KS ${esc(o.ks||'–')}${objHatHw(o.name)?' · hat auch Hauswart':''}</small></span><span style="font-size:22px">›</span></button>`).join('')}</div>${PD.nav}`:''}
   <p class="muted">Objekt und Kostenstelle kommen aus der Vorlage und lassen sich im nächsten Schritt ändern. Fehlt jemand? Der Admin ergänzt ihn unter «Bezüger & Objekte».</p>`)}
  const sm=summe('aus');
  const kopf=`<div class="kopf"><span class="em av">${k.hw?k.hw.split(' ').map(w=>w[0]).join('').slice(0,2):'🏫'}</span><span class="tx"><b>${esc(k.hw||'Ohne Hauswart')}</b><br>${esc(k.objekt)} · KS ${esc(k.ks)}</span><button class="att" data-kopfedit>Ändern</button></div>
@@ -1991,12 +1994,15 @@ function vAArtikel(){
 }
 /* Filter für «Bezüger & Objekte»: Suche, Status (aktiv/inaktiv), Kostenstelle, Herkunft bzw. Hauswart; seitenweise */
 let BZ={q:'',st:'alle',ks:'alle',her:'alle',hw:'alle'};
+// Mehrfachzuweisung: angekreuzte Objekte (Namen) in «Bezüger & Objekte» › Objekte
+let OSEL=new Set(),OREFS=[];
 function vABezueger(){
- const t=V.tab||'hw';
+ const t=V.tab||'hw';if(t!=='obj'&&BZ.ks==='ohne')BZ.ks='alle';
+ if(t!=='obj')OSEL.clear();OSEL.forEach(n=>{if(!S.objekte.some(o=>o.name===n))OSEL.delete(n)});
  const tabs=seg(t,[['hw','Hauswarte · '+S.hw.length],['obj','Objekte · '+S.objekte.length],['ks','Kostenstellen · '+S.ks.length]],'abezueger');
  const her=x=>x.neu?'<span class="chip c-ger">neu in App</span>':x.geaendert?'<span class="chip">geändert</span>':'Access';
  const st=(inaktiv,attr)=>`<button class="chip ${inaktiv?'c-rot':'c-ger'}" style="border:0" ${attr}>${inaktiv?'inaktiv':'aktiv'}</button>`;
- const zeile=(id,such,inaktiv,zellen)=>`<tr class="click" data-m="${t}" data-id="${esc(id)}" data-such="${esc(such.toLowerCase())}" style="${inaktiv?'opacity:.55':''}" title="Anklicken zum Bearbeiten">${zellen}<td class="pfeil">›</td></tr>`;
+ const zeile=(id,such,inaktiv,zellen)=>`<tr class="click ${t==='obj'&&OSEL.has(id)?'wsel':''}" data-m="${t}" data-id="${esc(id)}" data-such="${esc(such.toLowerCase())}" style="${inaktiv?'opacity:.55':''}" title="Anklicken zum Bearbeiten">${zellen}<td class="pfeil">›</td></tr>`;
  let tab='',hinweis='';
  const herK=x=>x.neu?'neu':x.geaendert?'geaendert':'access';
  const hwKs=h=>hwObj(h).map(n=>S.objekte.find(o=>o.name===n)?.ks).filter(Boolean).map(String);
@@ -2004,7 +2010,7 @@ function vABezueger(){
  const qq=BZ.q.toLowerCase().trim(),stOk=ina=>BZ.st==='alle'||(BZ.st==='inaktiv')===!!ina;
  const sel=(k,lbl,opts)=>`<label class="f hf"><span>${lbl}</span><select data-bz="${k}">${opts.map(([v,x])=>`<option value="${esc(v)}" ${BZ[k]===v?'selected':''}>${x}</option>`).join('')}</select></label>`;
  const stSel=(L,ina)=>sel('st','Status',[['alle','Alle ('+L.length+')'],['aktiv','✅ Nur aktive ('+L.filter(x=>!ina(x)).length+')'],['inaktiv','⛔ Nur inaktive ('+L.filter(ina).length+')']]);
- const ksSel=()=>sel('ks','Kostenstelle',[['alle','Alle'],...ksL.map(k=>[k,'KS '+esc(k)+(S.ks.find(x=>String(x.nr)===k)?.name?' · '+esc(S.ks.find(x=>String(x.nr)===k).name):'')])]);
+ const ksSel=ohne=>sel('ks','Kostenstelle',[['alle','Alle'],...(ohne?[['ohne','⚠️ Ohne Kostenstelle ('+ohne+')']]:[]),...ksL.map(k=>[k,'KS '+esc(k)+(S.ks.find(x=>String(x.nr)===k)?.name?' · '+esc(S.ks.find(x=>String(x.nr)===k).name):'')])]);
  const herSel=()=>sel('her','Herkunft',[['alle','Alle'],['access','Aus Access'],['neu','Neu in App'],['geaendert','Geändert']]);
  let L=[],gesamt=0,filter='',kopfz='',zeileF;
  if(t==='hw'){gesamt=S.hw.length;filter=stSel(S.hw,h=>h.inaktiv)+ksSel()+herSel();
@@ -2012,13 +2018,13 @@ function vABezueger(){
   kopfz='<tr><th>Name</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>';
   zeileF=h=>{const O=hwObj(h);return zeile(h.name,'',h.inaktiv,`<td><b>${esc(h.name)}</b>${h.funktion?`<br><small class="muted">${esc(h.funktion)}</small>`:''}</td><td>${esc(O[0]||'–')}${O.length>1?` <span class="chip">+${O.length-1}</span>`:''}</td><td>${st(h.inaktiv,`data-hwtog="${esc(h.name)}"`)}</td><td>${her(h)}</td>`)};
   hinweis='Der Magaziner sieht bei der Ausgabe nur aktive Hauswarte.'}
- if(t==='obj'){gesamt=S.objekte.length;filter=stSel(S.objekte,o=>o.inaktiv)+ksSel()+sel('hw','Hauswart',[['alle','Alle'],['mit','Mit Hauswart'],['ohne','Ohne Hauswart'],['direkt','Ohne HW wählbar']]);
+ if(t==='obj'){gesamt=S.objekte.length;filter=stSel(S.objekte,o=>o.inaktiv)+ksSel(S.objekte.filter(o=>!String(o.ks??'').trim()).length)+sel('hw','Hauswart',[['alle','Alle'],['mit','Mit Hauswart'],['ohne','Ohne Hauswart'],['direkt','Ohne HW wählbar (Ausgabe)']]);
   const hwsVon=o=>S.hw.filter(h=>hwObj(h).includes(o.name)).map(h=>h.name);
-  L=S.objekte.filter(o=>{const hws=hwsVon(o);return stOk(o.inaktiv)&&(BZ.ks==='alle'||String(o.ks)===BZ.ks)&&(BZ.hw==='alle'||(BZ.hw==='mit'?hws.length>0:BZ.hw==='ohne'?!hws.length:!!o.direkt))&&(!qq||(o.name+' '+(o.kurz||'')+' '+o.ks+' '+hws.join(' ')).toLowerCase().includes(qq))}).sort((a,b)=>a.name.localeCompare(b.name,'de'));
-  kopfz='<tr><th>Objekt</th><th>KS</th><th>Hauswart</th><th>Ohne HW wählbar</th><th>Status</th><th></th></tr>';
+  L=S.objekte.filter(o=>{const hws=hwsVon(o);return stOk(o.inaktiv)&&(BZ.ks==='alle'||(BZ.ks==='ohne'?!String(o.ks??'').trim():String(o.ks)===BZ.ks))&&(BZ.hw==='alle'||(BZ.hw==='mit'?hws.length>0:BZ.hw==='ohne'?!hws.length:(!!o.direkt||!objHatHw(o.name))))&&(!qq||(o.name+' '+(o.kurz||'')+' '+o.ks+' '+hws.join(' ')).toLowerCase().includes(qq))}).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  kopfz=`<tr><th class="wk"><input type="checkbox" data-oselalle ${L.length&&L.every(o=>OSEL.has(o.name))?'checked':''} aria-label="Alle gefilterten Objekte wählen" title="Alle gefilterten wählen"></th><th>Objekt</th><th>KS</th><th>Hauswart</th><th>Ohne HW wählbar</th><th>Status</th><th></th></tr>`;OREFS=L.map(o=>o.name);
   zeileF=o=>{const hws=hwsVon(o),fix=objHatHw(o.name);
-   return zeile(o.name,'',o.inaktiv,`<td><b>${esc(o.name)}</b>${o.kurz?`<br><small class="muted">${esc(o.kurz)}</small>`:''}</td><td>${esc(o.ks||'–')}</td><td>${hws.length?esc(hws[0])+(hws.length>1?` <span class="chip">+${hws.length-1}</span>`:''):'<span class="muted">–</span>'}</td><td>${fix&&!o.direkt?'<small class="muted">hat HW</small>':`<button class="chip ${o.direkt?'c-ger':''}" style="border:0" data-objdir="${esc(o.name)}">${o.direkt?'ja':'nein'}</button>`}</td><td>${st(o.inaktiv,`data-objtog="${esc(o.name)}"`)}</td>`)};
-  hinweis='«Ohne HW wählbar» = ja: Der Magaziner kann das Objekt bei der Ausgabe direkt wählen, auch ohne Hauswart.'}
+   return zeile(o.name,'',o.inaktiv,`<td class="wk"><input type="checkbox" data-osel="${esc(o.name)}" ${OSEL.has(o.name)?'checked':''} aria-label="Objekt wählen"></td><td><b>${esc(o.name)}</b>${o.kurz?`<br><small class="muted">${esc(o.kurz)}</small>`:''}</td><td>${esc(o.ks||'–')}</td><td>${hws.length?esc(hws[0])+(hws.length>1?` <span class="chip">+${hws.length-1}</span>`:''):'<span class="muted">–</span>'}</td><td>${!fix?'<span class="chip c-ger" title="Kein aktiver Hauswart: automatisch wählbar">ja · auto</span>':`<button class="chip ${o.direkt?'c-ger':''}" style="border:0" data-objdir="${esc(o.name)}" title="Hat Hauswart: zusätzlich direkt wählbar?">${o.direkt?'ja':'nein'}</button>`}</td><td>${st(o.inaktiv,`data-objtog="${esc(o.name)}"`)}</td>`)};
+  hinweis='«Ohne HW wählbar»: Objekte ohne aktiven Hauswart kann der Magaziner bei der Ausgabe immer direkt wählen (auto). Bei Objekten mit Hauswart nur, wenn hier «ja» steht.'}
  if(t==='ks'){gesamt=S.ks.length;filter=stSel(S.ks,k=>k.aktiv===false)+herSel();
   L=S.ks.filter(k=>stOk(k.aktiv===false)&&(BZ.her==='alle'||herK(k)===BZ.her)&&(!qq||(k.nr+' '+k.name).toLowerCase().includes(qq))).sort((a,b)=>String(a.nr).localeCompare(String(b.nr),'de',{numeric:true}));
   kopfz='<tr><th>Nr.</th><th>Bezeichnung</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>';
@@ -2033,6 +2039,7 @@ function vABezueger(){
  <div class="hfbar" style="margin-top:8px">${filter}</div>
  <div class="muted" style="margin:6px 0 4px">${L.length} von ${gesamt}${aktivF?' · <button data-bzreset style="border:0;background:none;color:var(--pe);font-weight:bold;font-size:13px;padding:0;cursor:pointer">Filter zurücksetzen</button>':''}</div>
  ${P.navOben}<div class="scroll"><table class="mtab">${tab}</table></div>${L.length?'':'<p class="muted" style="padding:10px 2px">Nichts gefunden. Filter anpassen oder zurücksetzen.</p>'}${P.nav}
+ ${t==='obj'&&OSEL.size?`<div class="wbar zbar"><b>${OSEL.size} Objekt${OSEL.size===1?'':'e'} gewählt</b><button class="btn2" data-ozu="ks">🧾 Kostenstelle</button><button class="btn2" data-ozu="hw">👤 Hauswart</button><button class="btn2" data-ozu="dir">🏫 Ohne HW wählbar</button><button class="btn2" data-oselweg>Aufheben</button></div>`:''}
  <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Aus Access laden (CSV)<input type="file" accept=".csv,text/csv" id="vcsv" hidden></label><button class="btn2" data-file="csv" data-ref="vorlagen:${t}">📤 Neue + geänderte an Access (CSV)</button></div>`);
 }
 const ZUGANG={};
@@ -2336,6 +2343,8 @@ const mListe=(id,arr)=>`<datalist id="${id}">${[...new Set(arr.filter(Boolean).m
 const mHer=x=>x?.neu?'neu in App':(x?.herkunft||'aus Access')+(x?.geaendert?' · geändert in App':'');
 // Hat ein Objekt einen (aktiven) Hauswart?
 const objHatHw=n=>S.hw.some(h=>!h.inaktiv&&hwObj(h).includes(n));
+// Bei der Ausgabe direkt wählbar (ohne Hauswart): aktive Objekte ohne aktiven Hauswart immer, andere nur mit Häkchen «direkt»
+const objDirekt=o=>!o.inaktiv&&(!!o.direkt||!objHatHw(o.name));
 function mDatensatz(m=V.m){if(!m||m.neu)return null;
  if(m.t==='art')return art(m.id);if(m.t==='obj')return S.objekte.find(o=>o.name===m.id);
  if(m.t==='hw')return S.hw.find(h=>h.name===m.id);return S.ks.find(k=>String(k.nr)===String(m.id))}
@@ -2369,7 +2378,7 @@ function vMaske(){
   <label class="f"><span>Kostenstelle</span><select id="m_ks"><option value="">– keine –</option>${ksL.map(k=>`<option value="${esc(k.nr)}" ${String(k.nr)===String(o.ks)?'selected':''}>${esc(k.nr)} · ${esc(k.name)}</option>`).join('')}</select></label>
   ${m.neu?'':mFeld('m_her','Herkunft',mHer(o),'readonly')}
   <div class="msec">Status</div>${statusWahl(o.inaktiv,'Inaktive Objekte erscheinen bei der Ausgabe nicht mehr.')}
-  <label class="mchk"><input type="checkbox" id="m_direkt" ${o.direkt?'checked':''}> Ohne Hauswart beim Magaziner wählbar</label><p class="muted" style="margin:0 0 6px">Für Objekte ohne festen Hauswart: Der Magaziner kann das Objekt bei der Ausgabe direkt wählen.</p>
+  <label class="mchk"><input type="checkbox" id="m_direkt" ${o.direkt?'checked':''}> Auch direkt wählbar, wenn das Objekt einen Hauswart hat</label><p class="muted" style="margin:0 0 6px">Objekte ohne aktiven Hauswart kann der Magaziner bei der Ausgabe immer direkt wählen. Mit Häkchen auch dann, wenn ein Hauswart zugeteilt ist.</p>
   <div class="msec">Hauswarte für dieses Objekt <span class="muted" id="m_hwn" style="text-transform:none">${hws.size} gewählt</span></div>
   <div class="search"><span>🔍</span><input id="m_hwq" placeholder="Hauswart suchen …" aria-label="Hauswart suchen"></div>
   <div class="objwahl">${[...S.hw].sort((a,b)=>(hws.has(b.name)-hws.has(a.name))||a.name.localeCompare(b.name,'de')).map(h=>`<label data-on="${esc(h.name.toLowerCase())}"><input type="checkbox" class="m_hwo" value="${esc(h.name)}" ${hws.has(h.name)?'checked':''}><span>${esc(h.name)}${h.inaktiv?' <small class="muted">inaktiv</small>':''}</span></label>`).join('')}</div>
@@ -2437,6 +2446,29 @@ function mLoeschen(){const m=V.m,e=mDatensatz(m);if(!e)return;
   if(m.t==='ks')S.ks.splice(S.ks.indexOf(e),1);
   d.remove();delete V.m;MBILD=null;save();toast('Gelöscht');render()}}
 
+/* Mehrfachzuweisung: für alle angekreuzten Objekte auf einmal Kostenstelle, Hauswart oder «ohne HW wählbar» setzen */
+function objMehrfach(art){
+ const O=S.objekte.filter(o=>OSEL.has(o.name));if(!O.length)return;
+ const n=O.length,wort=n===1?'1 Objekt':n+' Objekte';
+ const liste=`<p class="muted" style="margin:0 0 10px">${O.slice(0,4).map(o=>esc(o.name)).join(', ')}${n>4?' und '+(n-4)+' weitere':''}</p>`;
+ let feld='';
+ if(art==='ks')feld=`<label class="f"><span>Neue Kostenstelle</span><select id="oz_ks"><option value="">– keine –</option>${S.ks.filter(k=>k.aktiv!==false).sort((a,b)=>String(a.nr).localeCompare(String(b.nr),'de',{numeric:true})).map(k=>`<option value="${esc(k.nr)}">${esc(k.nr)} · ${esc(k.name)}</option>`).join('')}</select></label>`;
+ if(art==='hw')feld=`<label class="f"><span>Hauswart</span><select id="oz_hw">${[...S.hw].sort((a,b)=>a.name.localeCompare(b.name,'de')).map(h=>`<option value="${esc(h.name)}">${esc(h.name)}${h.inaktiv?' (inaktiv)':''}</option>`).join('')}</select></label>
+  <label class="mchk"><input type="radio" name="oz_mod" value="add" checked> Objekte diesem Hauswart <b>hinzufügen</b></label><label class="mchk"><input type="radio" name="oz_mod" value="weg"> Objekte bei diesem Hauswart <b>entfernen</b></label>`;
+ if(art==='dir')feld=`<label class="mchk"><input type="radio" name="oz_dir" value="1" checked> Ja, bei der Ausgabe direkt wählbar</label><label class="mchk"><input type="radio" name="oz_dir" value="0"> Nein (Objekte ohne Hauswart bleiben trotzdem wählbar)</label>`;
+ const ti={ks:'Kostenstelle zuweisen',hw:'Hauswart zuweisen',dir:'Ohne Hauswart wählbar'}[art];
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><div class="ti">${ti} · ${wort}</div>${liste}${feld}<button class="btn" id="ozok">Für ${wort} übernehmen</button><button class="btn2" data-x>Abbrechen</button></div>`;document.body.append(m);
+ m.querySelector('#ozok').onclick=()=>{
+  const mark=x=>{if(!x.neu)x.geaendert=true};let txt='';
+  if(art==='ks'){const k=m.querySelector('#oz_ks').value;O.forEach(o=>{if(String(o.ks??'')!==k){o.ks=k;mark(o)}});txt=k?'KS '+k:'keine Kostenstelle'}
+  if(art==='hw'){const h=S.hw.find(x=>x.name===m.querySelector('#oz_hw').value);if(!h)return;const add=m.querySelector('input[name=oz_mod]:checked').value==='add';
+   let L=hwObj(h);const vorher=JSON.stringify([h.objekt,h.objekte]);
+   if(add)O.forEach(o=>{if(!L.includes(o.name))L.push(o.name)});else L=L.filter(x=>!OSEL.has(x));
+   h.objekte=L;if(!L.includes(h.objekt))h.objekt=L[0]||'';if(JSON.stringify([h.objekt,h.objekte])!==vorher)mark(h);
+   txt=(add?'zu ':'entfernt bei ')+h.name}
+  if(art==='dir'){const ja=m.querySelector('input[name=oz_dir]:checked').value==='1';O.forEach(o=>{if(ja)o.direkt=true;else delete o.direkt});txt=ja?'direkt wählbar':'nicht mehr direkt wählbar'}
+  m.remove();OSEL.clear();save();toast('✓ '+wort+': '+txt);render()};
+}
 /* ===== Klicks ===== */
 // Ausgabe: Hauswart und Objekt übernehmen
 function hwWahl(h,obj){const o=S.objekte.find(x=>x.name===obj);const kopf={hw:h.name,objekt:obj,ks:o?.ks||''};if(V.wechsel)S.ausKopf=kopf;else ausNeu(kopf);S.hwRecent=[h.name,...(S.hwRecent||[]).filter(n=>n!==h.name)].slice(0,8);hwQ='';listQ='';listGrp='';save();go('mausgabe',{step:2})}
@@ -2459,6 +2491,8 @@ document.addEventListener('click',async e=>{
  if(d.objdir){const o=S.objekte.find(x=>x.name===d.objdir);o.direkt=!o.direkt;if(!o.direkt)delete o.direkt;save();toast(o.name+(o.direkt?': beim Magaziner ohne Hauswart wählbar':': nicht mehr direkt wählbar'));render();return}
  if(d.objtog){const o=S.objekte.find(x=>x.name===d.objtog);o.inaktiv=!o.inaktiv;if(!o.inaktiv)delete o.inaktiv;save();toast(o.name+(o.inaktiv?' ist inaktiv':' ist aktiv'));render();return}
  if(d.kstog){const k=S.ks.find(x=>String(x.nr)===d.kstog);k.aktiv=k.aktiv===false;save();toast('KS '+k.nr+(k.aktiv?' ist aktiv':' ist inaktiv'));render();return}
+ if(d.oselweg!==undefined){OSEL.clear();render();return}
+ if(d.ozu){objMehrfach(d.ozu);return}
  // Ausgabe: Objekt ohne festen Hauswart
  if(d.objwahl){const o=S.objekte.find(x=>x.name===d.objwahl);if(!o)return;const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><div class="ti">${esc(o.name)}</div><p class="muted">Objekt ohne festen Hauswart · KS ${esc(o.ks||'–')}</p><label class="f"><span>Abgeholt von (Name, optional)</span><input id="abhol"></label><button class="btn" id="abholok">Weiter zum Material</button><button class="btn2" data-x>Abbrechen</button></div>`;document.body.append(m);
   m.querySelector('#abholok').onclick=()=>{const kopf={hw:m.querySelector('#abhol').value.trim(),objekt:o.name,ks:o.ks||''};if(V.wechsel)S.ausKopf=kopf;else ausNeu(kopf);m.remove();hwQ='';listQ='';listGrp='';save();go('mausgabe',{step:2})};setTimeout(()=>m.querySelector('#abhol').focus(),50);return}
@@ -2672,6 +2706,8 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.name==='hwstd'){const c=t.closest('label').querySelector('.hwo');if(c&&!c.checked){c.checked=true;const n=$('#objn');if(n)n.textContent=document.querySelectorAll('.hwo:checked').length+' gewählt'}return}
  if(t.dataset.hf){HF[t.dataset.hf]=t.value;render();return}
  if(t.dataset.bz){BZ[t.dataset.bz]=t.value;render();return}
+ if(t.dataset.osel!==undefined){t.checked?OSEL.add(t.dataset.osel):OSEL.delete(t.dataset.osel);render();return}
+ if(t.dataset.oselalle!==undefined){OREFS.forEach(n=>t.checked?OSEL.add(n):OSEL.delete(n));render();return}
  if(t.dataset.grund){const o=S.orders.find(x=>x.id===V.id);o.pos[+t.dataset.grund].grund=t.value;save();return}
  if(t.id==='kobj'){const o=S.objekte.find(x=>x.name===t.value);S.ausKopf.objekt=t.value;if(o){S.ausKopf.ks=o.ks}save();render();return}
  if(t.id==='kks'){S.ausKopf.ks=t.value;save();render();return}
