@@ -525,6 +525,10 @@ h2.dh:first-child{margin-top:4px}
 .pan.zu>*:not(h3){display:none}.pan.zu>h3{border-bottom:0}
 .zuk{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-weight:bold;color:inherit;cursor:pointer;text-align:left}
 .zuk .pf{width:16px;color:var(--g);font-size:14px}.zinfo{font-weight:normal;font-size:13px;color:var(--g);margin-left:6px}
+/* Wer ist online */
+.ddot{width:10px;height:10px;border-radius:50%;background:#C8C8C8;flex:none;display:inline-block}.ddot.on{background:#1E9E45;box-shadow:0 0 0 3px #D6F2DE}
+.donl{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--k);text-align:left}
+.donl .dl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.donl small{color:var(--g)}
 /* Handy-Dashboard kompakt */
 .dhaupt{display:flex;gap:8px;margin:2px 0 10px}
 .dhy{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--y);border:0;border-radius:12px;font-weight:bold;font-size:15px;min-height:50px;color:#000}
@@ -675,6 +679,21 @@ function liveStarten(){
  if(liveKanal)return;
  liveKanal=sb.channel('magazin').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.kind)return;docUebernehmen(r.kind,r.id,r.doc,p.eventType==='DELETE');liveRender()})
   .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},async()=>{await benutzerLaden();liveRender()}).subscribe();
+}
+/* Wer ist gerade online? (Supabase Realtime «Presence»: jedes offene Gerät meldet sich,
+   beim Schliessen verschwindet es automatisch; es wird nichts in der Datenbank gespeichert) */
+let onlineKanal=null,ONLINE={};
+function onlineStarten(){
+ if(onlineKanal||!S.me)return;
+ onlineKanal=sb.channel('online',{config:{presence:{key:S.me}}});
+ onlineKanal.on('presence',{event:'sync'},()=>{ONLINE=onlineKanal.presenceState()||{};if(['adash','mstart'].includes(V.v))liveRender()})
+  .subscribe(async st=>{if(st==='SUBSCRIBED'){try{await onlineKanal.track({geraet:geraetName(),seit:Date.now()})}catch(e){}}});
+}
+function onlineStoppen(){try{onlineKanal&&sb.removeChannel(onlineKanal)}catch(e){}onlineKanal=null;ONLINE={}}
+// Liste: [{u:Benutzer, geraete:['iPhone','PC'], on:true|false}], Online zuerst
+function onlineListe(){
+ return S.users.filter(u=>!u.gesperrt).map(u=>{const p=ONLINE[u.id]||[];return {u,on:p.length>0,geraete:[...new Set(p.map(x=>x.geraet).filter(Boolean))]}})
+  .sort((a,b)=>(b.on-a.on)||((b.u.aktiv||0)-(a.u.aktiv||0)));
 }
 const art=nr=>S.articles.find(a=>a.nr==nr);
 // Für Belege: gelöschter Artikel zeigt nur noch die Nummer
@@ -1543,6 +1562,17 @@ function mAktion(m){const [t,id]=m.ref||[];
  if(t==='nb'){const n=S.nbs.find(x=>x.id===id);return isAdm()&&n?.status==='gesendet'?'Bestellen':isAdm()&&n?.status==='erhalten'?'Abschliessen':'Ansehen'}
  if(t==='aus'){const a=S.ausg.find(x=>x.id===id);return isAdm()&&a&&!a.inAccess?'In Access':'Ansehen'}
  return 'Öffnen'}
+/* Handy: eine Zeile mit den Personen, die gerade online sind */
+function onlineZeile(){
+ const L=onlineListe().filter(x=>x.on);
+ return `<button class="donl" ${isAdm()?'data-go="abenutzer"':''}><span class="ddot on"></span><b>Online:</b><span class="dl">${L.length?L.map(x=>esc(x.u.name.split(' ')[0])+(x.geraete.length?' <small>('+esc(x.geraete.join(', '))+')</small>':'')).join(' · '):'niemand'}</span></button>`;
+}
+/* Dashboard-Bereich «Wer ist online» */
+function onlinePan(){
+ const L=onlineListe(),n=L.filter(x=>x.on).length;
+ return `<div class="pan ${istZu('online')?'zu':''}"><h3>${klappKopf('online','👥 Wer ist online',n+' online')}<span class="n" style="background:#1E7B34">${n}</span>${isAdm()?'<button class="lnk2" data-go="abenutzer">Benutzer ›</button>':''}</h3>
+ <div class="bd">${L.map(x=>`<div class="dmini"><span class="ddot ${x.on?'on':''}"></span><span class="tx"><b>${esc(x.u.name)}${x.u.id===S.me?' <span class="muted">(ich)</span>':''}</b><small>${x.u.rolle==='admin'?'Admin':'Magazin'} · ${x.on?'online'+(x.geraete.length?' auf '+x.geraete.join(', '):''):x.u.aktiv?'zuletzt '+wann(x.u.aktiv):'noch nie angemeldet'}</small></span></div>`).join('')||'<span class="muted">Noch keine Benutzer.</span>'}</div></div>`;
+}
 let KD=[];// Daten der Kacheln, fürs kompakte Handy-Dashboard
 const kachel=(c,ic,z,l,sub,go,extra='')=>(KD.push([c,ic,z,l,sub,go,extra]),`<button class="dk ${c}" ${go?`data-go="${go}"`:''} ${extra}><span class="dk1"><span class="dki">${ico(ic,22)}</span>${z!==''?`<b>${z}</b>`:''}</span><span class="dkl">${esc(l)}</span><small>${esc(sub)}</small><span class="dkg">${ico('chevron-right',18)}</span></button>`);
 let DTAB='glocke';// Handy: welcher Bereich unten offen ist
@@ -1605,9 +1635,9 @@ function vDash(){
   if(DTAB==='glocke')inhalt=(alle.slice(0,4).map(m=>{const k=MKAT[mKat(m)];return `<button class="dz ${m.read?'read':''}" data-openmsg="${m.id}"><span class="dmi ${k[2]}">${ico(k[1],17)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}</small></span><span class="dr"><small>${m.read?'':'<i class="dot"></i>'}${heute(m.t)?zeit(m.t):dch(m.t).slice(0,6)}</small><em>${mAktion(m)} ›</em></span></button>`}).join('')||'<div class="leer">Keine Meldungen.</div>')+`<div class="dfuss"><button data-go="${adm?'ameld':'mmeld'}">Alle ${alle.length} Meldungen ›</button>${un?'<button data-allread>✓ Alle gelesen</button>':''}</div>`;
   if(DTAB==='termine')inhalt=(auf.slice(0,4).map(o=>{const d=new Date(o.termin);return `<button class="dz" data-go="${adm?'aauftrag':'mauftrag'}" data-id="${o.id}"><span class="dd ${heute(d)?'h':''}">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="tx"><b>${esc(o.objekt)}</b><small>${esc(o.nr)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'}</small></span><span class="dr">${oChip(o)}</span></button>`}).join('')||'<div class="leer">Keine Termine.</div>')+`<div class="dfuss"><button data-go="${adm?'aauftraege':'mauftraege'}">Alle Aufträge ›</button></div>`;
   if(DTAB==='nb')inhalt=(nbL.slice(0,4).map(n=>`<button class="dz" data-go="${adm?'anbdet':'mnachschub'}" data-id="${n.id}" ${adm?'':'data-tab="unterwegs"'}><span class="dmi p">${ico('truck',17)}</span><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel${n.liefertermin?' · erwartet '+kurzTag(n.liefertermin):''}</small></span><span class="dr">${nChip(n)}</span></button>`).join('')||'<div class="leer">Nichts unterwegs.</div>')+`<div class="dfuss"><button data-go="${adm?'anb':'mnachschub'}" ${adm?'':'data-tab="unterwegs"'}>Alle Nachbestellungen ›</button></div>`;
-  return shell('Dashboard',gruss()+', '+(wer()||'').split(' ')[0],null,`${top}${grid}<div class="dtabs">${tabs.map(t=>`<button class="${DTAB===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='glocke'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
+  return shell('Dashboard',gruss()+', '+(wer()||'').split(' ')[0],null,`${top}${grid}${onlineZeile()}<div class="dtabs">${tabs.map(t=>`<button class="${DTAB===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='glocke'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
  }
- const rechts=dashTermine(adm?'aauftrag':'mauftrag')+dashNb(adm?'anbdet':'mnachschub',adm?'':'unterwegs');
+ const rechts=onlinePan()+dashTermine(adm?'aauftrag':'mauftrag')+dashNb(adm?'anbdet':'mnachschub',adm?'':'unterwegs');
  return shell(gruss()+', '+(wer()||'').split(' ')[0],modus()==='handy'?dwt(new Date()):(adm?'Admin · ':'')+dwt(new Date())+' · Magazin HBA',null,
   `<h2 class="dh">${ico('layout-dashboard',16)} Arbeiten</h2><div class="dks">${K.join('')}</div>
   <h2 class="dh">${ico('bell',16)} Meldungen und Termine</h2><div class="dash2"><div>${glocke}</div><div>${rechts}</div></div>`);
@@ -2371,13 +2401,13 @@ async function sitzungStarten(){
  if(!ich||ich.gesperrt){geladen=false;await sb.auth.signOut();S.me=null;S.users=[];LOGIN.zustand='gesperrt';render();return}
  try{await allesLaden()}catch(e){console.error(e);LOGIN.zustand='anmelden';LOGIN.fehler='Daten konnten nicht geladen werden. Internet prüfen und Seite neu laden.';S.me=null;render();return}
  sb.from('profiles').update({aktiv:new Date().toISOString()}).eq('id',S.me).then(()=>{});
- liveStarten();V={v:isAdm()?'adash':'mstart'};render();
+ liveStarten();onlineStarten();V={v:isAdm()?'adash':'mstart'};render();
  pushPruefen().then(render);
  const mq=new URLSearchParams(location.search).get('msg');
  if(mq){history.replaceState(null,'',location.pathname);msgOeffnen(mq)}
 }
 async function abmelden(){
- try{liveKanal&&sb.removeChannel(liveKanal)}catch(e){}liveKanal=null;
+ try{liveKanal&&sb.removeChannel(liveKanal)}catch(e){}liveKanal=null;onlineStoppen();
  await sb.auth.signOut();S.me=null;S.als=null;save();geladen=false;FACE_OK=false;LOGIN.fehler='';V={v:'login'};
  ARTEN.forEach(([k,l])=>S[l]=[]);S.users=[];await sitzungStarten();
 }
