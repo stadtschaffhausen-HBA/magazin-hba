@@ -462,6 +462,64 @@ label.f input[readonly]{color:var(--g)}
 .mqr{display:flex;gap:12px;align-items:flex-start;border:1px solid #e4e4e4;border-radius:10px;padding:10px;margin:2px 0 8px;background:#fff}
 .mqrt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}.mqr .qrimg{width:96px;height:96px}
 .ean{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:14px}.ean small{font-family:Arial,sans-serif;color:var(--g);font-size:12px}
+/* ===== Dashboard mit Kacheln und Glocken-Übersicht ===== */
+.ico{flex:none;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal}
+.dkg .ico{font-size:24px!important;font-weight:bold}
+.side button span{display:flex;align-items:center;gap:11px}
+.lic{display:flex;align-items:center;gap:10px}
+.bell{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--k)}
+.bell i{position:absolute;top:-4px;right:-4px}
+nav.bottom button span{display:flex;padding-bottom:2px}
+h2.dh{display:flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);margin:18px 0 10px}
+h2.dh:first-child{margin-top:4px}
+.dks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dk{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:14px 16px 16px;min-height:128px;color:var(--k);font:inherit;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.dk:hover{box-shadow:0 6px 16px rgba(0,0,0,.10);transform:translateY(-1px)}
+.dk1{display:flex;align-items:center;justify-content:space-between}
+.dk1 b{font-size:34px;line-height:1}
+.dki{width:40px;height:40px;border-radius:10px;background:#F1F1F2;display:flex;align-items:center;justify-content:center}
+.dkl{font-weight:bold;font-size:15px}.dk small{color:var(--g);font-size:12.5px;padding-right:18px}
+.dkg{position:absolute;right:12px;bottom:12px;color:#B0B0B0}
+.dk.r{border-left-color:var(--rot)}.dk.r .dki{background:#FBE7E9;color:var(--rot)}
+.dk.p{border-left-color:var(--pe)}.dk.p .dki{background:#E1EEF4;color:var(--pe)}
+.dk.o{border-left-color:var(--ol)}.dk.o .dki{background:#F3F1D2;color:#7A7000}
+.dk.y{background:var(--y);border-color:var(--y)}.dk.y .dki{background:var(--k);color:var(--y)}.dk.y small{color:#4A4500}.dk.y .dkg{color:#6A6200}
+.dk.k{background:var(--k);border-color:var(--k);color:#fff}.dk.k .dki{background:#333;color:var(--y)}.dk.k small{color:#bbb}
+.dash2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.dash2>div{min-width:0}
+.pan>h3 .ico{color:var(--k)}
+.dchips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid #EEE}
+.dch{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.dch b{background:#EDEDED;border-radius:9px;padding:0 6px;font-size:12px}
+.dch.on{background:var(--k);color:#fff;border-color:var(--k)}.dch.on b{background:var(--y);color:var(--k)}
+.dch.rd b{background:var(--rot);color:#fff}
+.dm{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F0F0F0}
+.dm .dot{width:9px;height:9px;border-radius:50%;background:var(--rot);flex:none}.dm.read .dot{background:transparent}
+.dmi{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;background:#F1F1F2}
+.dmi.r{background:#FBE7E9;color:var(--rot)}.dmi.p{background:#E1EEF4;color:var(--pe)}.dmi.o{background:#F3F1D2;color:#7A7000}
+.dm .tx{flex:1;min-width:0}.dm .tx b{display:block;font-size:14.5px}.dm.read .tx b{font-weight:normal}
+.dm .tx small{color:var(--g);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm .dt{font-size:12px;color:var(--g);white-space:nowrap}
+.dm .btn2.sm{width:auto;margin:0;padding:6px 12px;min-height:0;font-size:12.5px;white-space:nowrap}
+.dmehr{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--pe);font-weight:bold;font-size:13px;padding:12px 16px;cursor:pointer}
+.dtag .e button{display:flex;align-items:center;gap:6px}
+.pan.zu>*:not(h3){display:none}.pan.zu>h3{border-bottom:0}
+.zuk{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-weight:bold;color:inherit;cursor:pointer;text-align:left}
+.zuk .pf{width:16px;color:var(--g);font-size:14px}.zinfo{font-weight:normal;font-size:13px;color:var(--g);margin-left:6px}
+/* Magaziner am Tablet: schmale Leiste wie beim Admin */
+.mag.m-tablet .side{display:block;width:92px;background:var(--k);padding:6px 0;flex:none}
+.mag.m-tablet .side button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;background:none;border:0;color:#ccc;font-size:10.5px;padding:10px 2px;position:relative;border-left:4px solid transparent}
+.mag.m-tablet .side button.a{background:#333;color:#fff;font-weight:bold;border-left-color:var(--y)}
+.mag.m-tablet .side .badge{position:absolute;top:4px;right:10px}
+.mag.m-tablet main{max-width:none;padding-bottom:110px}
+.mag.m-tablet main>*:not(.dks):not(.dash2):not(.dh){max-width:640px}
+.mag.m-tablet .cartbar{bottom:20px;left:calc(50% + 46px)}
+.m-tablet .dks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.m-tablet .dash2,.m-handy .dash2{grid-template-columns:1fr}
+.m-handy .dks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m-handy .dk{min-height:112px;padding:12px}.m-handy .dk1 b{font-size:28px}.m-handy .dkl{font-size:14px}.m-handy .dkg{display:none}.m-handy .dk small{padding-right:0}
+.m-handy .dchips{flex-wrap:nowrap;overflow-x:auto}.m-handy .dch{flex:none}
+.m-handy .dm .dt{display:none}.m-handy .dm{padding:10px 12px;gap:10px}
 </style>
 </head>
 <body>
@@ -497,6 +555,9 @@ try{iconAnwenden(localStorage.getItem(ICONKEY))}catch(e){}
 /* ===== Online-Speicher (Supabase, Server in Frankfurt) =====
    Der «publishable key» darf öffentlich sein: Was jemand sehen oder ändern darf,
    entscheidet die Datenbank selbst (Zeilen-Rechte), nicht dieser Schlüssel. */
+/* Symbole: Roman will Emojis (17.12.2026). ico(Name, Grösse) liefert das passende Emoji. */
+const IC={'layout-dashboard':'📊',inbox:'📥','clipboard-check':'✅',package:'📦','package-plus':'🛒',send:'📤','folder-open':'🗂','building-2':'🏫',users:'👥',download:'⬇️',settings:'⚙️',bell:'🔔','file-up':'📄',scale:'⚖️',database:'💾',truck:'🚚','calendar-clock':'📅',search:'🔍','scan-line':'📷',hourglass:'⏳','check-check':'✔️','chevron-right':'›',menu:'☰','user-round':'🏃',check:'✓'};
+const ico=(n,z=20)=>`<span class="ico" style="font-size:${Math.round(z*.9)}px" aria-hidden="true">${IC[n]||''}</span>`;
 const SB_URL='https://nothprdbadeqjdwvscvz.supabase.co';
 const SB_KEY='sb_publishable_Z08DIeIqgBu_y0IsQeEJmQ_TiTbPYWK';
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
@@ -515,7 +576,7 @@ const plusTage=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 
 /* ===== Datenstand ===== */
 // Gemeinsame Daten kommen aus dem Online-Speicher; nur Geräte-Einstellungen und Warenkörbe bleiben lokal.
-const LOKAL=['zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','seq','test'];
+const LOKAL=['zu','zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','seq','test'];
 function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},pdfZuo:{},cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
 let S=leerStand();
 try{const L=JSON.parse(localStorage.getItem(KEY)||'{}');LOKAL.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]})}catch(e){}
@@ -978,10 +1039,10 @@ document.body.append(nachOben);
 function nachObenPruefen(){const nav=document.querySelector('nav.bottom');const hatLeiste=!!nav&&nav.getClientRects().length>0&&getComputedStyle(nav).display!=='none';nachOben.classList.toggle('unten',!hatLeiste);nachOben.classList.toggle('zeigen',window.scrollY>300)}
 window.addEventListener('scroll',nachObenPruefen,{passive:true});window.addEventListener('resize',nachObenPruefen);
 function go(v,p={}){V={v,...p};render();window.scrollTo(0,0)}
-const MAGNAV=[['mstart','🏠','Start'],['mauftraege','✅','Aufträge'],['mausgabe','📤','Ausgabe'],['mnachschub','📦','Nachschub'],['msuche','🔍','Suche']];
-const ADMGRP=[['TAGESGESCHÄFT',[['aeingang','📥','Eingang'],['aauftraege','✅','Aufträge'],['anb','📦','Nachschub'],['aaus','📤','Ausgaben']]],['STAMMDATEN',[['aartikel','🗂','Artikel & Sortiment'],['abezueger','🏫','Bezüger & Objekte'],['abenutzer','👥','Benutzer & Zugang']]],['AUSWERTUNG',[['aexport','⬇','Exporte & Archiv']]],['',[['aeinst','⚙️','Einstellungen']]]];
-const ADMBOTTOM=[['aeingang','📥','Eingang'],['aauftraege','✅','Aufträge'],['anb','📦','Nachschub'],['aaus','📤','Ausgaben'],['amehr','☰','Mehr']];
-const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',apdf:'aeingang',anbdet:'anb',aausdet:'aaus',ameld:'aeingang',aicon:'aeinst'};
+const MAGNAV=[['mstart','layout-dashboard','Dashboard'],['mauftraege','clipboard-check','Aufträge'],['mausgabe','send','Ausgabe'],['mnachschub','package','Nachschub'],['msuche','search','Suche']];
+const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
+const ADMBOTTOM=[['adash','layout-dashboard','Dashboard'],['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['amehr','menu','Mehr']];
+const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',apdf:'aeingang',anbdet:'anb',aausdet:'aaus',ameld:'adash',aicon:'aeinst'};
 function badge(k){
  if(k==='mauftraege')return S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)).length;
  if(k==='mnachschub')return S.cart.nb.length;
@@ -1011,24 +1072,27 @@ function profilMenue(){
 function head(t,sub,back){
  const r=isAdm()?'admin':'mag',n=ungelesen(r);
  return `<header class="top">${back?`<button class="back" data-go="${back}" aria-label="Zurück">‹</button>`:''}<div style="min-width:0"><div class="t">${esc(t)}</div>${sub?`<div class="s">${esc(sub)}</div>`:''}</div>
- <img src="${LOGO}" alt="Stadt Schaffhausen">${profilMenue()}<button class="bell" data-go="${isAdm()?'ameld':'mmeld'}" aria-label="Meldungen">🔔${n?`<i>${n}</i>`:''}</button></header>`;
+ <img src="${LOGO}" alt="Stadt Schaffhausen">${profilMenue()}<button class="bell" data-go="${isAdm()?'ameld':'mmeld'}" aria-label="Meldungen">${ico('bell',22)}${n?`<i>${n}</i>`:''}</button></header>`;
 }
 function shell(t,sub,back,body,extra=''){
- const adm=isAdm(),cur=navGroup[V.v]||V.v,mo=adm?modus():(modus()==='pc'?'pc':'handy');letzterModus=mo;
+ const adm=isAdm(),cur=navGroup[V.v]||V.v,mo=modus();letzterModus=mo;
  const b=k=>{const n=badge(k);return n?`<i class="badge">${n}</i>`:''};
+ const um=ungelesen(adm?'admin':'mag');
  let nav='',side='';
  if(mo==='handy'){
   const items=adm?ADMBOTTOM:MAGNAV;const inBottom=items.some(x=>x[0]===cur);
-  nav=`<nav class="bottom">${items.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]||(n[0]==='amehr'&&!inBottom)?'a':''}"><span>${n[1]}</span>${n[2]}${b(n[0])}</button>`).join('')}</nav>`;
- }else if(!adm){
-  // Magaziner am PC: Seitenleiste statt Leiste unten
-  side=`<div class="side"><div class="gh">MAGAZIN</div>${MAGNAV.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}"><span>${n[1]} ${n[2]}</span>${b(n[0])}</button>`).join('')}<div class="gh"></div><button data-go="mmeld" class="${V.v==='mmeld'?'a':''}"><span>🔔 Meldungen</span>${ungelesen('mag')?`<i class="badge">${ungelesen('mag')}</i>`:''}</button></div>`;
+  nav=`<nav class="bottom">${items.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]||(n[0]==='amehr'&&!inBottom)?'a':''}"><span>${ico(n[1],22)}</span>${n[2]}${b(n[0])}</button>`).join('')}</nav>`;
  }else if(mo==='tablet'){
-  side=`<div class="side rail">${ADMGRP.flatMap(g=>g[1]).map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}" title="${n[2]}"><span>${n[1]}</span>${n[2].split(' ')[0]}${b(n[0])}</button>`).join('')}</div>`;
+  // Tablet: schmale Leiste mit Icons und kurzem Namen
+  const L=adm?ADMGRP.flatMap(g=>g[1]):[...MAGNAV,['mmeld','bell','Meldungen']];
+  side=`<div class="side rail">${L.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]||V.v===n[0]?'a':''}" title="${n[2]}"><span>${ico(n[1],22)}</span>${n[2].split(' ')[0]}${n[0]==='mmeld'?(um?`<i class="badge">${um}</i>`:''):b(n[0])}</button>`).join('')}</div>`;
+ }else if(!adm){
+  // Magaziner am PC: Seitenleiste
+  side=`<div class="side"><button data-go="mstart" class="${cur==='mstart'&&V.v!=='mmeld'?'a':''}"><span>${ico('layout-dashboard',19)} Dashboard</span></button><div class="gh">MAGAZIN</div>${MAGNAV.slice(1).map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}"><span>${ico(n[1],19)} ${n[2]}</span>${b(n[0])}</button>`).join('')}<div class="gh"></div><button data-go="mmeld" class="${V.v==='mmeld'?'a':''}"><span>${ico('bell',19)} Meldungen</span>${um?`<i class="badge">${um}</i>`:''}</button></div>`;
  }else{
-  side=`<div class="side">${ADMGRP.map(([g,it])=>`<div class="gh">${g}</div>`+it.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}"><span>${n[1]} ${n[2]}</span>${b(n[0])}</button>`).join('')).join('')}</div>`;
+  side=`<div class="side">${ADMGRP.map(([g,it])=>(g?`<div class="gh">${g}</div>`:'')+it.map(n=>`<button data-go="${n[0]}" class="${cur===n[0]?'a':''}"><span>${ico(n[1],19)} ${n[2]}</span>${b(n[0])}</button>`).join('')).join('')}</div>`;
  }
- return protoBar()+`<div class="${adm?'adm m-'+mo:'mag m-'+mo}">`+head(t,sub,back)+`<div class="wrap">${side}<main>${body}</main></div>${nav}${extra}</div>`;
+ return protoBar()+`<div class="${adm?'adm':'mag'} m-${mo}">`+head(t,sub,back)+`<div class="wrap">${side}<main>${body}</main></div>${nav}${extra}</div>`;
 }
 const seg=(akt,list,go)=>`<div class="seg3">${list.map(([k,t])=>`<button data-go="${go}" data-tab="${k}" class="${akt===k?'on':''}">${t}</button>`).join('')}</div>`;
 
@@ -1111,7 +1175,7 @@ function vMDash(){
  return shell(gruss()+', '+(wer()||'').split(' ')[0],dwt(new Date())+' · Magazin HBA',null,`<button class="dsuche" data-go="msuche"><span>🔍</span>Artikel, Nummer oder Lagerort suchen …</button>${kpi}${qa}<div class="dash"><div>${tab}${wt}${aus}</div><div>${dashTermine('mauftrag')}${meld}${dashNb('mnachschub','unterwegs')}</div></div>`);
 }
 function vMStart(){
- if(modus()==='pc')return vMDash();
+ return vDash();
  const zuTun=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)).sort((a,b)=>a.termin<b.termin?-1:1);
  const wartet=S.orders.filter(o=>o.status==='warten').length;
  const unterwegs=S.nbs.filter(n=>['bestellt','teil'].includes(n.status)).length;
@@ -1298,7 +1362,7 @@ function vMOrt(){
 }
 function vMeld(){
  const r=isAdm()?'admin':'mag';const list=S.msgs.filter(m=>fuerMich(m,r));
- return shell('Meldungen','',isAdm()?'aeingang':'mstart',`<div class="list tight">${list.map(m=>`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
+ return shell('Meldungen','',isAdm()?'adash':'mstart',`<div class="list tight">${list.map(m=>`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
  ${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}
  <div style="margin-top:18px"></div>${pushKarte()}
  <div class="card"><div class="nr">Angemeldet als</div><div class="ti">${esc(wer())} · ${isAdm()?'Admin':'Magazin'}</div>${echterAdm()&&S.als?'<button class="btn" data-als="">Zurück zur Admin-Ansicht</button>':pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`);
@@ -1314,16 +1378,20 @@ function todoAdmin(){
  S.ausg.filter(a=>!a.inAccess).forEach(a=>T.push({ic:'📤',bg:'#F4F1CC',t:a.nr+' · '+a.objekt,s:'Materialausgabe · '+wann(a.t)+' · 📄 📊 ⬇',chip:['In Access?','c-aus'],go:['aausdet',a.id]}));
  return T;
 }
+/* Einklappbare Bereiche im Dashboard (Glocke, Termine, Nachschub): Zustand pro Gerät in S.zu */
+const istZu=k=>!!(S.zu&&S.zu[k]);
+const klappKopf=(k,titel,info='')=>`<button class="zuk" data-zu="${k}" aria-expanded="${!istZu(k)}"><span class="pf">${istZu(k)?'▸':'▾'}</span>${titel}${istZu(k)&&info?`<span class="zinfo">${info}</span>`:''}</button>`;
 /* Bausteine fürs Dashboard (Admin und Magaziner): Termine der nächsten 7 Tage, Nachschub unterwegs */
 function dashTermine(detail){
  const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'];
  const tage=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const L=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin).toDateString()===d.toDateString());if(i===0||L.length)tage.push([d,L])}
  const ueber=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin)<new Date(new Date().setHours(0,0,0,0)));
- return `<div class="pan"><h3>📅 Termine nächste 7 Tage</h3><div class="bd">${ueber.length?`<div class="warn" style="margin:8px 0">${ueber.length} Auftrag/Aufträge mit Termin in der Vergangenheit</div>`:''}${tage.map(([d,L])=>`<div class="dtag ${heute(d)?'h':''}"><span class="d">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="e">${L.length?L.map(o=>`<button data-go="${detail}" data-id="${o.id}">${o.bezug==='Abholen'?'🏃':'🚚'} ${esc(o.objekt)}</button>`).join(''):'<span class="muted">keine Termine</span>'}</span></div>`).join('')}</div></div>`;
+ const anz=tage.reduce((n,[,L])=>n+L.length,0);
+ return `<div class="pan ${istZu('termine')?'zu':''}"><h3>${klappKopf('termine',ico('calendar-clock',19)+' Termine nächste 7 Tage',anz+' Termin(e)'+(ueber.length?' · '+ueber.length+' überfällig':''))}</h3><div class="bd">${ueber.length?`<div class="warn" style="margin:8px 0">${ueber.length} Auftrag/Aufträge mit Termin in der Vergangenheit</div>`:''}${tage.map(([d,L])=>`<div class="dtag ${heute(d)?'h':''}"><span class="d">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="e">${L.length?L.map(o=>`<button data-go="${detail}" data-id="${o.id}">${ico(o.bezug==='Abholen'?'user-round':'truck',16)} ${esc(o.objekt)}</button>`).join(''):'<span class="muted">keine Termine</span>'}</span></div>`).join('')}</div></div>`;
 }
 function dashNb(detail,tab){
  const L=S.nbs.filter(n=>['bestellt','teil'].includes(n.status));
- return `<div class="pan"><h3>📦 Nachschub unterwegs ${L.length?`<span class="n">${L.length}</span>`:''}</h3>${L.length?`<div class="bd">${L.map(n=>`<button class="dmini" data-go="${detail}" data-id="${n.id}"${tab?` data-tab="${tab}"`:''}><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel · gesendet ${wann(n.gesendet)}${n.termin?' · erwartet '+dch(n.termin):''}</small></span>${nChip(n)}</button>`).join('')}</div>`:'<div class="leer">Nichts unterwegs.</div>'}</div>`;
+ return `<div class="pan ${istZu('nb')?'zu':''}"><h3>${klappKopf('nb',ico('truck',19)+' Nachschub unterwegs')} ${L.length?`<span class="n">${L.length}</span>`:''}</h3>${L.length?`<div class="bd">${L.map(n=>`<button class="dmini" data-go="${detail}" data-id="${n.id}"${tab?` data-tab="${tab}"`:''}><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel · gesendet ${wann(n.gesendet)}${n.termin?' · erwartet '+dch(n.termin):''}</small></span>${nChip(n)}</button>`).join('')}</div>`:'<div class="leer">Nichts unterwegs.</div>'}</div>`;
 }
 /* ===== Admin: Startseite am PC als Dashboard =====
    Nutzt die ganze Bildschirmbreite: Kennzahlen oben, links die Arbeit (zu erledigen, im Magazin, Aktivitäten),
@@ -1362,8 +1430,73 @@ function vADash(){
  const team=`<div class="pan"><h3>👥 Team<button class="lnk2" data-go="abenutzer">Verwalten ›</button></h3><div class="bd">${tm.map(u=>{const on=u.aktiv&&Date.now()-u.aktiv<15*60e3;return `<div class="dmini"><span class="ddot ${on?'on':''}"></span><span class="tx"><b>${esc(u.name)}</b><small>${u.rolle==='admin'?'Admin':'Magazin'} · ${on?'gerade aktiv':u.aktiv?'zuletzt '+wann(u.aktiv):'noch nie angemeldet'}</small></span></div>`}).join('')||'<span class="muted">Noch keine Benutzer.</span>'}</div></div>`;
  return shell(gruss()+', '+(me()?.name||'').split(' ')[0],'Admin · '+dwt(jetzt)+' · Magazin HBA',null,`${kpi}${qa}<div class="dash"><div>${todo}${tab}${akt}</div><div>${term}${meld}${nb}${team}</div></div>`);
 }
+/* ===== Dashboard (Admin und Magaziner, PC/Tablet/Handy) =====
+   Oben die Kacheln «Arbeiten» (Zahl = was zu tun ist, Klick öffnet die Arbeit),
+   darunter die Übersicht der Glocke mit Filtern und rechts die Termine. */
+let DFILT='alle';
+// Art einer Meldung, für Filter und Icon
+function mKat(m){const t=(m.ref||[])[0];if(t==='nb')return 'nb';if(t==='aus')return 'aus';
+ if(t==='order')return isAdm()?(/gerichtet|rest offen/i.test(m.titel)?'ent':'lief'):'auf';return 'sonst'}
+const MKAT={ent:['Entscheide','scale','r'],lief:['Lieferungen','check-check',''],nb:['Nachschub','package-plus','p'],aus:['Ausgaben','send','o'],auf:['Aufträge','clipboard-check','r'],sonst:['Weitere','bell','']};
+// Knopf-Text pro Meldung: was ist als Nächstes zu tun?
+function mAktion(m){const [t,id]=m.ref||[];
+ if(t==='order'){const o=S.orders.find(x=>x.id===id);if(!o)return 'Öffnen';if(isAdm())return o.status==='gerichtet'?'Entscheiden':o.status==='ausgeliefert'?'In Access':'Ansehen';return ['neu','nachrichten'].includes(o.status)?'Richten':['ausliefern','abholung'].includes(o.status)?'Erledigen':'Öffnen'}
+ if(t==='nb'){const n=S.nbs.find(x=>x.id===id);return isAdm()&&n?.status==='gesendet'?'Bestellen':isAdm()&&n?.status==='erhalten'?'Abschliessen':'Ansehen'}
+ if(t==='aus'){const a=S.ausg.find(x=>x.id===id);return isAdm()&&a&&!a.inAccess?'In Access':'Ansehen'}
+ return 'Öffnen'}
+const kachel=(c,ic,z,l,sub,go,extra='')=>`<button class="dk ${c}" ${go?`data-go="${go}"`:''} ${extra}><span class="dk1"><span class="dki">${ico(ic,22)}</span>${z!==''?`<b>${z}</b>`:''}</span><span class="dkl">${esc(l)}</span><small>${esc(sub)}</small><span class="dkg">${ico('chevron-right',18)}</span></button>`;
+function vDash(){
+ const adm=isAdm(),r=adm?'admin':'mag';
+ const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'];
+ const heuteL=S.orders.filter(o=>(adm?aktiv:['neu','nachrichten','ausliefern','abholung']).includes(o.status)&&heute(o.termin));
+ const hT=heuteL.length?heuteL.filter(o=>o.bezug!=='Abholen').length+' Lieferung(en) · '+heuteL.filter(o=>o.bezug==='Abholen').length+' Abholung(en)':'keine Termine heute';
+ const unterwegs=S.nbs.filter(n=>['bestellt','teil'].includes(n.status));
+ let K;
+ if(adm){
+  const ger=S.orders.filter(o=>o.status==='gerichtet').length,nbG=S.nbs.filter(n=>n.status==='gesendet').length;
+  const accA=S.orders.filter(o=>o.status==='ausgeliefert').length,accB=S.ausg.filter(a=>!a.inAccess).length;
+  const mag=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status)).length;
+  const ausH=S.ausg.filter(a=>heute(a.t)).length;
+  K=[kachel('y','file-up','','PDF-Bestellung hochladen','Bestellung eines Hauswarts','apdf'),
+   kachel(ger?'r':'','scale',ger,'Entscheiden',ger?'gerichtet, wartet auf dich':'nichts zu entscheiden','aauftraege'),
+   kachel(nbG?'p':'','package-plus',nbG,'Nachschub bestellen',unterwegs.length+' unterwegs','anb'),
+   kachel(accA+accB?'o':'','database',accA+accB,'In Access übernehmen',accA+' Auftrag/Aufträge · '+accB+' Ausgabe(n)','aeingang'),
+   kachel('','clipboard-check',mag,'Im Magazin','wird gerichtet oder geliefert','aauftraege'),
+   kachel(heuteL.length?'r':'','calendar-clock',heuteL.length,'Heute fällig',hT,'aauftraege'),
+   kachel('','send',ausH,'Ausgaben heute','alle Ausgaben ansehen','aaus'),
+   kachel('k','download','','Exporte & Archiv','PDF · Excel · CSV','aexport')];
+ }else{
+  const zuTun=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status));
+  const wartet=S.orders.filter(o=>o.status==='warten').length;
+  const naechst=unterwegs.filter(n=>n.liefertermin).sort((a,b)=>a.liefertermin<b.liefertermin?-1:1)[0];
+  const korb=S.cart.nb.length;
+  K=[kachel('y','send','','Ausgabe erfassen','Hauswart holt Material','mausgabe'),
+   kachel(zuTun.length?'r':'','clipboard-check',zuTun.length,'Aufträge erledigen',zuTun.filter(o=>o.status==='neu').length+' neu · '+zuTun.filter(o=>o.status==='nachrichten').length+' Nachlieferung','mauftraege'),
+   kachel(heuteL.length?'r':'','calendar-clock',heuteL.length,'Heute fällig',hT,'mauftraege'),
+   kachel(wartet?'o':'','hourglass',wartet,'Wartet','auf Nachlieferung','mauftraege','data-tab="wartet"'),
+   kachel(unterwegs.length?'p':'','truck',unterwegs.length,'Nachschub unterwegs',naechst?'erwartet '+kurzTag(naechst.liefertermin):'nichts unterwegs','mnachschub','data-tab="unterwegs"'),
+   kachel('','package-plus',korb,'Nachschub bestellen',korb?korb+' Artikel im Warenkorb':'Warenkorb leer','mnachschub'),
+   kachel('','search','','Artikel & Lagerort','Name, Nummer oder Ort','msuche'),
+   ein('scan')?kachel('k','scan-line','','Scannen','Strichcode oder QR-Code','','data-scan="such"'):''];
+ }
+ // Glocke: Übersicht mit Filtern
+ const alle=S.msgs.filter(m=>fuerMich(m,r));
+ const kats=[...new Set(alle.map(mKat))].filter(k=>k!=='sonst').concat(alle.some(m=>mKat(m)==='sonst')?['sonst']:[]);
+ const un=alle.filter(m=>!m.read).length;
+ if(DFILT!=='alle'&&DFILT!=='neu'&&!kats.includes(DFILT))DFILT='alle';
+ const L=alle.filter(m=>DFILT==='alle'||(DFILT==='neu'?!m.read:mKat(m)===DFILT));
+ const chip=(k,t,n,rot)=>`<button class="dch ${DFILT===k?'on':''} ${rot?'rd':''}" data-dfilt="${k}">${t} <b>${n}</b></button>`;
+ const glocke=`<div class="pan ${istZu('glocke')?'zu':''}"><h3>${klappKopf('glocke',ico('bell',19)+' Glocke · Übersicht')}${un?`<span class="n" style="background:var(--rot)">${un}</span>`:''}<button class="lnk2" data-go="${adm?'ameld':'mmeld'}">Alle Meldungen ›</button></h3>
+ ${alle.length?`<div class="dchips">${chip('alle','Alle',alle.length)}${chip('neu','Ungelesen',un,un>0)}${kats.map(k=>chip(k,MKAT[k][0],alle.filter(m=>mKat(m)===k).length)).join('')}</div>
+ ${L.slice(0,8).map(m=>{const k=MKAT[mKat(m)];return `<div class="dm ${m.read?'read':''}"><span class="dot"></span><span class="dmi ${k[2]}">${ico(k[1],19)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}${m.von?' · '+esc(m.von):''}</small></span><span class="dt">${wann(m.t)}</span><button class="btn2 sm" data-openmsg="${m.id}">${mAktion(m)}</button></div>`}).join('')||'<div class="leer">Keine Meldungen in diesem Filter.</div>'}
+ ${L.length>8?`<button class="dmehr" data-go="${adm?'ameld':'mmeld'}">${L.length-8} weitere Meldungen ›</button>`:''}
+ ${un?'<button class="dmehr" data-allread>'+ico('check',16)+' Alle als gelesen markieren</button>':''}`:'<div class="leer">Noch keine Meldungen.</div>'}</div>`;
+ const rechts=dashTermine(adm?'aauftrag':'mauftrag')+dashNb(adm?'anbdet':'mnachschub',adm?'':'unterwegs');
+ return shell(gruss()+', '+(wer()||'').split(' ')[0],modus()==='handy'?dwt(new Date()):(adm?'Admin · ':'')+dwt(new Date())+' · Magazin HBA',null,
+  `<h2 class="dh">${ico('layout-dashboard',16)} Arbeiten</h2><div class="dks">${K.join('')}</div>
+  <h2 class="dh">${ico('bell',16)} Meldungen und Termine</h2><div class="dash2"><div>${glocke}</div><div>${rechts}</div></div>`);
+}
 function vAEingang(){
- if(modus()==='pc')return vADash();
  const T=todoAdmin();
  const mag=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status));
  const k=[[S.orders.filter(o=>o.status==='gerichtet').length,'Entscheid nötig','r'],[mag.length,'im Magazin',''],[S.nbs.filter(n=>n.status==='gesendet').length,'Nachschub zu bestellen','p'],[S.orders.filter(o=>o.status==='ausgeliefert').length+S.ausg.filter(a=>!a.inAccess).length,'noch nicht in Access','']];
@@ -1542,19 +1675,19 @@ function vAIcon(){
  +`<p class="muted" style="margin-top:16px">📱 iPhone: Ein Icon, das schon auf dem Homebildschirm liegt, ändert sich nicht von selbst. App dort löschen, die Seite in Safari öffnen und über Teilen › «Zum Home-Bildschirm» neu hinzufügen.</p>`);
 }
 function vAMehr(){
- return shell('Mehr','Admin',null,ADMGRP.map(([g,it])=>`${g?`<h2>${g}</h2>`:'<h2>&nbsp;</h2>'}<div class="list tight">${it.filter(n=>!ADMBOTTOM.some(b=>b[0]===n[0])).map(n=>`<button class="li" data-go="${n[0]}"><span>${n[1]} ${n[2]}</span><span>›</span></button>`).join('')||'<div class="muted" style="padding:10px 0">in der Leiste unten</div>'}</div>`).join('')+'<button class="btn" data-go="apdf" style="margin-top:14px">＋ PDF-Bestellung hochladen</button>');
+ return shell('Mehr','Admin',null,ADMGRP.map(([g,it])=>`${g?`<h2>${g}</h2>`:'<h2>&nbsp;</h2>'}<div class="list tight">${it.filter(n=>!ADMBOTTOM.some(b=>b[0]===n[0])).map(n=>`<button class="li" data-go="${n[0]}"><span class="lic">${ico(n[1],20)} ${n[2]}</span><span>›</span></button>`).join('')||'<div class="muted" style="padding:10px 0">in der Leiste unten</div>'}</div>`).join('')+'<button class="btn" data-go="apdf" style="margin-top:14px">＋ PDF-Bestellung hochladen</button>');
 }
 
 
 /* ===== Anzeige ===== */
 const VIEWS={login:vLogin,face:vFace,mstart:vMStart,mauftraege:vMAuftraege,mauftrag:vMAuftrag,mausgabe:vMAusgabe,mnachschub:vMNachschub,mnbdet:vMNbDet,msuche:vMSuche,martikel:vMArtikel,mort:vMOrt,mmeld:vMeld,
- aeingang:vAEingang,ameld:vMeld,apdf:vAPdf,aauftraege:vAAuftraege,aauftrag:vAAuftrag,anb:vANb,anbdet:vANbDet,aaus:vAAus,aausdet:vAAusDet,aartikel:vAArtikel,abezueger:vABezueger,abenutzer:vABenutzer,aexport:vAExport,aeinst:vAEinst,aicon:vAIcon,amehr:vAMehr};
+ adash:vDash,aeingang:vAEingang,ameld:vMeld,apdf:vAPdf,aauftraege:vAAuftraege,aauftrag:vAAuftrag,anb:vANb,anbdet:vANbDet,aaus:vAAus,aausdet:vAAusDet,aartikel:vAArtikel,abezueger:vABezueger,abenutzer:vABenutzer,aexport:vAExport,aeinst:vAEinst,aicon:vAIcon,amehr:vAMehr};
 let FACE_OK=false;
 function render(){
  if(!S.me||!geladen){if(V.v!=='login')V={v:'login'}}
  else if((faceNoetig()==='einrichten'&&FACE_OK!==true)||(faceNoetig()==='pruefen'&&!FACE_OK))V={v:'face'};
- else if(V.v==='face'||V.v==='login')V={v:isAdm()?'aeingang':'mstart'};
- if(S.me&&isAdm()&&V.v[0]==='m')V={v:'aeingang'};
+ else if(V.v==='face'||V.v==='login')V={v:isAdm()?'adash':'mstart'};
+ if(S.me&&isAdm()&&V.v[0]==='m')V={v:'adash'};
  if(S.me&&!isAdm()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
@@ -1920,6 +2053,8 @@ document.addEventListener('click',async e=>{
  if(d.go){if(['mausgabe','mnachschub'].includes(d.go)&&V.v!==d.go){listQ='';listGrp=''}go(d.go,{id:d.id,nr:d.nr,tab:d.tab,step:d.step?+d.step:undefined,korb:d.korb});return}
  if(d.openmsg){const m=S.msgs.find(x=>x.id===d.openmsg);m.read=true;save();const [t,id]=m.ref||[];
   if(isAdm())go(t==='order'?'aauftrag':t==='nb'?'anbdet':t==='aus'?'aausdet':'aeingang',{id});else go(t==='order'?'mauftrag':t==='nb'?'mnachschub':'mmeld',{id,tab:t==='nb'?'unterwegs':undefined});return}
+ if(d.zu){S.zu=S.zu||{};S.zu[d.zu]=!S.zu[d.zu];save();render();return}
+ if(d.dfilt){DFILT=d.dfilt;render();return}
  if(d.allread!==undefined){S.msgs.forEach(m=>{if(fuerMich(m,isAdm()?'admin':'mag'))m.read=true});save();render();return}
  // Richten
  if(d.iconwahl){if(!iconPfad(d.iconwahl))return;S.einst.icon=d.iconwahl;save();iconAnwenden(d.iconwahl);toast('✓ App-Icon: '+iconTitel(d.iconwahl));render();return}
@@ -2116,7 +2251,7 @@ async function sitzungStarten(){
  if(!ich||ich.gesperrt){geladen=false;await sb.auth.signOut();S.me=null;S.users=[];LOGIN.zustand='gesperrt';render();return}
  try{await allesLaden()}catch(e){console.error(e);LOGIN.zustand='anmelden';LOGIN.fehler='Daten konnten nicht geladen werden. Internet prüfen und Seite neu laden.';S.me=null;render();return}
  sb.from('profiles').update({aktiv:new Date().toISOString()}).eq('id',S.me).then(()=>{});
- liveStarten();V={v:isAdm()?'aeingang':'mstart'};render();
+ liveStarten();V={v:isAdm()?'adash':'mstart'};render();
  pushPruefen().then(render);
  const mq=new URLSearchParams(location.search).get('msg');
  if(mq){history.replaceState(null,'',location.pathname);msgOeffnen(mq)}
