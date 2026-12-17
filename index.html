@@ -323,6 +323,25 @@ label.f input[readonly]{color:var(--g)}
 .sw button{border:0;background:none;border-radius:7px;padding:7px 10px;font-size:13px;font-weight:bold}
 .sw button.on{background:var(--k);color:var(--y)}
 .btn2.warn2{border-color:var(--rot);color:var(--rot)}
+/* Löschen im Verlauf: Auswahl-Modus und Leiste unten */
+.wtb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.wtb .btn2{width:auto;margin:0;padding:8px 14px}
+td.wk,th.wk{width:44px;text-align:center}
+.wk input{width:22px;height:22px;pointer-events:none;accent-color:var(--rot)}
+tr.wsel td{background:#FBE3E5}
+.wbar{position:sticky;bottom:0;z-index:7;margin:12px -4px 0;background:#fff;border:2px solid var(--rot);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.m-handy .wbar{bottom:calc(64px + env(safe-area-inset-bottom))}
+.m-handy .wbar b{flex-basis:100%;font-size:15px}.m-handy .wbar button{flex:1;padding:10px 6px}
+.wbar b{flex:1;min-width:120px}
+.wbar button{margin:0;width:auto;padding:10px 14px}
+.wbar .del{background:var(--rot);color:#fff;border:0;border-radius:10px;font-weight:700}
+.wbar .del:disabled{opacity:.4}
+.it.wsel{background:#FBE3E5}
+.it .wk{display:flex;align-items:center}
+.dlist{margin:8px 0 12px;padding:0;list-style:none;max-height:40vh;overflow:auto}
+.dlist li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dwarn{background:#FFF6CC;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}
+.btnrot{background:var(--rot)!important;color:#fff!important;border:0}
 .adm.m-pc main{max-width:1280px}
 /* Profil-Wechsel im Kopf */
 .prof{position:relative}
@@ -690,6 +709,60 @@ function histFilter(list,tKey,mitHw){
  const bar=`<div class="hfbar">${sel('jahr','Jahr',jahre)}${sel('von','Erfasst von',vons)}${mitHw?sel('hw','Hauswart',hws):''}<label class="f hf" style="flex:2"><span>Suche</span><input id="hfq" data-hfq value="${esc(HF.q)}" placeholder="Nr., Artikel, Objekt …"></label></div><div class="muted" style="margin:4px 0 8px">${f.length} von ${list.length} Einträgen</div>`;
  return [f,bar];
 }
+
+/* ===== Einträge löschen (nur Admin) =====
+   Einzeln (Knopf auf der Detail-Seite) oder mehrere auf einmal (Knopf «Auswählen» in der Liste).
+   Vor dem Löschen kommt immer eine Rückfrage. Gelöscht wird auf allen Geräten; Meldungen zum Eintrag auch.
+   Ein Eintrag heisst hier «Ref»: 'order:ID', 'aus:ID', 'nb:ID' oder 'msg:ID'. */
+let WAHL={liste:null,sel:new Set()};
+const wahlAn=()=>isAdm()&&WAHL.liste===V.v;
+// Gehört Meldung m zum Eintrag (art, id)? Meldungen merken sich den Eintrag als ['order',ID] (alt evtl. 'order:ID')
+const msgZu=(m,k,id)=>Array.isArray(m.ref)?m.ref[0]===k&&m.ref[1]===id:m.ref===k+':'+id||m.ref===id;
+function refDaten(r){
+ const [k,...x]=r.split(':'),id=x.join(':');
+ if(k==='order'){const o=S.orders.find(y=>y.id===id);return o&&{k,id,t:'Auftrag '+o.nr+' · '+o.objekt,warn:o.status!=='abgeschlossen'?'noch nicht abgeschlossen':''}}
+ if(k==='aus'){const a=S.ausg.find(y=>y.id===id);return a&&{k,id,t:'Ausgabe '+a.nr+' · '+dch(a.t)+' · '+a.objekt,warn:a.inAccess?'':'noch nicht in Access'}}
+ if(k==='nb'){const n=S.nbs.find(y=>y.id===id);return n&&{k,id,t:'Nachschub '+n.nr+' · '+dch(n.gesendet)+' · '+n.pos.length+' Artikel',warn:n.status!=='abgeschlossen'?'noch nicht abgeschlossen':''}}
+ if(k==='msg'){const m=S.msgs.find(y=>y.id===id);return m&&{k,id,t:'Meldung «'+m.titel+'» · '+wann(m.t),warn:''}}
+ return null;
+}
+// Rückfrage-Fenster; nach «Endgültig löschen» wird dann() aufgerufen
+function loeschFragen(refs,dann){
+ if(!isAdm())return;
+ const L=refs.map(refDaten).filter(Boolean);if(!L.length){toast('Nichts ausgewählt');return}
+ const w=L.filter(x=>x.warn);const wort=L.length===1?'diesen Eintrag':'diese '+L.length+' Einträge';
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div><div class="ti">🗑 ${L.length===1?'Eintrag':L.length+' Einträge'} löschen?</div>
+ <ul class="dlist">${L.map(x=>`<li>${esc(x.t)}${x.warn?` <span class="bad">· ${esc(x.warn)}</span>`:''}</li>`).join('')}</ul>
+ ${w.length?`<div class="dwarn">⚠️ ${L.length===1?'Dieser Eintrag ist':w.length===1?'1 davon ist':w.length+' davon sind'} noch nicht erledigt (Access / Abschluss).</div>`:''}
+ <p>Willst du ${wort} wirklich löschen? Das gilt auf allen Geräten und <b>kann nicht rückgängig gemacht werden</b>.${L.some(x=>x.k!=='msg')?' Meldungen dazu werden auch gelöscht.':''}</p>
+ <button class="btn btnrot" id="wdelok">Endgültig löschen</button><button class="btn2" data-x>Abbrechen</button></div>`;
+ document.body.append(m);
+ m.querySelector('#wdelok').onclick=()=>{m.remove();const n=loeschen(L);dann&&dann(n)};
+}
+function loeschen(L){
+ const weg={order:new Set(),aus:new Set(),nb:new Set(),msg:new Set()};L.forEach(x=>weg[x.k].add(x.id));
+ S.orders=S.orders.filter(o=>!weg.order.has(o.id));
+ S.ausg=S.ausg.filter(a=>!weg.aus.has(a.id));
+ S.nbs=S.nbs.filter(n=>!weg.nb.has(n.id));
+ S.msgs=S.msgs.filter(m=>!weg.msg.has(m.id)&&!['order','aus','nb'].some(k=>[...weg[k]].some(id=>msgZu(m,k,id))));
+ ['order','aus','nb'].forEach(k=>weg[k].forEach(id=>ESEL.delete(k+':'+id)));
+ WAHL.sel.clear();save();
+ toast('🗑 '+(L.length===1?'1 Eintrag':L.length+' Einträge')+' gelöscht');
+ return L.length;
+}
+// Knopf «Auswählen» über einer Liste
+const wahlKnopf=()=>isAdm()?`<div class="wtb">${wahlAn()?'<span class="muted">Tippe Einträge an, um sie zu wählen.</span>':`<button class="btn2" data-lwahl="1">☑ Auswählen zum Löschen</button>`}</div>`:'';
+// Tabellen-Zeile: im Auswahl-Modus Häkchen statt öffnen
+const wahlTr=(ref,normal,cls='')=>wahlAn()?`<tr class="click ${WAHL.sel.has(ref)?'wsel':''}" data-wsel="${ref}"><td class="wk"><input type="checkbox" ${WAHL.sel.has(ref)?'checked':''} tabindex="-1" aria-label="wählen"></td>`:`<tr class="click ${cls}" ${normal}>`;
+const wahlTh=()=>wahlAn()?'<th class="wk">✓</th>':'';
+// Leiste unten: Anzahl, alle wählen, löschen, fertig
+function wahlLeiste(refs){
+ if(!wahlAn())return '';
+ const n=[...WAHL.sel].filter(r=>refs.includes(r)).length,alle=refs.length&&n===refs.length;
+ return `<div class="wbar"><b>${n} ausgewählt</b><button class="btn2" data-walle="${alle?'0':'1'}">${alle?'Keine':'Alle '+refs.length}</button><button class="del" data-wdel ${n?'':'disabled'}>🗑 Löschen</button><button class="btn2" data-lwahl="0">Fertig</button></div>`;
+}
+let WREFS=[];// sichtbare Einträge der aktuellen Liste (für «Alle»)
 
 /* ===== Meldungen (in der App; Push und Mail folgen in Phase 2) ===== */
 let toastT;
@@ -1061,7 +1134,7 @@ nachOben.onclick=e=>{e.stopPropagation();window.scrollTo({top:0,behavior:'smooth
 document.body.append(nachOben);
 function nachObenPruefen(){const nav=document.querySelector('nav.bottom');const hatLeiste=!!nav&&nav.getClientRects().length>0&&getComputedStyle(nav).display!=='none';nachOben.classList.toggle('unten',!hatLeiste);nachOben.classList.toggle('zeigen',window.scrollY>300)}
 window.addEventListener('scroll',nachObenPruefen,{passive:true});window.addEventListener('resize',nachObenPruefen);
-function go(v,p={}){V={v,...p};render();window.scrollTo(0,0)}
+function go(v,p={}){if(WAHL.liste&&WAHL.liste!==v)WAHL={liste:null,sel:new Set()};V={v,...p};render();window.scrollTo(0,0)}
 const MAGNAV=[['mstart','layout-dashboard','Dashboard'],['mauftraege','clipboard-check','Aufträge'],['mausgabe','send','Ausgabe'],['mnachschub','package','Nachschub'],['msuche','search','Suche']];
 const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
 const ADMBOTTOM=[['adash','layout-dashboard','Dashboard'],['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['amehr','menu','Mehr']];
@@ -1385,8 +1458,11 @@ function vMOrt(){
 }
 function vMeld(){
  const r=isAdm()?'admin':'mag';const list=S.msgs.filter(m=>fuerMich(m,r));
- return shell('Meldungen','',isAdm()?'adash':'mstart',`<div class="list tight">${list.map(m=>`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
- ${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}
+ const wa=wahlAn();if(wa)WREFS=list.map(m=>'msg:'+m.id);
+ const gelesen=list.filter(m=>m.read);
+ return shell('Meldungen','',isAdm()?'adash':'mstart',`${list.length?wahlKnopf():''}<div class="list tight">${list.map(m=>wa?`<button class="it ${m.read?'read':''} ${WAHL.sel.has('msg:'+m.id)?'wsel':''}" data-wsel="msg:${m.id}"><span class="ic wk"><input type="checkbox" ${WAHL.sel.has('msg:'+m.id)?'checked':''} tabindex="-1" aria-label="wählen"></span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span></button>`
+  :`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
+ ${wa?wahlLeiste(WREFS):`${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}${isAdm()&&gelesen.length?`<button class="btn2 warn2" data-wgelesen>🗑 Gelesene löschen (${gelesen.length})</button>`:''}`}
  <div style="margin-top:18px"></div>${pushKarte()}
  <div class="card"><div class="nr">Angemeldet als</div><div class="ti">${esc(wer())} · ${isAdm()?'Admin':'Magazin'}</div>${echterAdm()&&S.als?'<button class="btn" data-als="">Zurück zur Admin-Ansicht</button>':pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`);
 }
@@ -1556,7 +1632,7 @@ function vAAuftraege(){
  const f=V.tab||'offen';
  const list=S.orders.filter(o=>f==='alle'||(f==='offen'?o.status!=='abgeschlossen':o.status==='abgeschlossen'));
  return shell('Aufträge','Bestellungen der Hauswarte',null,`<div class="tb"><span style="flex:1">${seg(f,[['offen','Offen'],['alle','Alle'],['fertig','Abgeschlossen']],'aauftraege')}</span><button class="btn sm" data-go="apdf">＋ PDF-Bestellung</button></div>
- <div class="scroll"><table><tr><th>Nr.</th><th>Termin</th><th>Besteller (HW)</th><th>Objekt</th><th>Gerichtet von</th><th>Pos.</th><th>Status</th></tr>${list.map(o=>`<tr class="click" data-go="aauftrag" data-id="${o.id}"><td>${esc(o.nr)}</td><td>${dch(o.termin)}</td><td>${esc(o.besteller)}</td><td>${esc(o.objekt)}</td><td>${esc(gerichtetVon(o))}</td><td>${o.pos.length}</td><td>${oChip(o)}</td></tr>`).join('')}</table></div>`);
+ ${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Termin</th><th>Besteller (HW)</th><th>Objekt</th><th>Gerichtet von</th><th>Pos.</th><th>Status</th></tr>${list.map(o=>`${wahlTr('order:'+o.id,`data-go="aauftrag" data-id="${o.id}"`)}<td>${esc(o.nr)}</td><td>${dch(o.termin)}</td><td>${esc(o.besteller)}</td><td>${esc(o.objekt)}</td><td>${esc(gerichtetVon(o))}</td><td>${o.pos.length}</td><td>${oChip(o)}</td></tr>`).join('')}</table></div>${list.length?'':'<p class="muted">Keine Aufträge.</p>'}${wahlLeiste(WREFS=list.map(o=>'order:'+o.id))}`);
 }
 // Wer hat den Auftrag gerichtet? (aus dem Verlauf)
 const gerichtetVon=o=>{const l=[...(o.log||[])].reverse().find(x=>/gerichtet/i.test(x.x));return l?l.w:'–'};
@@ -1578,12 +1654,12 @@ function vAAuftrag(){
  else if(['neu','nachrichten'].includes(o.status))rechts=`<div class="card"><div class="ti">Im Magazin</div><p>Der Magaziner ${o.status==='neu'?'richtet den Auftrag':'richtet die Nachlieferung'}.</p></div>`;
  else rechts=`<div class="card"><div class="ti">Abgeschlossen</div>${dateiKnoepfe('order:'+o.id)}</div>`;
  return shell('Auftrag '+o.nr,o.objekt,'aauftraege',`<div class="cols"><div class="card"><div class="nr">${esc(o.nr)} · ${esc(o.besteller)} · KS ${esc(o.ks)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${dwt(o.termin)}</div><div class="ti">${esc(o.objekt)} ${oChip(o)}</div>${pl}
- <h2>Verlauf</h2>${o.log.map(l=>`<div class="nr">${datZeit(l.t)} · ${esc(l.w)}: ${esc(l.x)}</div>`).join('')}</div><div>${rechts}<button class="btn2 warn2" data-odel="${o.id}" style="margin-top:12px">🗑 Auftrag löschen</button></div></div>`);
+ <h2>Verlauf</h2>${o.log.map(l=>`<div class="nr">${datZeit(l.t)} · ${esc(l.w)}: ${esc(l.x)}</div>`).join('')}</div><div>${rechts}<button class="btn2 warn2" data-del1="order:${o.id}" style="margin-top:12px">🗑 Auftrag löschen</button></div></div>`);
 }
 const dateiKnoepfe=ref=>`<div><button class="att" data-file="pdf" data-ref="${ref}">📄 PDF</button><button class="att" data-file="xlsx" data-ref="${ref}">📊 Excel</button><button class="att" data-file="csv" data-ref="${ref}">⬇ CSV</button></div>`;
 function vANb(){
  const [list,bar]=histFilter(S.nbs,'gesendet',false);
- return shell('Nachschub','Verlauf aller Nachbestellungen',null,`${bar}<div class="scroll"><table><tr><th>Nr.</th><th>Gesendet</th><th>Erfasst von</th><th>Artikel</th><th>Liefertermin</th><th>Status</th></tr>${list.map(n=>`<tr class="click ${n.status==='gesendet'?'sel':''}" data-go="anbdet" data-id="${n.id}"><td>${esc(n.nr)}</td><td>${datZeit(n.gesendet)}</td><td>${vonText(n)}</td><td>${n.pos.length}</td><td>${n.liefertermin?dch(n.liefertermin):'–'}</td><td>${nChip(n)}</td></tr>`).join('')}</table></div>`);
+ return shell('Nachschub','Verlauf aller Nachbestellungen',null,`${bar}${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Gesendet</th><th>Erfasst von</th><th>Artikel</th><th>Liefertermin</th><th>Status</th></tr>${list.map(n=>`${wahlTr('nb:'+n.id,`data-go="anbdet" data-id="${n.id}"`,n.status==='gesendet'?'sel':'')}<td>${esc(n.nr)}</td><td>${datZeit(n.gesendet)}</td><td>${vonText(n)}</td><td>${n.pos.length}</td><td>${n.liefertermin?dch(n.liefertermin):'–'}</td><td>${nChip(n)}</td></tr>`).join('')}</table></div>${S.nbs.length?'':'<p class="muted">Noch kein Nachschub.</p>'}${wahlLeiste(WREFS=list.map(n=>'nb:'+n.id))}`);
 }
 function vANbDet(){
  const n=S.nbs.find(x=>x.id===V.id);if(!n)return vANb();
@@ -1592,17 +1668,17 @@ function vANbDet(){
  const form=n.status==='gesendet'?`<div class="card"><div class="ti">Bestellt melden</div><label class="f"><span>Voraussichtlicher Liefertermin</span><input type="date" id="nblt" value="${isoLokal(plusTage(5))}"></label>
  <label class="f"><span>Bestellbestätigung (Datei anhängen)</span><input type="file" id="nbbest"></label><label class="f"><span>Nachricht an Magaziner</span><textarea id="nbmsg" rows="2">Ist bestellt.</textarea></label>${empfWahl(S.users.find(u=>u.rolle==='mag'&&u.name===n.von)?.id||'')}<button class="btn" data-nbbestellt="${n.id}">An Magaziner senden</button></div>`
  :`<div class="card"><div class="ti">${NSTAT[n.status][0]}</div><p>${n.liefertermin?'Liefertermin '+dwt(n.liefertermin):''}${n.bestaetigung?`<br><button class="linkbtn" data-bestdl="${n.id}">📎 ${esc(n.bestaetigung)}</button>`:''}</p>${n.status==='erhalten'?`<button class="btn" data-nbab="${n.id}">Abschliessen</button>`:''}</div>`;
- return shell('Nachschub '+n.nr,'','anb',`<div class="cols"><div class="card"><div class="nr">erfasst von ${vonText(n)} · ${datZeit(n.gesendet)}${n.bem?' · «'+esc(n.bem)+'»':''}</div><div class="ti">Nachschub · ${n.pos.length} Artikel ${nChip(n)}</div>${tab}<p class="muted">Nach Lieferant geordnet.</p>${dateiKnoepfe('nb:'+n.id)}</div>${form}</div>`);
+ return shell('Nachschub '+n.nr,'','anb',`<div class="cols"><div class="card"><div class="nr">erfasst von ${vonText(n)} · ${datZeit(n.gesendet)}${n.bem?' · «'+esc(n.bem)+'»':''}</div><div class="ti">Nachschub · ${n.pos.length} Artikel ${nChip(n)}</div>${tab}<p class="muted">Nach Lieferant geordnet.</p>${dateiKnoepfe('nb:'+n.id)}</div><div>${form}<button class="btn2 warn2" data-del1="nb:${n.id}" style="margin-top:12px">🗑 Nachschub löschen</button></div></div>`);
 }
 function vAAus(){
  const [list,bar]=histFilter(S.ausg,'t',true);
- return shell('Ausgaben','Verlauf aller Materialausgaben',null,`${bar}<div class="scroll"><table><tr><th>Nr.</th><th>Datum</th><th>Erfasst von</th><th>Hauswart</th><th>Objekt</th><th>KS</th><th>Pos.</th><th>Access</th></tr>${list.map(a=>`<tr class="click ${a.inAccess?'':'sel'}" data-go="aausdet" data-id="${a.id}"><td>${esc(a.nr)}</td><td>${datZeit(a.t)}</td><td>${vonText(a)}</td><td>${esc(a.hw)}</td><td>${esc(a.objekt)}</td><td>${esc(a.ks)}</td><td>${a.pos.length}</td><td>${a.inAccess?'✓':'☐'}</td></tr>`).join('')}</table></div>${S.ausg.length?'':'<p class="muted">Noch keine Ausgaben.</p>'}`);
+ return shell('Ausgaben','Verlauf aller Materialausgaben',null,`${bar}${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Datum</th><th>Erfasst von</th><th>Hauswart</th><th>Objekt</th><th>KS</th><th>Pos.</th><th>Access</th></tr>${list.map(a=>`${wahlTr('aus:'+a.id,`data-go="aausdet" data-id="${a.id}"`,a.inAccess?'':'sel')}<td>${esc(a.nr)}</td><td>${datZeit(a.t)}</td><td>${vonText(a)}</td><td>${esc(a.hw)}</td><td>${esc(a.objekt)}</td><td>${esc(a.ks)}</td><td>${a.pos.length}</td><td>${a.inAccess?'✓':'☐'}</td></tr>`).join('')}</table></div>${S.ausg.length?'':'<p class="muted">Noch keine Ausgaben.</p>'}${wahlLeiste(WREFS=list.map(a=>'aus:'+a.id))}`);
 }
 function vAAusDet(){
  const a=S.ausg.find(x=>x.id===V.id);if(!a)return vAAus();
  return shell('Ausgabe '+a.nr,'','aaus',`<div class="cols"><div class="card"><div class="nr">${esc(a.nr)} · ${dwt(a.t)} ${zeit(a.t)} · erfasst von ${vonText(a)}</div><div class="ti">${esc(a.objekt)}</div><div class="nr">${esc(a.hw)} · KS ${esc(a.ks)}${a.bem?' · «'+esc(a.bem)+'»':''}</div>
  ${a.pos.map(p=>{const x=artX(p.artnr);return `<div class="pl"><span class="q">${p.vpe} VPE</span><span class="n">${esc(x.name)}<small>${x.nr}</small></span></div>`}).join('')}</div>
- <div class="card"><div class="ti">Access</div>${dateiKnoepfe('aus:'+a.id)}${a.inAccess?'<div class="hint" style="margin-top:10px">In Access übernommen.</div>':`<button class="btn" data-ausacc="${a.id}">In Access übernommen</button>`}</div></div>`);
+ <div><div class="card"><div class="ti">Access</div>${dateiKnoepfe('aus:'+a.id)}${a.inAccess?'<div class="hint" style="margin-top:10px">In Access übernommen.</div>':`<button class="btn" data-ausacc="${a.id}">In Access übernommen</button>`}</div><button class="btn2 warn2" data-del1="aus:${a.id}" style="margin-top:12px">🗑 Ausgabe löschen</button></div></div>`);
 }
 
 /* ===== Admin: Stammdaten ===== */
@@ -2043,7 +2119,7 @@ function mLoeschen(){const m=V.m,e=mDatensatz(m);if(!e)return;
 // Ausgabe: Hauswart und Objekt übernehmen
 function hwWahl(h,obj){const o=S.objekte.find(x=>x.name===obj);S.ausKopf={hw:h.name,objekt:obj,ks:o?.ks||''};S.hwRecent=[h.name,...(S.hwRecent||[]).filter(n=>n!==h.name)].slice(0,3);hwQ='';listQ='';listGrp='';save();go('mausgabe',{step:2})}
 document.addEventListener('click',async e=>{
- const b=e.target.closest('button,[data-go],tr[data-go],tr[data-m]');if(!b||b.closest('.modal:not(.maske)')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
+ const b=e.target.closest('button,[data-go],tr[data-go],tr[data-m],tr[data-wsel]');if(!b||b.closest('.modal:not(.maske)')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
  if(d.x!==undefined){if(b.closest('.maske')){delete V.m;MBILD=null;render()}else b.closest('.modal')?.remove();return}
  // Scannen, Strichcodes, Drucken, Schalter
  if(d.scan){scanStart(d.scan);return}
@@ -2198,12 +2274,15 @@ document.addEventListener('click',async e=>{
   if(!Object.keys(neu).length){toast('Mindestens ein Raum nötig');return}S.lagerorte=neu;save();toast('Lagerorte gespeichert');render();return}
  if(d.copy){const el=document.getElementById(d.copy);try{await navigator.clipboard.writeText(el.value);toast('Kopiert')}catch(x){el.select();toast('Markiert, bitte kopieren')}return}
  if(d.markacc!==undefined){ESEL.forEach(r=>{const [t,id]=r.split(':');if(t==='order'){const o=S.orders.find(x=>x.id===id);o.status='abgeschlossen';o.inAccess=true}if(t==='aus')S.ausg.find(x=>x.id===id).inAccess=true;if(t==='nb')S.nbs.find(x=>x.id===id).status='abgeschlossen'});toast(ESEL.size+' als «in Access» markiert');ESEL.clear();save();render();return}
- // Auftrag löschen (nur Admin): verschwindet auf allen Geräten, Meldungen dazu auch
- if(d.odel&&echterAdm()){const o=S.orders.find(x=>x.id===d.odel);if(!o)return;
-  if(!confirm('Auftrag '+o.nr+' ('+o.objekt+') wirklich löschen? Das kann nicht rückgängig gemacht werden.'))return;
-  S.orders=S.orders.filter(x=>x.id!==o.id);S.msgs=S.msgs.filter(m=>m.ref!=='order:'+o.id&&m.ref!==o.id);save();go('aauftraege');toast('Auftrag '+o.nr+' gelöscht');return}
+ // Löschen (nur Admin): einzeln von der Detail-Seite, mehrere über «Auswählen»
+ if(d.del1&&isAdm()){const zur={order:'aauftraege',aus:'aaus',nb:'anb'}[d.del1.split(':')[0]];loeschFragen([d.del1],()=>go(zur));return}
+ if(d.lwahl!==undefined&&isAdm()){WAHL={liste:d.lwahl==='1'?V.v:null,sel:new Set()};render();return}
+ if(d.wsel&&wahlAn()){WAHL.sel.has(d.wsel)?WAHL.sel.delete(d.wsel):WAHL.sel.add(d.wsel);render();return}
+ if(d.walle!==undefined&&wahlAn()){WREFS.forEach(r=>d.walle==='1'?WAHL.sel.add(r):WAHL.sel.delete(r));render();return}
+ if(d.wdel!==undefined&&wahlAn()){loeschFragen([...WAHL.sel].filter(r=>WREFS.includes(r)),()=>{WAHL={liste:null,sel:new Set()};render()});return}
+ if(d.wgelesen!==undefined&&isAdm()){loeschFragen(S.msgs.filter(m=>fuerMich(m,'admin')&&m.read).map(m=>'msg:'+m.id),()=>render());return}
  if(d.ansicht){S.ansicht=d.ansicht;save();render();return}
- if(d.als!==undefined&&echterAdm()){S.als=d.als||null;V={v:S.als?'mstart':'aeingang'};save();render();scrollTo(0,0);toast(S.als?'Magaziner-Ansicht als '+wer():'Admin-Ansicht');return}
+ if(d.als!==undefined&&echterAdm()){S.als=d.als||null;V={v:S.als?'mstart':'adash'};save();render();scrollTo(0,0);toast(S.als?'Magaziner-Ansicht als '+wer():'Admin-Ansicht');return}
  if(d.einst){S.einst[d.einst]=!S.einst[d.einst];save();render();return}
  if(d.file){datei(d.file,d.ref==='alle:0'&&ESEL.size?'auswahl:0':d.ref);return}
 });
