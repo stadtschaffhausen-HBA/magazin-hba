@@ -284,6 +284,13 @@ label.f input[readonly]{color:var(--g)}
 .add{width:42px;height:38px;border-radius:9px;border:0;background:var(--y);font-size:22px;font-weight:bold;flex:none}
 .z{width:36px;height:36px;border-radius:9px;border:1.5px dashed #AAA;background:#fff;font-size:18px;color:#555}
 .two2{display:flex;gap:16px}
+/* Ausgabe: Einheit wählen (Stk. / VPE / Palette) */
+.ewahl{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.eseg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.eseg button{border:0;border-right:1px solid var(--line);background:#fff;padding:5px 9px;font-size:12px;min-height:30px}
+.eseg button:last-child{border-right:0}
+.eseg button.a{background:var(--k);color:#fff;font-weight:bold}
+.eseg button:disabled{color:#bbb;background:#F6F6F6}
 .mini{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:bold;color:var(--g);letter-spacing:.05em}
 .step3{display:flex;gap:4px;margin-bottom:12px}
 .step3 div{flex:1;text-align:center;padding:7px 2px;border-radius:8px;background:#E4E4E4;color:var(--g);font-size:12.5px;font-weight:bold;white-space:nowrap}
@@ -1171,12 +1178,12 @@ function tabelleFuer(ref){
  const [typ,id]=ref.split(':');
  if(typ==='order'){const o=S.orders.find(x=>x.id===id);return {titel:'Auftrag '+o.nr,kopf:[['Bestell-Nr.',o.nr],['Objekt',o.objekt],['Besteller',o.besteller],['Kostenstelle',o.ks],['Bezugsart',o.bezug+' · '+dwt(o.termin)],['Status',OSTAT[o.status][0]]],cols:['Pos.','Art.-Nr.','Bezeichnung','Bestellt','Gerichtet','Einheit','Fehlt / Grund'],rows:o.pos.map((p,i)=>[i+1,p.artnr||'–',p.name,p.menge,p.ger??'',p.einheit,p.ger!==null&&p.ger<p.menge?(p.menge-p.ger)+' · '+p.grund:'']),datei:o.nr}}
  if(typ==='nb'){const n=S.nbs.find(x=>x.id===id);return {titel:'Nachbestellung '+n.nr,kopf:[['Nr.',n.nr],['Gesendet',dwt(n.gesendet)],['Erfasst von',vonPlain(n)],['Bemerkung',n.bem||'–'],['Liefertermin',n.liefertermin?dwt(n.liefertermin):'–']],cols:['Art.-Nr.','Bezeichnung','VPE','Palette','Lieferant'],rows:n.pos.map(p=>{const a=artX(p.artnr);return [a.nr,a.name,p.vpe,p.pal,a.lieferant]}),datei:n.nr}}
- if(typ==='aus'){const a=S.ausg.find(x=>x.id===id);return {titel:'Ausgabe '+a.nr,kopf:[['Nr.',a.nr],['Datum',dwt(a.t)],['Hauswart',a.hw],['Objekt',a.objekt],['Kostenstelle',a.ks],['Erfasst von',vonPlain(a)]],cols:['Art.-Nr.','Bezeichnung','VPE','Palette'],rows:a.pos.map(p=>{const x=artX(p.artnr);return [x.nr,x.name,p.vpe,p.pal]}),datei:a.nr}}
+ if(typ==='aus'){const a=S.ausg.find(x=>x.id===id);return {titel:'Ausgabe '+a.nr,kopf:[['Nr.',a.nr],['Datum',dwt(a.t)],['Hauswart',a.hw],['Objekt',a.objekt],['Kostenstelle',a.ks],['Erfasst von',vonPlain(a)]],cols:['Art.-Nr.','Bezeichnung','Menge','Einheit'],rows:a.pos.map(p=>{const x=artX(p.artnr),g=ausMg(p);return [x.nr,x.name,g.m,g.e]}),datei:a.nr}}
  if(typ==='vorlagen'){const w=x=>x.neu||x.geaendert,st=x=>x.neu?'neu':'geändert',akt=x=>x.inaktiv||x.aktiv===false?'nein':'ja';
   const L=id==='hw'?S.hw.filter(w).map(x=>[x.name,x.funktion||'',hwObj(x).join(', '),x.objekt||'',akt(x),st(x)]):id==='obj'?S.objekte.filter(w).map(x=>[x.name,x.kurz||'',x.nr??'',x.ks,x.direkt?'ja':'nein',akt(x),st(x)]):S.ks.filter(w).map(x=>[x.nr,x.name,x.gueltigBis||'',akt(x),st(x)]);
   return {titel:'Neue und geänderte Vorlagen',kopf:[],cols:id==='hw'?['Name','Funktion','Objekte','Standard','Aktiv','Status']:id==='obj'?['Name','Kurz','Nr','KS','OhneHW','Aktiv','Status']:['Nr','Bezeichnung','GueltigBis','Aktiv','Status'],rows:L,datei:'Vorlagen_'+id}}
  if(typ==='artikel')return {titel:'Artikel',kopf:[],cols:['ArtikelNr','Bezeichnung','Gruppe','Lieferant','Raum','Regal','Fach','ImShop'],rows:S.articles.map(a=>[a.nr,a.name,a.gruppe,a.lieferant,...[0,1,2].map(i=>ortTeile(a.ort)[i]||''),a.shop?1:0]),datei:'Artikel_Lagerorte'};
- const rows=[],nur=r=>typ!=='auswahl'||ESEL.has(r);S.orders.filter(o=>nur('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit,o.besteller||'',gerichtetVon(o)])));S.ausg.filter(a=>nur('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,artX(p.artnr).name,p.vpe,'VPE',a.hw||'',vonPlain(a)])));
+ const rows=[],nur=r=>typ!=='auswahl'||ESEL.has(r);S.orders.filter(o=>nur('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit,o.besteller||'',gerichtetVon(o)])));S.ausg.filter(a=>nur('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,artX(p.artnr).name,ausMg(p).m,ausMg(p).e,a.hw||'',vonPlain(a)])));
  return {titel:'Export',kopf:[],cols:['Nr','Art','Datum','Objekt','KS','ArtikelNr','Bezeichnung','Menge','Einheit','Hauswart','ErfasstVon'],rows,datei:'Export_Magazin'};
 }
 const csv=t=>[t.cols,...t.rows].map(r=>r.map(c=>{c=String(c??'');return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\r\n');
@@ -1481,7 +1488,7 @@ function seite(key,L,sig){const p=PG[key]=PG[key]&&PG[key].sig===sig?PG[key]:{n:
  const von=(p.n-1)*PRO_SEITE;
  const nav=max<2?'':`<div class="pager"><button data-pg="${key}" data-pn="${p.n-1}" ${p.n<2?'disabled':''} aria-label="Vorherige Seite">‹ Zurück</button><span>Seite <b>${p.n}</b> von ${max} · ${von+1}–${Math.min(von+PRO_SEITE,L.length)} von ${L.length}</span><button data-pg="${key}" data-pn="${p.n+1}" ${p.n>=max?'disabled':''} aria-label="Nächste Seite">Weiter ›</button></div>`;
  return {teil:L.slice(von,von+PRO_SEITE),nav}}
-function haeufig(){const z={};S.ausg.forEach(a=>a.pos.forEach(p=>z[p.artnr]=(z[p.artnr]||0)+p.vpe));S.orders.forEach(o=>o.pos.forEach(p=>{if(p.artnr)z[p.artnr]=(z[p.artnr]||0)+p.menge}));return Object.keys(z).sort((a,b)=>z[b]-z[a]).map(Number)}
+function haeufig(){const z={};S.ausg.forEach(a=>a.pos.forEach(p=>z[p.artnr]=(z[p.artnr]||0)+ausMg(p).m));S.orders.forEach(o=>o.pos.forEach(p=>{if(p.artnr)z[p.artnr]=(z[p.artnr]||0)+p.menge}));return Object.keys(z).sort((a,b)=>z[b]-z[a]).map(Number)}
 /* Materialliste für Ausgabe und Nachschub:
    ⭐ Favoriten (vom Team festgelegt, gemeinsam gespeichert), 🔁 Oft bezogen (automatisch aus Ausgaben/Bestellungen bzw. Nachschub),
    Alle nach Kategorien geordnet, oder eine einzelne Kategorie. 100 pro Seite. */
@@ -1508,10 +1515,10 @@ function artListe(mode){
  else if(g==='Gesamt'&&ein('alleArtikel'))L=S.articles.filter(a=>a.aktiv!==false).sort(katSort);
  else if(g==='Oft'){L=oft;kat=false}
  else L=shop.filter(a=>g==='Alle'||a.gruppe===g).sort(katSort);
- const cart=S.cart[mode];const c=nr=>cart.find(x=>x.artnr==nr);const P=seite('liste'+mode,L,q+'|'+g);
+ const cart=mode==='aus'?ausKorb():S.cart[mode];const c=nr=>cart.find(x=>x.artnr==nr);const P=seite('liste'+mode,L,q+'|'+g);
  const st=(nr,f,v)=>v?`<span class="stp"><button data-qty="${nr}" data-f="${f}" data-d="-1" data-mode="${mode}" aria-label="weniger">−</button><b>${v}</b><button data-qty="${nr}" data-f="${f}" data-d="1" data-mode="${mode}" aria-label="mehr">+</button></span>`:`<button class="${mode==='aus'?'add':'z'}" data-qty="${nr}" data-f="${f}" data-d="1" data-mode="${mode}" aria-label="hinzufügen">+</button>`;
- const zeile=a=>{const e=c(a.nr);return `<div class="al ${mode==='nb'?'wrap2':''}">${sternKnopf(a)}<span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${mode==='nb'?'VPE = '+esc(a.vpe.replace(/^(Pack|Karton|Rolle|Box|Sack) à /,'')) +(a.palVpe?' · Pal. '+a.palVpe+' VPE':''):esc(a.vpe)}${!a.shop?' · <span class="tag">nicht im Sortiment</span>':''}${z[a.nr]?` · <span class="oft">${z[a.nr]}× bezogen</span>`:''}</small></span>
-  ${mode==='aus'?st(a.nr,'vpe',e?.vpe||0):`<span class="two2"><span class="mini">VPE ${st(a.nr,'vpe',e?.vpe||0)}</span>${a.palVpe?`<span class="mini">PALETTE ${st(a.nr,'pal',e?.pal||0)}</span>`:''}</span>`}</div>`};
+ const zeile=a=>{const e=c(a.nr);return `<div class="al ${mode==='nb'?'wrap2':''}">${sternKnopf(a)}<span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${mode==='nb'?'VPE = '+esc(a.vpe.replace(/^(Pack|Karton|Rolle|Box|Sack) à /,'')) +(a.palVpe?' · Pal. '+a.palVpe+' VPE':''):esc(a.vpe)+(a.palVpe?' · '+esc(a.palText||('Palette à '+a.palVpe+' VPE')):'')}${!a.shop?' · <span class="tag">nicht im Sortiment</span>':''}${z[a.nr]?` · <span class="oft">${z[a.nr]}× bezogen</span>`:''}</small></span>
+  ${mode==='aus'?`<span class="ewahl">${einhSeg(a,e?e.einh:(EWAHL[a.nr]||stdEinh(a)),'data-einh')}${st(a.nr,'menge',e?.menge||0)}</span>`:`<span class="two2"><span class="mini">VPE ${st(a.nr,'vpe',e?.vpe||0)}</span>${a.palVpe?`<span class="mini">PALETTE ${st(a.nr,'pal',e?.pal||0)}</span>`:''}</span>`}</div>`};
  const leer=g==='Favoriten'?'Noch keine Favoriten. Tippe bei einem Artikel auf ☆, um ihn zu merken.':g==='Oft'?'Noch keine Bezüge. Die App lernt mit jeder Ausgabe und Bestellung mit.':'Nichts gefunden.';
  const chip=(k,t)=>`<button data-grp="${esc(k)}" class="${!q&&k===g?'a':''}">${t}</button>`;
  return `<div class="search"><span>🔍</span><input id="listq" placeholder="${ein('scan')?'Name oder Nummer …':'Artikel, Nummer oder Kategorie …'}" value="${esc(listQ)}" aria-label="Suchen">${ein('scan')?`<button class="scanbtn" data-scan="${mode}" aria-label="Mit Kamera scannen">📷 Scannen</button>`:''}</div>
@@ -1520,7 +1527,22 @@ function artListe(mode){
  ${g==='Oft'&&!q&&oft.length?'<p class="muted" style="margin:0 0 8px">Automatisch erkannt: die meistbezogenen Artikel, oben die häufigsten.</p>':''}
  ${P.nav}<div class="list tight">${(kat?zeilenMitKat(P.teil,zeile,L):P.teil.map(zeile).join(''))||`<p class="muted" style="padding:12px 0">${leer}</p>`}</div>${P.nav}`;
 }
-const summe=mode=>{const c=S.cart[mode];return {n:c.length,vpe:c.reduce((s,x)=>s+(x.vpe||0),0),pal:c.reduce((s,x)=>s+(x.pal||0),0)}};
+const summe=mode=>{const c=mode==='aus'?ausKorb():S.cart[mode];return {n:c.length,vpe:c.reduce((s,x)=>s+(x.vpe||0),0),pal:c.reduce((s,x)=>s+(x.pal||0),0)}};
+/* Ausgabe: Einheit pro Position (wie in Access: Stk., VPE oder Palette).
+   Vorgewählt ist die Standard-Einheit aus Access. «Palette» nur, wenn ein Paletten-Text hinterlegt ist.
+   Alte Ausgaben (nur «vpe») gelten als VPE. */
+const EINHEITEN=['Stk.','VPE','Palette'];
+const stdEinh=a=>a&&a.einheit==='VPE'?'VPE':'Stk.';
+const einhOk=(a,e)=>e!=='Palette'||!!(a&&a.palVpe);
+const ausMg=p=>p.einh?{m:p.menge||0,e:p.einh}:{m:(p.vpe||0),e:'VPE'};
+const mgTxt=p=>{const x=ausMg(p);return x.m+' '+x.e};
+// Warenkorb der Ausgabe auf das neue Format bringen (alte Positionen: vpe → menge + VPE)
+function ausKorb(){S.cart.aus.forEach(x=>{if(!x.einh){x.menge=x.vpe||0;x.einh='VPE';delete x.vpe;delete x.pal}});return S.cart.aus}
+// Kurztext für die Leiste unten: «4 Stk. · 2 VPE · 1 Pal.»
+function ausSummeTxt(){const z={};ausKorb().forEach(x=>z[x.einh]=(z[x.einh]||0)+(x.menge||0));return EINHEITEN.filter(e=>z[e]).map(e=>z[e]+' '+(e==='Palette'?'Pal.':e)).join(' · ')}
+// Gewählte Einheit für Artikel, die noch nicht im Warenkorb sind
+const EWAHL={};
+function einhSeg(a,akt,attr){return `<span class="eseg" role="group" aria-label="Einheit">${EINHEITEN.map(e=>`<button ${attr}="${e}" data-enr="${a.nr}" class="${e===akt?'a':''}" ${einhOk(a,e)?'':'disabled title="Kein Paletten-Text in Access"'} aria-pressed="${e===akt}">${e}</button>`).join('')}</span>`}
 
 /* ===== Magaziner: Ausgabe (3 Schritte) ===== */
 let hwQ='';
@@ -1539,9 +1561,9 @@ function vMAusgabe(){
  const kopf=`<div class="kopf"><span class="em av">${k.hw?k.hw.split(' ').map(w=>w[0]).join('').slice(0,2):'🏫'}</span><span class="tx"><b>${esc(k.hw||'Ohne Hauswart')}</b><br>${esc(k.objekt)} · KS ${esc(k.ks)}</span><button class="att" data-kopfedit>Ändern</button></div>
  ${V.kedit?`<div class="card"><label class="f"><span>Objekt</span><select id="kobj">${S.objekte.filter(o=>!o.inaktiv||o.name===k.objekt).sort((a,b)=>hwObj(S.hw.find(h=>h.name===k.hw)).includes(b.name)-hwObj(S.hw.find(h=>h.name===k.hw)).includes(a.name)).map(o=>`<option ${o.name===k.objekt?'selected':''}>${esc(o.name)}</option>`).join('')}</select></label><label class="f"><span>Kostenstelle</span><select id="kks">${S.ks.filter(x=>x.aktiv!==false||x.nr===k.ks).map(x=>`<option value="${x.nr}" ${x.nr===k.ks?'selected':''}>${x.nr} · ${esc(x.name)}</option>`).join('')}</select></label><div class="row"><button class="btn2" data-hwneu>Anderer Hauswart</button><button class="btn2" data-kopfok>Fertig</button></div></div>`:''}`;
  if(step===2)return shell('Materialausgabe','Schritt 2 von 3 · Material wählen',null,`${stp}${kopf}${artListe('aus')}`,
-  sm.n?`<button class="cartbar" data-go="mausgabe" data-step="3"><span>📤 ${sm.n} Artikel · ${sm.vpe} VPE</span><span>Weiter zum Senden ›</span></button>`:'');
+  sm.n?`<button class="cartbar" data-go="mausgabe" data-step="3"><span>📤 ${sm.n} Artikel · ${ausSummeTxt()}</span><span>Weiter zum Senden ›</span></button>`:'');
  return shell('Materialausgabe','Schritt 3 von 3 · Kontrollieren und senden',null,`${stp}${kopf}
- <div class="list tight">${S.cart.aus.map((c,i)=>{const a=artX(c.artnr);return `<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><b style="white-space:nowrap">${c.vpe} VPE</b><button class="att" data-del="${i}" data-mode="aus" aria-label="Entfernen">✕</button></div>`}).join('')}</div>
+ <div class="list tight">${ausKorb().map((c,i)=>{const a=artX(c.artnr);return `<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.vpe)}</small></span><b style="white-space:nowrap">${mgTxt(c)}</b><button class="att" data-del="${i}" data-mode="aus" aria-label="Entfernen">✕</button></div>`}).join('')}</div>
  <label class="f"><span>Bemerkung (optional)</span><input id="ausbem" value="${esc(S.ausBem||'')}"></label>
  <button class="btn" data-sendaus ${sm.n?'':'disabled'}>Ausgabe senden</button><p class="muted" style="text-align:center">Gilt als ausgegeben. Geht an den Admin mit 📄 PDF · 📊 Excel · ⬇ CSV.</p><button class="btn2" data-go="mausgabe" data-step="2">‹ Zurück zum Material</button>`);
 }
@@ -1847,7 +1869,7 @@ function vAAus(){
 function vAAusDet(){
  const a=S.ausg.find(x=>x.id===V.id);if(!a)return vAAus();
  return shell('Ausgabe '+a.nr,'','aaus',`<div class="cols"><div class="card"><div class="nr">${esc(a.nr)} · ${dwt(a.t)} ${zeit(a.t)} · erfasst von ${vonText(a)}</div><div class="ti">${esc(a.objekt)}</div><div class="nr">${esc(a.hw)} · KS ${esc(a.ks)}${a.bem?' · «'+esc(a.bem)+'»':''}</div>
- ${a.pos.map(p=>{const x=artX(p.artnr);return `<div class="pl"><span class="q">${p.vpe} VPE</span><span class="n">${esc(x.name)}<small>${x.nr}</small></span></div>`}).join('')}</div>
+ ${a.pos.map(p=>{const x=artX(p.artnr);return `<div class="pl"><span class="q">${esc(mgTxt(p))}</span><span class="n">${esc(x.name)}<small>${x.nr}</small></span></div>`}).join('')}</div>
  <div><div class="card"><div class="ti">Access</div>${dateiKnoepfe('aus:'+a.id)}${a.inAccess?'<div class="hint" style="margin-top:10px">In Access übernommen.</div>':`<button class="btn" data-ausacc="${a.id}">In Access übernommen</button>`}</div><button class="btn2 warn2" data-del1="aus:${a.id}" style="margin-top:12px">🗑 Ausgabe löschen</button></div></div>`);
 }
 
@@ -2062,14 +2084,15 @@ function strichcodeZuordnen(a,code){if(!a)return;
  a.ean=[...eanListe(a).filter(e=>e.c!==code),{c:code,von:wer(),t:Date.now()}];save();toast('✓ Strichcode gehört jetzt zu «'+a.name+'»')}
 // Blatt nach einem Treffer: Artikel, Lagerort, Menge wählen, in den Warenkorb
 function trefferBlatt(a,ctx){
- let ziel=ctx==='aus'||ctx==='nb'?ctx:null,v=1,pal=0;const t=ortTeile(a.ort);
+ let ziel=ctx==='aus'||ctx==='nb'?ctx:null,v=1,pal=0,einh=stdEinh(a);const t=ortTeile(a.ort);
  const m=document.createElement('div');m.className='modal';
  const lesen=()=>{const i=m.querySelector('#sq'),p=m.querySelector('#sp');if(i)v=Math.max(0,parseInt(i.value)||0);if(p)pal=Math.max(0,parseInt(p.value)||0)};
  const draw=()=>{const k=ziel&&S.cart[ziel].find(x=>x.artnr==a.nr);
   m.innerHTML=`<div role="dialog" aria-label="Artikel gefunden"><div class="tbk"><span class="em gr">${artBild(a)}</span><span><div class="ti" style="margin:0">${esc(a.name)}</div><div class="nr">Nr. ${a.nr} · ${esc(a.vpe)}${a.shop?'':' · <span class="tag">nicht im Sortiment</span>'}</div><div class="ok">✓ gefunden</div></span></div>
   <div class="big3" style="margin-top:10px"><div>Raum<b>${esc(t[0]||'–')}</b></div><div>Regal<b>${esc(t[1]||'–')}</b></div><div>Fach<b>${esc(t[2]||'–')}</b></div></div>
-  ${ziel?`<h2 style="margin:8px 0 6px">Wie viel ${ziel==='aus'?'ausgeben':'bestellen'}?${k?` <small class="muted">schon im Warenkorb: ${k.vpe} VPE${k.pal?' + '+k.pal+' Pal.':''}</small>`:''}</h2>
-  <div class="card qty"><button data-d="-1" aria-label="weniger">−</button><span class="qv"><input id="sq" type="number" inputmode="numeric" min="0" value="${v}" aria-label="Anzahl VPE"><small>VPE</small></span><button data-d="1" aria-label="mehr">+</button></div>
+  ${ziel?`<h2 style="margin:8px 0 6px">Wie viel ${ziel==='aus'?'ausgeben':'bestellen'}?${k?` <small class="muted">schon im Warenkorb: ${ziel==='aus'?mgTxt(k):k.vpe+' VPE'+(k.pal?' + '+k.pal+' Pal.':'')}</small>`:''}</h2>
+  ${ziel==='aus'?`<div style="display:flex;justify-content:center;margin-bottom:8px">${einhSeg(a,einh,'data-se')}</div>`:''}
+  <div class="card qty"><button data-d="-1" aria-label="weniger">−</button><span class="qv"><input id="sq" type="number" inputmode="numeric" min="0" value="${v}" aria-label="Anzahl ${ziel==='aus'?einh:'VPE'}"><small>${ziel==='aus'?einh:'VPE'}</small></span><button data-d="1" aria-label="mehr">+</button></div>
   ${ziel==='nb'&&a.palVpe?`<div class="card qty"><button data-p="-1" aria-label="weniger Paletten">−</button><span class="qv"><input id="sp" type="number" inputmode="numeric" min="0" value="${pal}" aria-label="Anzahl Paletten"><small>Palette à ${a.palVpe} VPE</small></span><button data-p="1" aria-label="mehr Paletten">+</button></div>`:''}
   <button class="btn" data-rein="weiter">📷 Übernehmen und weiter scannen</button>
   <button class="btn2" data-rein="fertig">✓ Übernehmen und ${ziel==='aus'?'zur Ausgabe':'zum Warenkorb'}</button>`
@@ -2082,12 +2105,14 @@ function trefferBlatt(a,ctx){
   if(d.x!==undefined){m.remove();return}
   if(d.d){v=Math.max(0,v+ +d.d);draw();return}
   if(d.p){pal=Math.max(0,pal+ +d.p);draw();return}
+  if(d.se){einh=d.se;draw();return}
   if(d.nach){ziel=d.nach;draw();return}
   if(d.weiter!==undefined){m.remove();scanStart(ctx);return}
   if(d.ansehen!==undefined){m.remove();if(isAdm()){AF.q=String(a.nr);go('aartikel')}else go('martikel',{nr:a.nr});return}
   if(d.rein){if(!v&&!pal){toast('Bitte eine Menge wählen');return}
-   const c=S.cart[ziel];let x=c.find(y=>y.artnr==a.nr);if(!x){x={artnr:a.nr,vpe:0,pal:0};c.push(x)}x.vpe=(x.vpe||0)+v;x.pal=(x.pal||0)+pal;save();
-   toast('✓ '+(v?v+' VPE':'')+(v&&pal?' + ':'')+(pal?pal+' Pal.':'')+' · '+a.name+(ziel==='aus'&&!S.ausKopf?' · jetzt Bezüger wählen':''));m.remove();
+   if(ziel==='aus'){if(!v){toast('Bitte eine Menge wählen');return}const c=ausKorb();let x=c.find(y=>y.artnr==a.nr&&y.einh===einh);if(!x){x={artnr:a.nr,menge:0,einh};c.push(x)}x.menge+=v;save()}
+   else{const c=S.cart[ziel];let x=c.find(y=>y.artnr==a.nr);if(!x){x={artnr:a.nr,vpe:0,pal:0};c.push(x)}x.vpe=(x.vpe||0)+v;x.pal=(x.pal||0)+pal;save()}
+   toast('✓ '+(ziel==='aus'?v+' '+einh:(v?v+' VPE':'')+(v&&pal?' + ':'')+(pal?pal+' Pal.':''))+' · '+a.name+(ziel==='aus'&&!S.ausKopf?' · jetzt Bezüger wählen':''));m.remove();
    // Admin: Ausgabe und Nachschub laufen in der Magaziner-Ansicht (als ich)
    if(isAdm()){S.als='ich';save()}
    if(ziel==='aus'&&!S.ausKopf){go('mausgabe',{step:1})}
@@ -2377,6 +2402,9 @@ document.addEventListener('click',async e=>{
  if(d.favalle){const L=d.favalle.split(',').map(art).filter(Boolean);L.forEach(a=>a.fav=true);save();toast('⭐ '+L.length+' Favoriten gemerkt');render();return}
  if(d.pg){PG[d.pg].n=+d.pn;render();window.scrollTo({top:0,behavior:'smooth'});return}
  if(d.grp){listGrp=d.grp;listQ='';render();return}
+ if(d.qty&&d.mode==='aus'){const c=ausKorb();let x=c.find(y=>y.artnr==d.qty);if(!x){x={artnr:+d.qty,menge:0,einh:EWAHL[d.qty]||stdEinh(art(+d.qty))};c.push(x)}x.menge=Math.max(0,(x.menge||0)+ +d.d);if(!x.menge)c.splice(c.indexOf(x),1);save();render();return}
+ // Ausgabe: Einheit umschalten (Menge bleibt, nur die Einheit wechselt)
+ if(d.einh){const x=ausKorb().find(y=>y.artnr==d.enr);if(x)x.einh=d.einh;else EWAHL[d.enr]=d.einh;save();render();return}
  if(d.qty){const c=S.cart[d.mode];let x=c.find(y=>y.artnr==d.qty);if(!x){x={artnr:+d.qty,vpe:0,pal:0};c.push(x)}x[d.f]=Math.max(0,(x[d.f]||0)+ +d.d);if(!x.vpe&&!x.pal)c.splice(c.indexOf(x),1);save();render();return}
  if(d.del){S.cart[d.mode].splice(+d.del,1);save();render();return}
  // Ausgabe
@@ -2388,7 +2416,7 @@ document.addEventListener('click',async e=>{
  if(d.kopfedit!==undefined){V.kedit=!V.kedit;render();return}
  if(d.kopfok!==undefined){V.kedit=false;render();return}
  if(d.hwneu!==undefined){S.ausKopf=null;save();go('mausgabe',{step:1});return}
- if(d.sendaus!==undefined){const k=S.ausKopf;let nr;try{b.disabled=true;nr=await nummer('aus','AUS')}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung. Bitte nochmals senden.');return}const a={id:uid('a'),nr,...k,bem:$('#ausbem')?.value||'',t:Date.now(),von:wer(),...durch(),pos:S.cart.aus.map(c=>({artnr:c.artnr,vpe:c.vpe,pal:0})),inAccess:false};
+ if(d.sendaus!==undefined){const k=S.ausKopf;let nr;try{b.disabled=true;nr=await nummer('aus','AUS')}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung. Bitte nochmals senden.');return}const a={id:uid('a'),nr,...k,bem:$('#ausbem')?.value||'',t:Date.now(),von:wer(),...durch(),pos:ausKorb().map(c=>({artnr:c.artnr,menge:c.menge,einh:c.einh})),inAccess:false};
   S.ausg.unshift(a);S.cart.aus=[];S.ausKopf=null;S.ausBem='';melden('admin','Materialausgabe',a.nr+' · '+a.objekt+' · KS '+a.ks,['aus',a.id],true);go('mstart');return}
  // Nachschub
  if(d.sendnb!==undefined){S.cart.nbBem=$('#nbbem').value;let nr;try{b.disabled=true;nr=await nummer('nb','NB')}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung. Bitte nochmals senden.');return}const n={id:uid('n'),nr,bem:S.cart.nbBem,status:'gesendet',gesendet:Date.now(),von:wer(),...durch(),pos:S.cart.nb.map(c=>({artnr:c.artnr,vpe:c.vpe||0,pal:c.pal||0,erh:null}))};
@@ -2485,7 +2513,7 @@ async function artikelImport(file){
  let neu=0,akt=0;
  zeilen.slice(ki+1).forEach(r=>{const nr=parseInt(w(r,'nr'));const name=w(r,'name');if(!nr||!name)return;
   const einheit=w(r,'einheit')||'Stk.';const vpe=(einheit==='VPE'&&w(r,'vpe'))?w(r,'vpe'):(w(r,'stk')||w(r,'vpe')||einheit);const pm=w(r,'pal').match(/\d+/);
-  const d={name,gruppe:w(r,'gruppe')||'Sonstiges',lieferant:w(r,'lief')||'–',einheit,vpe,palVpe:pm?+pm[0]:0,palText:w(r,'pal'),info:[w(r,'info'),w(r,'inhalt')].filter(Boolean).join(' · '),liefArtNr:w(r,'lan'),sortimente:w(r,'sort'),ortMV:w(r,'ortmv'),aktiv:w(r,'aktiv')!=='nein',bild:w(r,'bild')};
+  const d={name,gruppe:w(r,'gruppe')||'Sonstiges',lieferant:w(r,'lief')||'–',einheit,vpe,stkText:w(r,'stk'),vpeText:w(r,'vpe'),palVpe:pm?+pm[0]:0,palText:w(r,'pal'),info:[w(r,'info'),w(r,'inhalt')].filter(Boolean).join(' · '),liefArtNr:w(r,'lan'),sortimente:w(r,'sort'),ortMV:w(r,'ortmv'),aktiv:w(r,'aktiv')!=='nein',bild:w(r,'bild')};
   const a=art(nr);
   if(a){Object.assign(a,d);akt++}
   else{S.articles.push({nr,...d,emo:GRUPPEN_EMO[d.gruppe]||'📦',ort:'',foto:'',shop:!!d.sortimente&&d.aktiv&&w(r,'best')!=='nein'});neu++}});
