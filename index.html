@@ -282,6 +282,9 @@ textarea.code{width:100%;height:180px;font:12px/1.4 monospace;border:1px solid #
 .sum2>span:last-child{flex:none;text-align:right;line-height:1.1}.sum2>span:last-child b{display:block}
 .set{flex-wrap:wrap}.set>span:first-child{flex:1 1 180px}
 .row>*{flex:1 1 130px}
+.alsbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f8dc00;color:#111;padding:8px 14px;font-size:14px}.alsbar button{border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;padding:8px 12px;font-size:14px}
+.pin{letter-spacing:.35em;font-size:22px;text-align:center;font-variant-numeric:tabular-nums}.pinbox{text-align:left;border:1px solid #e6e6e6;border-radius:12px;padding:10px 12px;margin:10px 0}.pinbox .row input{flex:1;min-width:0;border:1px solid #bbb;border-radius:10px;padding:8px}details.card summary{cursor:pointer;padding:4px 0}.pin::placeholder{letter-spacing:normal;font-size:15px}
+.hfbar{display:flex;gap:8px;flex-wrap:wrap}.hfbar .hf{flex:1;min-width:130px;margin:0}
 </style>
 </head>
 <body>
@@ -317,7 +320,7 @@ const plusTage=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 
 /* ===== Datenstand ===== */
 // Gemeinsame Daten kommen aus dem Online-Speicher; nur Geräte-Einstellungen und Warenkörbe bleiben lokal.
-const LOKAL=['zeigeOrt','ansicht','hwRecent','cart','ausKopf','ausBem','seq','test'];
+const LOKAL=['zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','seq','test'];
 function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
 let S=leerStand();
 try{const L=JSON.parse(localStorage.getItem(KEY)||'{}');LOKAL.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]})}catch(e){}
@@ -364,10 +367,10 @@ async function allesLaden(){
  Object.entries(SORT).forEach(([l,f])=>S[l].sort(f));
  await benutzerLaden();geladen=true;
 }
-async function benutzerLaden(){const {data}=await sb.from('profiles').select('id,name,rolle,geraete,gesperrt,aktiv').order('created_at');S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}))}
+async function benutzerLaden(){const {data}=await sb.from('profiles').select('id,name,rolle,geraete,gesperrt,aktiv,pin,pin_gesperrt').order('created_at');S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}))}
 // Live-Änderungen von anderen Geräten
 let liveKanal=null,renderWartet=false;
-function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq)$/.test(a.id)}
+function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|hfq)$/.test(a.id)}
 function liveRender(){if(tipptGerade()||document.querySelector('.modal')){renderWartet=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(renderWartet&&!tipptGerade()&&!document.querySelector('.modal')){renderWartet=false;render()}},50));
 function liveStarten(){
@@ -379,13 +382,35 @@ const art=nr=>S.articles.find(a=>a.nr==nr);
 const ortTeile=o=>(o||'').split('|').filter(Boolean);
 const ortKurz=o=>{const t=ortTeile(o);return t.length?t[0].replace('Magazin ','M').replace('Aussenlager','AL')+'›'+t.slice(1).join('›'):'–'};
 const me=()=>S.users.find(u=>u.id===S.me)||(S.me?{id:S.me,name:'…',rolle:'mag'}:null);
-const isAdm=()=>me()?.rolle==='admin';
+// echterAdm: Konto ist Admin. isAdm: Admin-Ansicht ist aktiv (nicht umgeschaltet auf Magaziner).
+const echterAdm=()=>me()?.rolle==='admin';
+const isAdm=()=>echterAdm()&&!S.als;
+// Als wen wird gerade gearbeitet? (für Protokoll und «von»): beim Umschalten der gewählte Magaziner
+const alsUser=()=>S.als&&S.als!=='ich'?S.users.find(u=>u.id===S.als):null;
+const wer=()=>alsUser()?.name||me()?.name||'';
+const durch=()=>alsUser()?{durch:me()?.name||''}:{};
+// Anzeige «Moritz» bzw. «Moritz (erfasst durch Roman)»
+const vonText=x=>esc(x.von||'–')+(x.durch?' <span class="muted">(durch '+esc(x.durch)+')</span>':'');
+const vonPlain=x=>(x.von||'')+(x.durch?' (durch '+x.durch+')':'');
+const datZeit=t=>t?dch(t)+' '+zeit(t):'–';
+// Verlauf-Filter (Admin): Jahr, Erfasst von, Hauswart, Suchtext
+let HF={jahr:'alle',von:'alle',hw:'alle',q:''};
+function histFilter(list,tKey,mitHw){
+ const jahre=[...new Set(list.map(x=>new Date(x[tKey]).getFullYear()))].sort((a,b)=>b-a);
+ const vons=[...new Set(list.map(x=>x.von).filter(Boolean))].sort();
+ const hws=mitHw?[...new Set(list.map(x=>x.hw).filter(Boolean))].sort():[];
+ const f=list.filter(x=>(HF.jahr==='alle'||new Date(x[tKey]).getFullYear()===+HF.jahr)&&(HF.von==='alle'||x.von===HF.von)&&(!mitHw||HF.hw==='alle'||x.hw===HF.hw)
+  &&(!HF.q||JSON.stringify([x.nr,x.von,x.durch,x.hw,x.objekt,x.ks,x.bem,(x.pos||[]).map(p=>[p.artnr,art(p.artnr)?.name])]).toLowerCase().includes(HF.q.toLowerCase()))).sort((a,b)=>b[tKey]-a[tKey]);
+ const sel=(k,t,opts)=>`<label class="f hf"><span>${t}</span><select data-hf="${k}"><option value="alle">Alle</option>${opts.map(o=>`<option ${String(HF[k])===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+ const bar=`<div class="hfbar">${sel('jahr','Jahr',jahre)}${sel('von','Erfasst von',vons)}${mitHw?sel('hw','Hauswart',hws):''}<label class="f hf" style="flex:2"><span>Suche</span><input id="hfq" data-hfq value="${esc(HF.q)}" placeholder="Nr., Artikel, Objekt …"></label></div><div class="muted" style="margin:4px 0 8px">${f.length} von ${list.length} Einträgen</div>`;
+ return [f,bar];
+}
 
 /* ===== Meldungen (in der App; Push und Mail folgen in Phase 2) ===== */
 let toastT;
 function toast(txt){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=txt;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3200)}
 function melden(to,titel,text,ref,anh){
- S.msgs.unshift({id:uid('m'),to,titel,text,ref,t:Date.now(),read:false,von:me()?.name||'',anh:!!anh});
+ S.msgs.unshift({id:uid('m'),to,titel,text,ref,t:Date.now(),read:false,von:wer(),anh:!!anh});
  save();toast('🔔 Gesendet '+(to==='admin'?'an Admin':'an Magazin')+': '+titel);
 }
 const ungelesen=r=>S.msgs.filter(m=>m.to===r&&!m.read).length;
@@ -459,12 +484,12 @@ function parseZeilen(zeilen,datei){
 function tabelleFuer(ref){
  const [typ,id]=ref.split(':');
  if(typ==='order'){const o=S.orders.find(x=>x.id===id);return {titel:'Auftrag '+o.nr,kopf:[['Bestell-Nr.',o.nr],['Objekt',o.objekt],['Besteller',o.besteller],['Kostenstelle',o.ks],['Bezugsart',o.bezug+' · '+dwt(o.termin)],['Status',OSTAT[o.status][0]]],cols:['Pos.','Art.-Nr.','Bezeichnung','Bestellt','Gerichtet','Einheit','Fehlt / Grund'],rows:o.pos.map((p,i)=>[i+1,p.artnr||'–',p.name,p.menge,p.ger??'',p.einheit,p.ger!==null&&p.ger<p.menge?(p.menge-p.ger)+' · '+p.grund:'']),datei:o.nr}}
- if(typ==='nb'){const n=S.nbs.find(x=>x.id===id);return {titel:'Nachbestellung '+n.nr,kopf:[['Nr.',n.nr],['Gesendet',dwt(n.gesendet)],['Von',n.von],['Bemerkung',n.bem||'–'],['Liefertermin',n.liefertermin?dwt(n.liefertermin):'–']],cols:['Art.-Nr.','Bezeichnung','VPE','Palette','Lieferant'],rows:n.pos.map(p=>{const a=art(p.artnr);return [a.nr,a.name,p.vpe,p.pal,a.lieferant]}),datei:n.nr}}
- if(typ==='aus'){const a=S.ausg.find(x=>x.id===id);return {titel:'Ausgabe '+a.nr,kopf:[['Nr.',a.nr],['Datum',dwt(a.t)],['Hauswart',a.hw],['Objekt',a.objekt],['Kostenstelle',a.ks],['Erfasst von',a.von]],cols:['Art.-Nr.','Bezeichnung','VPE','Palette'],rows:a.pos.map(p=>{const x=art(p.artnr);return [x.nr,x.name,p.vpe,p.pal]}),datei:a.nr}}
+ if(typ==='nb'){const n=S.nbs.find(x=>x.id===id);return {titel:'Nachbestellung '+n.nr,kopf:[['Nr.',n.nr],['Gesendet',dwt(n.gesendet)],['Erfasst von',vonPlain(n)],['Bemerkung',n.bem||'–'],['Liefertermin',n.liefertermin?dwt(n.liefertermin):'–']],cols:['Art.-Nr.','Bezeichnung','VPE','Palette','Lieferant'],rows:n.pos.map(p=>{const a=art(p.artnr);return [a.nr,a.name,p.vpe,p.pal,a.lieferant]}),datei:n.nr}}
+ if(typ==='aus'){const a=S.ausg.find(x=>x.id===id);return {titel:'Ausgabe '+a.nr,kopf:[['Nr.',a.nr],['Datum',dwt(a.t)],['Hauswart',a.hw],['Objekt',a.objekt],['Kostenstelle',a.ks],['Erfasst von',vonPlain(a)]],cols:['Art.-Nr.','Bezeichnung','VPE','Palette'],rows:a.pos.map(p=>{const x=art(p.artnr);return [x.nr,x.name,p.vpe,p.pal]}),datei:a.nr}}
  if(typ==='vorlagen'){const L=id==='hw'?S.hw.filter(x=>x.neu).map(x=>[x.name,x.objekt]):id==='obj'?S.objekte.filter(x=>x.neu).map(x=>[x.name,x.ks]):S.ks.filter(x=>x.neu).map(x=>[x.nr,x.name]);return {titel:'Neue Vorlagen',kopf:[],cols:id==='ks'?['Nr','Bezeichnung']:['Name',id==='hw'?'Objekt':'KS'],rows:L,datei:'Vorlagen_neu_'+id}}
  if(typ==='artikel')return {titel:'Artikel',kopf:[],cols:['ArtikelNr','Bezeichnung','Gruppe','Lieferant','Raum','Regal','Fach','ImShop'],rows:S.articles.map(a=>[a.nr,a.name,a.gruppe,a.lieferant,...[0,1,2].map(i=>ortTeile(a.ort)[i]||''),a.shop?1:0]),datei:'Artikel_Lagerorte'};
- const rows=[],nur=r=>typ!=='auswahl'||ESEL.has(r);S.orders.filter(o=>nur('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit])));S.ausg.filter(a=>nur('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,art(p.artnr).name,p.vpe,'VPE'])));
- return {titel:'Export',kopf:[],cols:['Nr','Art','Datum','Objekt','KS','ArtikelNr','Bezeichnung','Menge','Einheit'],rows,datei:'Export_Magazin'};
+ const rows=[],nur=r=>typ!=='auswahl'||ESEL.has(r);S.orders.filter(o=>nur('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit,o.besteller||'',gerichtetVon(o)])));S.ausg.filter(a=>nur('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,art(p.artnr).name,p.vpe,'VPE',a.hw||'',vonPlain(a)])));
+ return {titel:'Export',kopf:[],cols:['Nr','Art','Datum','Objekt','KS','ArtikelNr','Bezeichnung','Menge','Einheit','Hauswart','ErfasstVon'],rows,datei:'Export_Magazin'};
 }
 const csv=t=>[t.cols,...t.rows].map(r=>r.map(c=>{c=String(c??'');return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\r\n');
 function makePdf(t){
@@ -499,7 +524,7 @@ const nChip=n=>`<span class="chip ${NSTAT[n.status][1]}">${NSTAT[n.status][0]}</
 const heute=d=>new Date(d).toDateString()===new Date().toDateString();
 const kurzTag=d=>{const t=new Date(d),n=new Date(),m=new Date();m.setDate(n.getDate()+1);if(t.toDateString()===n.toDateString())return 'heute';if(t.toDateString()===m.toDateString())return 'morgen';return WT[t.getDay()]+', '+p2(t.getDate())+'.'+p2(t.getMonth()+1)+'.'};
 const gruss=()=>{const h=new Date().getHours();return h<11?'Guten Morgen':h<17?'Guten Tag':'Guten Abend'};
-function log(o,x){o.log.push({t:Date.now(),w:me().name,x})}
+function log(o,x){o.log.push({t:Date.now(),w:wer(),x})}
 
 /* ===== Ansicht: PC / Tablet / Handy (automatisch oder fest) ===== */
 function modus(){const w=window.innerWidth,e=S.ansicht||'auto';if(e!=='auto')return e;return w>=1100?'pc':w>=700?'tablet':'handy'}
@@ -519,7 +544,16 @@ function badge(k){
  if(k==='aauftraege')return S.orders.filter(o=>o.status==='gerichtet').length;
  if(k==='anb')return S.nbs.filter(n=>n.status==='gesendet').length;
  return 0}
-function protoBar(){return ''}
+function protoBar(){
+ if(!echterAdm()||!S.als)return '';
+ return `<div class="alsbar"><span>👤 Magaziner-Ansicht · als <b>${esc(alsUser()?.name||me()?.name||'')}</b></span><button data-als="">Zurück zu Admin</button></div>`;
+}
+// Auswahl: als wen soll die Magaziner-Ansicht laufen?
+function alsKarte(){
+ const mags=S.users.filter(u=>u.rolle==='mag'&&!u.gesperrt);
+ return `<div class="card" style="max-width:620px"><div class="ti">Ansicht wechseln</div><p class="muted" style="margin-top:0">Arbeite in der Magaziner-Ansicht, selber oder für einen Magaziner. Einträge erscheinen unter dem gewählten Namen. Zurück geht es über die gelbe Leiste oben.</p>
+ <div class="list tight"><button class="li" data-als="ich"><span>📦 Magaziner-Ansicht als <b>${esc(me()?.name||'')}</b> (ich)</span><span>›</span></button>${mags.map(u=>`<button class="li" data-als="${u.id}"><span>📦 Als <b>${esc(u.name)}</b></span><span>›</span></button>`).join('')}</div></div>`;
+}
 function head(t,sub,back){
  const r=isAdm()?'admin':'mag',n=ungelesen(r);
  return `<header class="top">${back?`<button class="back" data-go="${back}" aria-label="Zurück">‹</button>`:''}<div style="min-width:0"><div class="t">${esc(t)}</div>${sub?`<div class="s">${esc(sub)}</div>`:''}</div>
@@ -555,11 +589,16 @@ function vLogin(){
   <label class="f"><span>Passwort wiederholen</span><input id="lpw2" type="password" autocomplete="new-password"></label>
   <button class="btn" data-einrichten>Konto einrichten</button></div></div>`;
  if(z==='gesperrt')return kopf+`<div class="warn">Dieses Gerät ist gesperrt oder der Zugang wurde entfernt. Bitte beim Admin einen neuen Zugang (Link oder QR-Code) verlangen.</div><button class="btn2" data-abmelden>Zurück zur Anmeldung</button></div>`;
- return kopf+f+`<div class="card" style="text-align:left"><div class="nr">Magaziner</div><div class="ti">Gerät einrichten</div><p class="muted" style="margin:0">Öffne den Link oder scanne den QR-Code, den du vom Admin bekommen hast. Danach bleibt dieses Gerät angemeldet.</p></div>
-  <div class="card" style="text-align:left"><div class="nr">Admin</div><div class="ti">Anmelden</div>
+ return kopf+f+`<div class="card" style="text-align:left"><div class="ti">Anmelden</div>
+  <label class="f"><span>Name</span><input id="pname" autocomplete="username" autocapitalize="words" value="${esc(LOGIN.pname||'')}"></label>
+  <label class="f"><span>PIN (6 Ziffern)</span><input id="ppin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"></label>
+  <button class="btn" data-pinlogin>Anmelden</button>
+  <p class="muted" style="margin:8px 0 0">Danach bleibt dieses Gerät angemeldet. Den PIN bekommst du vom Admin.</p></div>
+  <div class="card" style="text-align:left"><div class="nr">Oder</div><p class="muted" style="margin:0">Link oder QR-Code vom Admin öffnen: richtet das Gerät ohne PIN ein.</p></div>
+  <details class="card" style="text-align:left"><summary class="muted">Notfall: Admin mit Mail und Passwort</summary>
   <label class="f"><span>Mail</span><input id="lmail" type="email" autocomplete="username" inputmode="email"></label>
   <label class="f"><span>Passwort</span><input id="lpw" type="password" autocomplete="current-password"></label>
-  <button class="btn" data-anmelden>Anmelden</button></div></div>`;
+  <button class="btn2" data-anmelden>Mit Passwort anmelden</button></details></div>`;
 }
 /* Face ID: Gerätesperre mit dem Gesichts- bzw. Fingerabdruck-Schutz des Geräts (WebAuthn).
    Am Handy bei jedem Öffnen, am PC nur beim ersten Mal (Einrichtung). */
@@ -576,7 +615,7 @@ async function facePruefen(){
  await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(f.id)}],userVerification:'required',timeout:60000}});
 }
 function faceNoetig(){
- if(!isAdm()||!S.einst.face||!faceMoeglich())return false;
+ if(!echterAdm()||!S.einst.face||!faceMoeglich())return false;
  const f=JSON.parse(localStorage.getItem(FACEKEY)||'null');
  if(f&&f.user===S.me&&f.ohne)return false;
  if(!f||f.user!==S.me)return 'einrichten';
@@ -587,7 +626,8 @@ function vFace(){
  return `<div class="login"><img src="${LOGO}" alt="Stadt Schaffhausen"><div class="ti">Admin-Bereich</div><div class="muted">${esc(me()?.name||'')}</div>
  <button class="face" data-face aria-label="Mit Face ID entsperren">🙂</button><b>${n==='einrichten'?'Face ID für dieses Gerät einrichten':'Mit Face ID entsperren'}</b>
  <p class="muted">${n==='einrichten'?'Einmal pro Gerät. Am Handy fragt die App danach bei jedem Öffnen, am PC nicht mehr.':'Am Handy bei jedem Öffnen.'}</p>
- ${LOGIN.fehler?`<div class="warn">${esc(LOGIN.fehler)}</div>`:''}${LOGIN.faceFehler&&n==='einrichten'?'<button class="btn2" data-ohneface>Dieses Gerät hat keine Face ID: ohne weiter</button>':''}<button class="btn2" data-abmelden>Abmelden und mit Passwort anmelden</button></div>`;
+ ${n==='pruefen'&&me()?.pin?`<div class="card" style="text-align:left;margin-top:14px"><label class="f"><span>Oder mit PIN entsperren</span><input id="fpin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn2" data-pinentsperren>Entsperren</button></div>`:''}
+ ${LOGIN.fehler?`<div class="warn">${esc(LOGIN.fehler)}</div>`:''}${n==='einrichten'?'<button class="btn2" data-ohneface>Ohne Face ID weiter (nur PIN)</button>':''}<button class="btn2" data-abmelden>Abmelden</button></div>`;
 }
 
 /* ===== Magaziner: Start ===== */
@@ -746,7 +786,7 @@ function vMeld(){
  const r=isAdm()?'admin':'mag';const list=S.msgs.filter(m=>m.to===r);
  return shell('Meldungen','',isAdm()?'aeingang':'mstart',`<div class="list tight">${list.map(m=>`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
  ${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}
- <div class="card" style="margin-top:18px"><div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · ${isAdm()?'Admin':'Magazin'}</div><button class="btn2" data-abmelden>Abmelden</button></div>`);
+ <div class="card" style="margin-top:18px"><div class="nr">Angemeldet als</div><div class="ti">${esc(wer())} · ${isAdm()?'Admin':'Magazin'}</div>${echterAdm()&&S.als?'<button class="btn" data-als="">Zurück zur Admin-Ansicht</button>':pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`);
 }
 
 /* ===== Admin: Eingang «Zu erledigen» ===== */
@@ -779,8 +819,10 @@ function vAAuftraege(){
  const f=V.tab||'offen';
  const list=S.orders.filter(o=>f==='alle'||(f==='offen'?o.status!=='abgeschlossen':o.status==='abgeschlossen'));
  return shell('Aufträge','Bestellungen der Hauswarte',null,`<div class="tb"><span style="flex:1">${seg(f,[['offen','Offen'],['alle','Alle'],['fertig','Abgeschlossen']],'aauftraege')}</span><button class="btn sm" data-go="apdf">＋ PDF-Bestellung</button></div>
- <div class="scroll"><table><tr><th>Nr.</th><th>Termin</th><th>Objekt</th><th>Pos.</th><th>Status</th></tr>${list.map(o=>`<tr class="click" data-go="aauftrag" data-id="${o.id}"><td>${esc(o.nr)}</td><td>${dch(o.termin)}</td><td>${esc(o.objekt)}</td><td>${o.pos.length}</td><td>${oChip(o)}</td></tr>`).join('')}</table></div>`);
+ <div class="scroll"><table><tr><th>Nr.</th><th>Termin</th><th>Besteller (HW)</th><th>Objekt</th><th>Gerichtet von</th><th>Pos.</th><th>Status</th></tr>${list.map(o=>`<tr class="click" data-go="aauftrag" data-id="${o.id}"><td>${esc(o.nr)}</td><td>${dch(o.termin)}</td><td>${esc(o.besteller)}</td><td>${esc(o.objekt)}</td><td>${esc(gerichtetVon(o))}</td><td>${o.pos.length}</td><td>${oChip(o)}</td></tr>`).join('')}</table></div>`);
 }
+// Wer hat den Auftrag gerichtet? (aus dem Verlauf)
+const gerichtetVon=o=>{const l=[...(o.log||[])].reverse().find(x=>/gerichtet/i.test(x.x));return l?l.w:'–'};
 let entsch=null;
 function vAAuftrag(){
  const o=S.orders.find(x=>x.id===V.id);if(!o)return vAAuftraege();
@@ -799,11 +841,12 @@ function vAAuftrag(){
  else if(['neu','nachrichten'].includes(o.status))rechts=`<div class="card"><div class="ti">Im Magazin</div><p>Der Magaziner ${o.status==='neu'?'richtet den Auftrag':'richtet die Nachlieferung'}.</p></div>`;
  else rechts=`<div class="card"><div class="ti">Abgeschlossen</div>${dateiKnoepfe('order:'+o.id)}</div>`;
  return shell('Auftrag '+o.nr,o.objekt,'aauftraege',`<div class="cols"><div class="card"><div class="nr">${esc(o.nr)} · ${esc(o.besteller)} · KS ${esc(o.ks)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${dwt(o.termin)}</div><div class="ti">${esc(o.objekt)} ${oChip(o)}</div>${pl}
- <h2>Verlauf</h2>${o.log.map(l=>`<div class="nr">${wann(l.t)} · ${esc(l.w)}: ${esc(l.x)}</div>`).join('')}</div>${rechts}</div>`);
+ <h2>Verlauf</h2>${o.log.map(l=>`<div class="nr">${datZeit(l.t)} · ${esc(l.w)}: ${esc(l.x)}</div>`).join('')}</div>${rechts}</div>`);
 }
 const dateiKnoepfe=ref=>`<div><button class="att" data-file="pdf" data-ref="${ref}">📄 PDF</button><button class="att" data-file="xlsx" data-ref="${ref}">📊 Excel</button><button class="att" data-file="csv" data-ref="${ref}">⬇ CSV</button></div>`;
 function vANb(){
- return shell('Nachschub','Bestellungen des Magazins',null,`<div class="scroll"><table><tr><th>Nr.</th><th>Gesendet</th><th>Artikel</th><th>Liefertermin</th><th>Status</th></tr>${S.nbs.map(n=>`<tr class="click ${n.status==='gesendet'?'sel':''}" data-go="anbdet" data-id="${n.id}"><td>${esc(n.nr)}</td><td>${wann(n.gesendet)}</td><td>${n.pos.length}</td><td>${n.liefertermin?dch(n.liefertermin):'–'}</td><td>${nChip(n)}</td></tr>`).join('')}</table></div>`);
+ const [list,bar]=histFilter(S.nbs,'gesendet',false);
+ return shell('Nachschub','Verlauf aller Nachbestellungen',null,`${bar}<div class="scroll"><table><tr><th>Nr.</th><th>Gesendet</th><th>Erfasst von</th><th>Artikel</th><th>Liefertermin</th><th>Status</th></tr>${list.map(n=>`<tr class="click ${n.status==='gesendet'?'sel':''}" data-go="anbdet" data-id="${n.id}"><td>${esc(n.nr)}</td><td>${datZeit(n.gesendet)}</td><td>${vonText(n)}</td><td>${n.pos.length}</td><td>${n.liefertermin?dch(n.liefertermin):'–'}</td><td>${nChip(n)}</td></tr>`).join('')}</table></div>`);
 }
 function vANbDet(){
  const n=S.nbs.find(x=>x.id===V.id);if(!n)return vANb();
@@ -812,14 +855,15 @@ function vANbDet(){
  const form=n.status==='gesendet'?`<div class="card"><div class="ti">Bestellt melden</div><label class="f"><span>Voraussichtlicher Liefertermin</span><input type="date" id="nblt" value="${isoLokal(plusTage(5))}"></label>
  <label class="f"><span>Bestellbestätigung (Datei anhängen)</span><input type="file" id="nbbest"></label><label class="f"><span>Nachricht an Magaziner</span><textarea id="nbmsg" rows="2">Ist bestellt.</textarea></label><button class="btn" data-nbbestellt="${n.id}">An Magaziner senden</button></div>`
  :`<div class="card"><div class="ti">${NSTAT[n.status][0]}</div><p>${n.liefertermin?'Liefertermin '+dwt(n.liefertermin):''}${n.bestaetigung?`<br><button class="linkbtn" data-bestdl="${n.id}">📎 ${esc(n.bestaetigung)}</button>`:''}</p>${n.status==='erhalten'?`<button class="btn" data-nbab="${n.id}">Abschliessen</button>`:''}</div>`;
- return shell('Nachschub '+n.nr,'','anb',`<div class="cols"><div class="card"><div class="nr">${esc(n.von)} · ${wann(n.gesendet)}${n.bem?' · «'+esc(n.bem)+'»':''}</div><div class="ti">Nachschub · ${n.pos.length} Artikel ${nChip(n)}</div>${tab}<p class="muted">Nach Lieferant geordnet.</p>${dateiKnoepfe('nb:'+n.id)}</div>${form}</div>`);
+ return shell('Nachschub '+n.nr,'','anb',`<div class="cols"><div class="card"><div class="nr">erfasst von ${vonText(n)} · ${datZeit(n.gesendet)}${n.bem?' · «'+esc(n.bem)+'»':''}</div><div class="ti">Nachschub · ${n.pos.length} Artikel ${nChip(n)}</div>${tab}<p class="muted">Nach Lieferant geordnet.</p>${dateiKnoepfe('nb:'+n.id)}</div>${form}</div>`);
 }
 function vAAus(){
- return shell('Ausgaben','Materialausgaben ohne Bestellung',null,`<div class="scroll"><table><tr><th>Nr.</th><th>Datum</th><th>Hauswart</th><th>Objekt</th><th>KS</th><th>Access</th></tr>${S.ausg.map(a=>`<tr class="click ${a.inAccess?'':'sel'}" data-go="aausdet" data-id="${a.id}"><td>${esc(a.nr)}</td><td>${dch(a.t)}</td><td>${esc(a.hw)}</td><td>${esc(a.objekt)}</td><td>${esc(a.ks)}</td><td>${a.inAccess?'✓':'☐'}</td></tr>`).join('')}</table></div>${S.ausg.length?'':'<p class="muted">Noch keine Ausgaben.</p>'}`);
+ const [list,bar]=histFilter(S.ausg,'t',true);
+ return shell('Ausgaben','Verlauf aller Materialausgaben',null,`${bar}<div class="scroll"><table><tr><th>Nr.</th><th>Datum</th><th>Erfasst von</th><th>Hauswart</th><th>Objekt</th><th>KS</th><th>Pos.</th><th>Access</th></tr>${list.map(a=>`<tr class="click ${a.inAccess?'':'sel'}" data-go="aausdet" data-id="${a.id}"><td>${esc(a.nr)}</td><td>${datZeit(a.t)}</td><td>${vonText(a)}</td><td>${esc(a.hw)}</td><td>${esc(a.objekt)}</td><td>${esc(a.ks)}</td><td>${a.pos.length}</td><td>${a.inAccess?'✓':'☐'}</td></tr>`).join('')}</table></div>${S.ausg.length?'':'<p class="muted">Noch keine Ausgaben.</p>'}`);
 }
 function vAAusDet(){
  const a=S.ausg.find(x=>x.id===V.id);if(!a)return vAAus();
- return shell('Ausgabe '+a.nr,'','aaus',`<div class="cols"><div class="card"><div class="nr">${esc(a.nr)} · ${dwt(a.t)} ${zeit(a.t)} · ${esc(a.von)}</div><div class="ti">${esc(a.objekt)}</div><div class="nr">${esc(a.hw)} · KS ${esc(a.ks)}${a.bem?' · «'+esc(a.bem)+'»':''}</div>
+ return shell('Ausgabe '+a.nr,'','aaus',`<div class="cols"><div class="card"><div class="nr">${esc(a.nr)} · ${dwt(a.t)} ${zeit(a.t)} · erfasst von ${vonText(a)}</div><div class="ti">${esc(a.objekt)}</div><div class="nr">${esc(a.hw)} · KS ${esc(a.ks)}${a.bem?' · «'+esc(a.bem)+'»':''}</div>
  ${a.pos.map(p=>{const x=art(p.artnr);return `<div class="pl"><span class="q">${p.vpe} VPE</span><span class="n">${esc(x.name)}<small>${x.nr}</small></span></div>`}).join('')}</div>
  <div class="card"><div class="ti">Access</div>${dateiKnoepfe('aus:'+a.id)}${a.inAccess?'<div class="hint" style="margin-top:10px">In Access übernommen.</div>':`<button class="btn" data-ausacc="${a.id}">In Access übernommen</button>`}</div></div>`);
 }
@@ -858,19 +902,25 @@ function vABezueger(){
  <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Aus Access laden (CSV)<input type="file" accept=".csv,text/csv" id="vcsv" hidden></label><button class="btn2" data-file="csv" data-ref="vorlagen:${t}">📤 Neue an Access (CSV)</button></div></div>
  <div class="card"><div class="ti">＋ ${nm} erfassen</div>${form}<button class="btn" data-vadd="${t}">Speichern</button><p class="muted">Neue Einträge sind markiert und gehen per CSV zurück an Access.</p></div></div>`);
 }
-const ZUGANG={};// zuletzt erstellte Links (nur in diesem Fenster, nicht gespeichert)
+const ZUGANG={};
+// PIN eines Benutzers: Status und neu setzen (Admin für alle, jeder für sich)
+function pinKarte(u){
+ const st=u.pin_gesperrt?'<span class="chip c-neu">gesperrt (Fehlversuche)</span>':u.pin?'<span class="chip c-ger">gesetzt</span>':'<span class="chip c-neu">noch keiner</span>';
+ return `<div class="pinbox"><div class="set" style="border:0;padding:0"><span><b>PIN</b> ${st}<br><span class="muted">Anmelden auf jedem Gerät mit Name + PIN</span></span></div>
+ <div class="row"><input id="pin-${u.id}" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6 Ziffern" autocomplete="off"><button class="btn2" data-pinsetzen="${u.id}">${u.pin?'PIN ändern':'PIN setzen'}</button></div></div>`;
+}// zuletzt erstellte Links (nur in diesem Fenster, nicht gespeichert)
 function vABenutzer(){
  const u=S.users.find(x=>x.id===V.id)||S.users.find(x=>x.id!==S.me)||S.users[0];const z=u&&ZUGANG[u.id];
  return shell('Benutzer & Zugang','Logins anlegen und Geräte einrichten',null,`<div class="cols"><div><div class="scroll"><table><tr><th>Name</th><th>Rolle</th><th>Geräte</th><th>Zuletzt</th></tr>
  ${S.users.map(x=>`<tr class="click ${u&&u.id===x.id?'sel':''}" data-go="abenutzer" data-id="${x.id}"><td>${esc(x.name)}${x.id===S.me?' (du)':''}</td><td><span class="chip ${x.rolle==='admin'?'c-k':'c-ger'}">${x.rolle==='admin'?'Admin':'Magazin'}</span></td><td>${esc(x.gesperrt?'gesperrt':x.geraete)}</td><td>${x.aktiv?wann(x.aktiv):'nie'}</td></tr>`).join('')}</table></div>
- <div class="card" style="margin-top:12px"><div class="ti">＋ Benutzer anlegen</div><label class="f"><span>Name</span><input id="un" placeholder="z. B. Magaziner 2"></label><label class="f"><span>Rolle</span><select id="ur"><option value="mag">Magazin</option><option value="admin">Admin</option></select></label><button class="btn" data-uadd>Anlegen und Zugang erstellen</button></div></div>
+ <div class="card" style="margin-top:12px"><div class="ti">＋ Benutzer anlegen</div><label class="f"><span>Name</span><input id="un" placeholder="z. B. Magaziner 2"></label><label class="f"><span>Rolle</span><select id="ur"><option value="mag">Magazin</option><option value="admin">Admin</option></select></label><label class="f"><span>PIN (6 Ziffern, für die Anmeldung auf jedem Gerät)</span><input id="upin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn" data-uadd>Anlegen</button></div></div>
  ${u?`<div class="card" style="text-align:center"><div class="ti">Zugang ${esc(u.name)}</div>
- ${u.id===S.me?'<p class="muted">Das bist du. Du meldest dich mit Mail und Passwort an.</p>':z?`<div class="nr">gültig bis ${dch(z.bis)} ${zeit(z.bis)} · einmal verwendbar</div><div class="qrbox" id="qr"></div>
+ ${pinKarte(u)}${u.id===S.me?'':z?`<div class="nr">gültig bis ${dch(z.bis)} ${zeit(z.bis)} · einmal verwendbar</div><div class="qrbox" id="qr"></div>
  <textarea class="code" style="height:70px" readonly id="ulink">${esc(z.link)}</textarea>
  <div class="row"><button class="btn2" data-copy="ulink">🔗 Link kopieren</button><button class="btn2" data-permail="${u.id}">✉ per Mail</button></div>
  <p class="muted">Die Person öffnet den Link oder scannt den QR-Code mit dem Handy. Danach bleibt das Gerät angemeldet.</p>`
  :`<p class="muted">Für ein neues Gerät erstellst du einen Einmal-Link (48 Std. gültig).</p><button class="btn" data-zugang="${u.id}">🔗 Neuen Zugang erstellen</button>`}
- ${u.id!==S.me&&!u.gesperrt?`<button class="btn2 warn2" data-sperr="${u.id}">Geräte sperren</button>`:''}</div>`:''}</div>`);
+ ${u.rolle==='mag'&&!u.gesperrt?`<button class="btn2" data-als="${u.id}">📦 Als ${esc(u.name)} arbeiten</button>`:''}${u.id!==S.me&&!u.gesperrt?`<button class="btn2 warn2" data-sperr="${u.id}">Geräte sperren</button>`:''}</div>`:''}</div>`);
 }
 let EF={zeit:'monat',art:'alle',acc:'offen'},ESEL=new Set();
 function exportZeilen(){
@@ -893,7 +943,8 @@ function vAEinst(){
  <div class="card" style="max-width:620px"><div class="ti">Lagerorte</div><p class="muted" style="margin-top:0">Pro Zeile ein Raum, dann Doppelpunkt, dann die Regale mit Anzahl Fächern. Beispiel: <code>Magazin 1: A=5, B=5, C=3</code></p>
  <textarea id="lorte" rows="6" class="code" style="height:auto">${esc(Object.entries(S.lagerorte).map(([r,g])=>r+': '+Object.entries(g).map(([k,v])=>k+'='+v).join(', ')).join('\n'))}</textarea>
  <button class="btn" data-lorte>Lagerorte speichern</button></div>
- <div class="card" style="max-width:620px"><div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · Admin</div><button class="btn2" data-abmelden>Abmelden</button></div>
+ ${alsKarte()}
+ <div class="card" style="max-width:620px"><div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · Admin</div>${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>
  <p class="muted">Mail und Push aufs Handy folgen im nächsten Schritt. Bis dahin erscheinen alle Meldungen bei der Glocke 🔔.</p>`);
 }
 function vAMehr(){
@@ -907,13 +958,13 @@ const VIEWS={login:vLogin,face:vFace,mstart:vMStart,mauftraege:vMAuftraege,mauft
 let FACE_OK=false;
 function render(){
  if(!S.me||!geladen){if(V.v!=='login')V={v:'login'}}
- else if(faceNoetig()&&!FACE_OK)V={v:'face'};
+ else if((faceNoetig()==='einrichten'&&FACE_OK!==true)||(faceNoetig()==='pruefen'&&!FACE_OK))V={v:'face'};
  else if(V.v==='face'||V.v==='login')V={v:isAdm()?'aeingang':'mstart'};
  if(S.me&&isAdm()&&V.v[0]==='m')V={v:'aeingang'};
  if(S.me&&!isAdm()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)();
- if(fokus&&/^(listq|suchq|afq|hwq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
+ if(fokus&&/^(listq|suchq|afq|hwq|hfq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
  const dr=$('#drop');if(dr){dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)pdfVerarbeiten(f)}}
 }
@@ -931,6 +982,16 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button,[data-go],tr[data-go]');if(!b||b.closest('.modal')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
  if(d.x!==undefined){b.closest('.modal')?.remove();return}
  // Anmeldung
+ if(d.pinlogin!==undefined){const name=$('#pname').value.trim(),pin=$('#ppin').value.trim();
+  if(!name||!/^\d{6}$/.test(pin)){LOGIN.fehler='Bitte Name und 6-stelligen PIN eingeben.';render();return}
+  b.disabled=true;LOGIN.fehler='';const {data,error}=await sb.functions.invoke('zugang',{body:{aktion:'pin_login',name,pin,geraet:geraetName()}});
+  if(error||!data?.token_hash){let t='Anmeldung fehlgeschlagen.';try{t=(await error.context.json()).fehler||t}catch(x){}LOGIN.fehler=t;LOGIN.pname=name;render();return}
+  const {error:e2}=await sb.auth.verifyOtp({token_hash:data.token_hash,type:'magiclink'});if(e2){LOGIN.fehler='Anmeldung fehlgeschlagen: '+e2.message;render();return}
+  FACE_OK='pin';await sitzungStarten();return}
+ if(d.pinsetzen){const pin=($('#pin-'+d.pinsetzen)?.value||'').trim();if(!/^\d{6}$/.test(pin)){toast('Der PIN muss genau 6 Ziffern haben');return}
+  b.disabled=true;const r=await zugangFn({aktion:'pin_setzen',user_id:d.pinsetzen,pin});b.disabled=false;if(!r)return;await benutzerLaden();toast('PIN gespeichert');render();return}
+ if(d.pinentsperren!==undefined){const pin=$('#fpin').value.trim();if(!/^\d{6}$/.test(pin)){LOGIN.fehler='Bitte 6 Ziffern eingeben.';render();return}
+  b.disabled=true;const r=await zugangFn({aktion:'pin_pruefen',pin});b.disabled=false;if(!r){LOGIN.fehler='PIN falsch.';render();return}FACE_OK=true;LOGIN.fehler='';render();return}
  if(d.anmelden!==undefined){const mail=$('#lmail').value.trim(),pw=$('#lpw').value;if(!mail||!pw){LOGIN.fehler='Bitte Mail und Passwort eingeben.';render();return}
   b.disabled=true;const {error}=await sb.auth.signInWithPassword({email:mail,password:pw});if(error){LOGIN.fehler='Anmeldung fehlgeschlagen. Mail oder Passwort falsch.';b.disabled=false;render();return}LOGIN.fehler='';await sitzungStarten();return}
  if(d.einrichten!==undefined){const name=$('#lname').value.trim(),mail=$('#lmail').value.trim(),pw=$('#lpw').value,pw2=$('#lpw2').value;
@@ -978,10 +1039,10 @@ document.addEventListener('click',async e=>{
  if(d.kopfedit!==undefined){V.kedit=!V.kedit;render();return}
  if(d.kopfok!==undefined){V.kedit=false;render();return}
  if(d.hwneu!==undefined){S.ausKopf=null;save();go('mausgabe',{step:1});return}
- if(d.sendaus!==undefined){const k=S.ausKopf;let nr;try{b.disabled=true;nr=await nummer('aus','AUS')}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung. Bitte nochmals senden.');return}const a={id:uid('a'),nr,...k,bem:$('#ausbem')?.value||'',t:Date.now(),von:me().name,pos:S.cart.aus.map(c=>({artnr:c.artnr,vpe:c.vpe,pal:0})),inAccess:false};
+ if(d.sendaus!==undefined){const k=S.ausKopf;let nr;try{b.disabled=true;nr=await nummer('aus','AUS')}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung. Bitte nochmals senden.');return}const a={id:uid('a'),nr,...k,bem:$('#ausbem')?.value||'',t:Date.now(),von:wer(),...durch(),pos:S.cart.aus.map(c=>({artnr:c.artnr,vpe:c.vpe,pal:0})),inAccess:false};
   S.ausg.unshift(a);S.cart.aus=[];S.ausKopf=null;S.ausBem='';melden('admin','Materialausgabe',a.nr+' · '+a.objekt+' · KS '+a.ks,['aus',a.id],true);go('mstart');return}
  // Nachschub
- if(d.sendnb!==undefined){S.cart.nbBem=$('#nbbem').value;let nr;try{b.disabled=true;nr=await nummer('nb','NB')}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung. Bitte nochmals senden.');return}const n={id:uid('n'),nr,bem:S.cart.nbBem,status:'gesendet',gesendet:Date.now(),von:me().name,pos:S.cart.nb.map(c=>({artnr:c.artnr,vpe:c.vpe||0,pal:c.pal||0,erh:null}))};
+ if(d.sendnb!==undefined){S.cart.nbBem=$('#nbbem').value;let nr;try{b.disabled=true;nr=await nummer('nb','NB')}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung. Bitte nochmals senden.');return}const n={id:uid('n'),nr,bem:S.cart.nbBem,status:'gesendet',gesendet:Date.now(),von:wer(),...durch(),pos:S.cart.nb.map(c=>({artnr:c.artnr,vpe:c.vpe||0,pal:c.pal||0,erh:null}))};
   S.nbs.unshift(n);S.cart.nb=[];S.cart.nbBem='';melden('admin','Nachschub',n.nr+' · '+n.pos.length+' Artikel'+(n.bem?' · «'+n.bem+'»':''),['nb',n.id],true);go('mnachschub',{tab:'unterwegs'});return}
  if(d.erh){const n=S.nbs.find(x=>x.id===V.id),p=n.pos[+d.erh],a=art(p.artnr),soll=p.vpe+p.pal*(a.palVpe||0);
   const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><div class="ti">${esc(a.name)}</div><p>Bestellt: ${soll} VPE</p><label class="f"><span>Erhalten (VPE)</span><input id="erhq" type="number" inputmode="numeric" value="${p.erh??soll}"></label><button class="btn" id="erhok">Übernehmen</button><button class="btn2" data-x>Abbrechen</button></div>`;document.body.append(m);
@@ -1013,7 +1074,7 @@ document.addEventListener('click',async e=>{
  if(d.neuart!==undefined){neuerArtikel();return}
  if(d.vadd){const n=$('#vn').value.trim(),o=$('#vo').value.trim();if(!n||!o){toast('Bitte beide Felder ausfüllen');return}
   if(d.vadd==='hw')S.hw.push({name:n,objekt:o,neu:true});if(d.vadd==='obj')S.objekte.push({name:n,ks:o,neu:true});if(d.vadd==='ks')S.ks.push({nr:o,name:n,neu:true});save();toast('Gespeichert');render();return}
- if(d.uadd!==undefined){const n=$('#un').value.trim();if(!n){toast('Bitte Namen eingeben');return}b.disabled=true;const r=await zugangFn({aktion:'erstellen',name:n,rolle:$('#ur').value});if(!r){b.disabled=false;return}
+ if(d.uadd!==undefined){const n=$('#un').value.trim();if(!n){toast('Bitte Namen eingeben');return}b.disabled=true;const pin=$('#upin').value.trim();if(pin&&!/^\d{6}$/.test(pin)){toast('Der PIN muss genau 6 Ziffern haben');return}b.disabled=true;const r=await zugangFn({aktion:'erstellen',name:n,rolle:$('#ur').value,pin:pin||undefined});if(!r){b.disabled=false;return}
   ZUGANG[r.user_id]={link:zugangLink(r.token),bis:r.gueltig_bis};await benutzerLaden();go('abenutzer',{id:r.user_id});return}
  if(d.zugang){b.disabled=true;const r=await zugangFn({aktion:'erstellen',user_id:d.zugang});if(!r){b.disabled=false;return}ZUGANG[d.zugang]={link:zugangLink(r.token),bis:r.gueltig_bis};await benutzerLaden();go('abenutzer',{id:d.zugang});return}
  if(d.sperr){if(!confirm('Alle Geräte dieser Person sperren? Danach braucht sie einen neuen Zugang.'))return;const r=await zugangFn({aktion:'sperren',user_id:d.sperr});if(!r)return;delete ZUGANG[d.sperr];await benutzerLaden();toast('Geräte gesperrt, neuer Zugang nötig');render();return}
@@ -1024,6 +1085,7 @@ document.addEventListener('click',async e=>{
  if(d.copy){const el=document.getElementById(d.copy);try{await navigator.clipboard.writeText(el.value);toast('Kopiert')}catch(x){el.select();toast('Markiert, bitte kopieren')}return}
  if(d.markacc!==undefined){ESEL.forEach(r=>{const [t,id]=r.split(':');if(t==='order'){const o=S.orders.find(x=>x.id===id);o.status='abgeschlossen';o.inAccess=true}if(t==='aus')S.ausg.find(x=>x.id===id).inAccess=true;if(t==='nb')S.nbs.find(x=>x.id===id).status='abgeschlossen'});toast(ESEL.size+' als «in Access» markiert');ESEL.clear();save();render();return}
  if(d.ansicht){S.ansicht=d.ansicht;save();render();return}
+ if(d.als!==undefined&&echterAdm()){S.als=d.als||null;V={v:S.als?'mstart':'aeingang'};save();render();scrollTo(0,0);toast(S.als?'Magaziner-Ansicht als '+wer():'Admin-Ansicht');return}
  if(d.einst){S.einst[d.einst]=!S.einst[d.einst];save();render();return}
  if(d.file){datei(d.file,d.ref==='alle:0'&&ESEL.size?'auswahl:0':d.ref);return}
 });
@@ -1062,9 +1124,11 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='suchq'){suchQ=t.value;render()}
  if(t.id==='afq'){AF.q=t.value;render()}
  if(t.id==='hwq'){hwQ=t.value;render()}
+ if(t.id==='hfq'){HF.q=t.value;render()}
  if(t.id==='ausbem')S.ausBem=t.value;
 });
 document.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.hf){HF[t.dataset.hf]=t.value;render();return}
  if(t.dataset.grund){const o=S.orders.find(x=>x.id===V.id);o.pos[+t.dataset.grund].grund=t.value;save();return}
  if(t.id==='kobj'){const o=S.objekte.find(x=>x.name===t.value);S.ausKopf.objekt=t.value;if(o){S.ausKopf.ks=o.ks}save();render();return}
  if(t.id==='kks'){S.ausKopf.ks=t.value;save();render();return}
@@ -1105,7 +1169,7 @@ async function sitzungStarten(){
 }
 async function abmelden(){
  try{liveKanal&&sb.removeChannel(liveKanal)}catch(e){}liveKanal=null;
- await sb.auth.signOut();S.me=null;geladen=false;FACE_OK=false;LOGIN.fehler='';V={v:'login'};
+ await sb.auth.signOut();S.me=null;S.als=null;save();geladen=false;FACE_OK=false;LOGIN.fehler='';V={v:'login'};
  ARTEN.forEach(([k,l])=>S[l]=[]);S.users=[];await sitzungStarten();
 }
 // App starten: zuerst ein Einmal-Zugang aus dem Link einlösen, sonst bestehende Sitzung verwenden
@@ -1118,7 +1182,7 @@ async function abmelden(){
   else LOGIN.fehler='Der Link ist ungültig oder abgelaufen. Bitte beim Admin einen neuen verlangen.'}
  await sitzungStarten();
  // Beim Zurückkehren in die App: am Handy erneut Face ID verlangen und Daten auffrischen
- document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.me&&geladen){if(isAdm()&&modus()==='handy')FACE_OK=false;if(!offlineGemeldet&&!syncLaeuft&&!syncT){try{await allesLaden()}catch(e){}}render()}});
+ document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.me&&geladen){if(echterAdm()&&modus()==='handy')FACE_OK=false;if(!offlineGemeldet&&!syncLaeuft&&!syncT){try{await allesLaden()}catch(e){}}render()}});
 })();
 
 </script>

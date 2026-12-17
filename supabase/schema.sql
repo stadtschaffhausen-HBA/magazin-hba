@@ -114,3 +114,29 @@ language sql stable security definer set search_path='' as $$ select exists(sele
 grant execute on function public.admin_vorhanden() to anon, authenticated;
 revoke execute on function public.ist_mitglied() from anon;
 revoke execute on function public.ist_admin() from anon;
+
+-- 17.12.2026: Neue Konten aus der App werden vorher in «anlagen» vorgemerkt.
+-- Grund: beim Anlegen kennt der Trigger die app_metadata noch nicht → «Registrierung geschlossen».
+create table if not exists public.anlagen(
+  email text primary key,
+  name text not null,
+  rolle text not null default 'mag' check (rolle in ('admin','mag')),
+  created_at timestamptz not null default now()
+);
+alter table public.anlagen enable row level security;
+create or replace function public.neues_konto() returns trigger
+language plpgsql security definer set search_path='' as $$
+declare a record;
+begin
+  if not exists(select 1 from public.profiles where rolle='admin') then
+    insert into public.profiles(id,name,rolle) values (new.id, coalesce(new.raw_user_meta_data->>'name','Admin'),'admin');
+    return new;
+  end if;
+  select * into a from public.anlagen where email=lower(new.email) and created_at > now() - interval '10 minutes';
+  if found then
+    insert into public.profiles(id,name,rolle) values (new.id, a.name, a.rolle);
+    delete from public.anlagen where email=a.email;
+    return new;
+  end if;
+  raise exception 'Registrierung geschlossen';
+end $$;
