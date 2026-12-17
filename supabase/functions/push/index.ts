@@ -1,5 +1,6 @@
 // Edge Function «push»: schickt Push-Nachrichten an Handys und PCs (Web-Push).
 // aktion "meldung": nur von der Datenbank (Trigger bei neuer Meldung), mit Geheimnis im Kopf x-push-geheim.
+//                   Hat die Meldung ein Feld «an» (Benutzer-ID), geht der Push nur an diesen Benutzer.
 //                   Empfänger = alle Geräte der Benutzer mit der Rolle der Meldung (admin oder mag).
 // aktion "test":    angemeldeter Benutzer schickt sich selbst eine Test-Nachricht auf alle eigenen Geräte.
 // Die Schlüssel liegen verschlüsselt im Supabase-Tresor (Vault), gelesen über die Funktion push_cfg().
@@ -61,7 +62,10 @@ Deno.serve(async (req) => {
       if (req.headers.get("x-push-geheim") !== k.geheim) return antwort({ fehler: "nicht erlaubt" }, 403);
       const m = body.msg || {};
       if (!["admin", "mag"].includes(m.to)) return antwort({ gesendet: 0 });
-      const { data: leute } = await admin.from("profiles").select("id").eq("rolle", m.to).not("gesperrt", "is", true);
+      // an = bestimmter Magaziner (vom Admin gewählt), sonst alle der Rolle
+      let q = admin.from("profiles").select("id").eq("rolle", m.to).not("gesperrt", "is", true);
+      if (m.an) q = q.eq("id", m.an);
+      const { data: leute } = await q;
       const ids = (leute || []).map((p) => p.id);
       if (!ids.length) return antwort({ gesendet: 0 });
       const { data: abos } = await admin.from("push_abos").select("endpoint,p256dh,auth").in("user_id", ids);
