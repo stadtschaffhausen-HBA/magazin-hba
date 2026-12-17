@@ -42,8 +42,12 @@ Deno.serve(async (req) => {
       const name = String(body.name || "").trim().slice(0, 60);
       const rolle = body.rolle === "admin" ? "admin" : "mag";
       if (!name) return antwort({ fehler: "Name fehlt" }, 400);
+      const email = `b-${zufall(6)}@magazin-hba.example.com`;
+      // Konto vormerken: die Datenbank lässt nur vorgemerkte Konten zu (Name und Rolle kommen von hier)
+      const { error: ve } = await admin.from("anlagen").insert({ email, name, rolle });
+      if (ve) return antwort({ fehler: "Vormerken fehlgeschlagen: " + ve.message }, 400);
       const { data, error } = await admin.auth.admin.createUser({
-        email: `b-${zufall(6)}@magazin-hba.example.com`, email_confirm: true,
+        email, email_confirm: true,
         app_metadata: { erstellt_von: "app", name, rolle },
       });
       if (error) return antwort({ fehler: error.message }, 400);
