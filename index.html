@@ -506,6 +506,29 @@ h2.dh:first-child{margin-top:4px}
 .pan.zu>*:not(h3){display:none}.pan.zu>h3{border-bottom:0}
 .zuk{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-weight:bold;color:inherit;cursor:pointer;text-align:left}
 .zuk .pf{width:16px;color:var(--g);font-size:14px}.zinfo{font-weight:normal;font-size:13px;color:var(--g);margin-left:6px}
+/* Handy-Dashboard kompakt */
+.dhaupt{display:flex;gap:8px;margin:2px 0 10px}
+.dhy{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--y);border:0;border-radius:12px;font-weight:bold;font-size:15px;min-height:50px;color:#000}
+.dhk{width:50px;height:50px;border-radius:12px;border:0;background:var(--k);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.dkm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.dkm button{background:#fff;border:1px solid var(--line);border-top:4px solid var(--line);border-radius:12px;padding:9px 10px 10px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:70px;color:var(--k)}
+.dkm .kz{display:flex;align-items:center;justify-content:space-between}.dkm .kz b{font-size:24px;line-height:1}
+.dkm .l{font-size:12.5px;font-weight:bold;line-height:1.2}
+.dkm .r{border-top-color:var(--rot)}.dkm .r b{color:var(--rot)}.dkm .p{border-top-color:var(--pe)}.dkm .o{border-top-color:var(--ol)}
+.dtabs{display:flex;background:#E8E8EA;border-radius:12px;padding:3px;gap:3px;margin-bottom:8px}
+.dtabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 2px;font-size:12.5px;font-weight:bold;color:var(--g);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.dtabs button.on{background:#fff;color:var(--k);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dtabs b{background:var(--k);color:#fff;border-radius:9px;padding:0 6px;font-size:11px}.dtabs b.rd{background:var(--rot)}
+.dzl{margin-bottom:10px}
+.dz{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #F0F0F0;padding:10px 12px;text-align:left;color:var(--k);min-height:58px}
+.dz .tx{flex:1;min-width:0}.dz .tx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dz.read .tx b{font-weight:normal}
+.dz .tx small{display:block;color:var(--g);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz .dmi{width:34px;height:34px}
+.dz .dr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.dz .dr small{font-size:11.5px;color:var(--g);display:flex;align-items:center;gap:5px}.dz .dr em{font-style:normal;font-size:12px;font-weight:bold;color:var(--pe)}
+.dz .dot{width:8px;height:8px;border-radius:50%;background:var(--rot);display:inline-block}
+.dd{width:40px;text-align:center;border-radius:8px;background:#F1F1F2;padding:3px 0;font-size:10.5px;flex:none}.dd b{display:block;font-size:16px}.dd.h{background:var(--y)}
+.dfuss{display:flex;justify-content:space-between;padding:4px 4px}.dfuss button{background:none;border:0;color:var(--pe);font-weight:bold;font-size:13px;padding:10px 8px}
 /* Magaziner am Tablet: schmale Leiste wie beim Admin */
 .mag.m-tablet .side{display:block;width:92px;background:var(--k);padding:6px 0;flex:none}
 .mag.m-tablet .side button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;background:none;border:0;color:#ccc;font-size:10.5px;padding:10px 2px;position:relative;border-left:4px solid transparent}
@@ -1444,9 +1467,11 @@ function mAktion(m){const [t,id]=m.ref||[];
  if(t==='nb'){const n=S.nbs.find(x=>x.id===id);return isAdm()&&n?.status==='gesendet'?'Bestellen':isAdm()&&n?.status==='erhalten'?'Abschliessen':'Ansehen'}
  if(t==='aus'){const a=S.ausg.find(x=>x.id===id);return isAdm()&&a&&!a.inAccess?'In Access':'Ansehen'}
  return 'Öffnen'}
-const kachel=(c,ic,z,l,sub,go,extra='')=>`<button class="dk ${c}" ${go?`data-go="${go}"`:''} ${extra}><span class="dk1"><span class="dki">${ico(ic,22)}</span>${z!==''?`<b>${z}</b>`:''}</span><span class="dkl">${esc(l)}</span><small>${esc(sub)}</small><span class="dkg">${ico('chevron-right',18)}</span></button>`;
+let KD=[];// Daten der Kacheln, fürs kompakte Handy-Dashboard
+const kachel=(c,ic,z,l,sub,go,extra='')=>(KD.push([c,ic,z,l,sub,go,extra]),`<button class="dk ${c}" ${go?`data-go="${go}"`:''} ${extra}><span class="dk1"><span class="dki">${ico(ic,22)}</span>${z!==''?`<b>${z}</b>`:''}</span><span class="dkl">${esc(l)}</span><small>${esc(sub)}</small><span class="dkg">${ico('chevron-right',18)}</span></button>`);
+let DTAB='glocke';// Handy: welcher Bereich unten offen ist
 function vDash(){
- const adm=isAdm(),r=adm?'admin':'mag';
+ KD=[];const adm=isAdm(),r=adm?'admin':'mag';
  const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'];
  const heuteL=S.orders.filter(o=>(adm?aktiv:['neu','nachrichten','ausliefern','abholung']).includes(o.status)&&heute(o.termin));
  const hT=heuteL.length?heuteL.filter(o=>o.bezug!=='Abholen').length+' Lieferung(en) · '+heuteL.filter(o=>o.bezug==='Abholen').length+' Abholung(en)':'keine Termine heute';
@@ -1491,6 +1516,21 @@ function vDash(){
  ${L.slice(0,8).map(m=>{const k=MKAT[mKat(m)];return `<div class="dm ${m.read?'read':''}"><span class="dot"></span><span class="dmi ${k[2]}">${ico(k[1],19)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}${m.von?' · '+esc(m.von):''}</small></span><span class="dt">${wann(m.t)}</span><button class="btn2 sm" data-openmsg="${m.id}">${mAktion(m)}</button></div>`}).join('')||'<div class="leer">Keine Meldungen in diesem Filter.</div>'}
  ${L.length>8?`<button class="dmehr" data-go="${adm?'ameld':'mmeld'}">${L.length-8} weitere Meldungen ›</button>`:''}
  ${un?'<button class="dmehr" data-allread>'+ico('check',16)+' Alle als gelesen markieren</button>':''}`:'<div class="leer">Noch keine Meldungen.</div>'}</div>`;
+ if(modus()==='handy'){
+  /* Handy kompakt: Hauptknopf + kleine Knöpfe, 6 Zahl-Kacheln im 3er-Raster, darunter umschaltbar Glocke | Termine | Nachschub (je max. 4) */
+  const D=KD.filter(Boolean),haupt=D.find(k=>k[0]==='y'),zahl=D.filter(k=>k[2]!=='');if(!adm)zahl.push(['','send',S.ausg.filter(a=>heute(a.t)).length,'Ausgaben heute','','mausgabe','']);const neben=D.filter(k=>k!==haupt&&k[2]==='');
+  const kn=k=>`<button class="dhk" ${k[5]?`data-go="${k[5]}"`:''} ${k[6]} title="${esc(k[3])}" aria-label="${esc(k[3])}">${ico(k[1],22)}</button>`;
+  const top=`<div class="dhaupt"><button class="dhy" data-go="${haupt[5]}">${ico(haupt[1],20)} ${esc(haupt[3])}</button>${neben.map(kn).join('')}</div>`;
+  const grid=`<div class="dkm">${zahl.slice(0,6).map(k=>`<button class="${k[0]}" ${k[5]?`data-go="${k[5]}"`:''} ${k[6]}><span class="kz">${ico(k[1],16)}<b>${k[2]}</b></span><span class="l">${esc(k[3].replace('Nachschub bestellen','Nachschub').replace('In Access übernehmen','In Access').replace('Aufträge erledigen','Aufträge').replace('Nachschub unterwegs','Unterwegs').replace('Ausgaben heute','Ausgaben'))}</span></button>`).join('')}</div>`;
+  const auf=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten','gerichtet'].includes(o.status)).sort((a,b)=>a.termin<b.termin?-1:1);
+  const nbL=S.nbs.filter(n=>['bestellt','teil'].includes(n.status));
+  const tabs=[['glocke','🔔 Glocke',un],['termine','📅 Termine',auf.length],['nb','🚚 Nachschub',nbL.length]];
+  let inhalt='';
+  if(DTAB==='glocke')inhalt=(alle.slice(0,4).map(m=>{const k=MKAT[mKat(m)];return `<button class="dz ${m.read?'read':''}" data-openmsg="${m.id}"><span class="dmi ${k[2]}">${ico(k[1],17)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}</small></span><span class="dr"><small>${m.read?'':'<i class="dot"></i>'}${heute(m.t)?zeit(m.t):dch(m.t).slice(0,6)}</small><em>${mAktion(m)} ›</em></span></button>`}).join('')||'<div class="leer">Keine Meldungen.</div>')+`<div class="dfuss"><button data-go="${adm?'ameld':'mmeld'}">Alle ${alle.length} Meldungen ›</button>${un?'<button data-allread>✓ Alle gelesen</button>':''}</div>`;
+  if(DTAB==='termine')inhalt=(auf.slice(0,4).map(o=>{const d=new Date(o.termin);return `<button class="dz" data-go="${adm?'aauftrag':'mauftrag'}" data-id="${o.id}"><span class="dd ${heute(d)?'h':''}">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="tx"><b>${esc(o.objekt)}</b><small>${esc(o.nr)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'}</small></span><span class="dr">${oChip(o)}</span></button>`}).join('')||'<div class="leer">Keine Termine.</div>')+`<div class="dfuss"><button data-go="${adm?'aauftraege':'mauftraege'}">Alle Aufträge ›</button></div>`;
+  if(DTAB==='nb')inhalt=(nbL.slice(0,4).map(n=>`<button class="dz" data-go="${adm?'anbdet':'mnachschub'}" data-id="${n.id}" ${adm?'':'data-tab="unterwegs"'}><span class="dmi p">${ico('truck',17)}</span><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel${n.liefertermin?' · erwartet '+kurzTag(n.liefertermin):''}</small></span><span class="dr">${nChip(n)}</span></button>`).join('')||'<div class="leer">Nichts unterwegs.</div>')+`<div class="dfuss"><button data-go="${adm?'anb':'mnachschub'}" ${adm?'':'data-tab="unterwegs"'}>Alle Nachbestellungen ›</button></div>`;
+  return shell('Dashboard',gruss()+', '+(wer()||'').split(' ')[0],null,`${top}${grid}<div class="dtabs">${tabs.map(t=>`<button class="${DTAB===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='glocke'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
+ }
  const rechts=dashTermine(adm?'aauftrag':'mauftrag')+dashNb(adm?'anbdet':'mnachschub',adm?'':'unterwegs');
  return shell(gruss()+', '+(wer()||'').split(' ')[0],modus()==='handy'?dwt(new Date()):(adm?'Admin · ':'')+dwt(new Date())+' · Magazin HBA',null,
   `<h2 class="dh">${ico('layout-dashboard',16)} Arbeiten</h2><div class="dks">${K.join('')}</div>
@@ -2054,6 +2094,7 @@ document.addEventListener('click',async e=>{
  if(d.openmsg){const m=S.msgs.find(x=>x.id===d.openmsg);m.read=true;save();const [t,id]=m.ref||[];
   if(isAdm())go(t==='order'?'aauftrag':t==='nb'?'anbdet':t==='aus'?'aausdet':'aeingang',{id});else go(t==='order'?'mauftrag':t==='nb'?'mnachschub':'mmeld',{id,tab:t==='nb'?'unterwegs':undefined});return}
  if(d.zu){S.zu=S.zu||{};S.zu[d.zu]=!S.zu[d.zu];save();render();return}
+ if(d.dtab){DTAB=d.dtab;render();return}
  if(d.dfilt){DFILT=d.dfilt;render();return}
  if(d.allread!==undefined){S.msgs.forEach(m=>{if(fuerMich(m,isAdm()?'admin':'mag'))m.read=true});save();render();return}
  // Richten
