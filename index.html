@@ -604,11 +604,26 @@ function histFilter(list,tKey,mitHw){
 /* ===== Meldungen (in der App; Push und Mail folgen in Phase 2) ===== */
 let toastT;
 function toast(txt){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=txt;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3200)}
-function melden(to,titel,text,ref,anh){
- S.msgs.unshift({id:uid('m'),to,titel,text,ref,t:Date.now(),read:false,von:wer(),anh:!!anh});
- save();toast('🔔 Gesendet '+(to==='admin'?'an Admin':'an Magazin')+': '+titel);
+// an = Benutzer-ID eines bestimmten Magaziners (leer = alle Magaziner)
+function melden(to,titel,text,ref,anh,an){
+ S.msgs.unshift({id:uid('m'),to,titel,text,ref,t:Date.now(),read:false,von:wer(),anh:!!anh,...(an?{an}:{})});
+ const wem=to==='admin'?'an Admin':an?'an '+(S.users.find(u=>u.id===an)?.name||'Magaziner'):'an alle Magaziner';
+ save();toast('🔔 Gesendet '+wem+': '+titel);
 }
-const ungelesen=r=>S.msgs.filter(m=>m.to===r&&!m.read).length;
+// Ist diese Meldung für mich? Meldungen an einen bestimmten Magaziner sieht nur dieser
+// (der Admin in der Magaziner-Ansicht «als ich» sieht alle).
+function fuerMich(m,r){
+ if(m.to!==r)return false;if(r!=='mag'||!m.an)return true;
+ const als=alsUser();if(als)return m.an===als.id;return echterAdm()||m.an===S.me;
+}
+// Auswahl «Empfänger» beim Senden ans Magazin
+const magaziner=()=>S.users.filter(u=>u.rolle==='mag'&&!u.gesperrt);
+function empfWahl(def){
+ const L=magaziner();if(L.length<2&&!def)return '';
+ return `<label class="f"><span>Empfänger (Glocke + Push)</span><select id="empf"><option value="">Alle Magaziner</option>${L.map(u=>`<option value="${u.id}" ${def===u.id?'selected':''}>${esc(u.name)}</option>`).join('')}</select></label>`;
+}
+const empf=()=>$('#empf')?.value||'';
+const ungelesen=r=>S.msgs.filter(m=>fuerMich(m,r)&&!m.read).length;
 
 /* ===== Push-Nachrichten (Web-Push) =====
    Der Server (Edge Function «push») schickt bei jeder neuen Meldung eine Nachricht an alle Geräte
@@ -700,7 +715,7 @@ function pdfKarte(e){
  <div class="list" style="box-shadow:none;padding:0"><div class="li"><span>Besteller</span><b>${esc(e.besteller)}</b></div><div class="li"><span>Kostenstelle</span><b>${esc(e.ks)}</b></div><div class="li"><span>Bezugsart · Termin</span><b>${esc(e.bezug)} · ${e.termin?dwt(e.termin):'–'}</b></div>${e.adresse?`<div class="li"><span>Lieferadresse</span><b>${esc(e.adresse)}</b></div>`:''}${e.bem?`<div class="li"><span>Bemerkung</span><b>${esc(e.bem)}</b></div>`:''}</div>
  <h2>Positionen</h2>${e.pos.map(p=>{const a=artX(p.artnr);return `<div class="chk"><span class="box"></span><span>${p.menge} ${esc(p.einheit)} · ${p.artnr||''} ${esc(p.name)}${!p.artnr?' <span class="chip c-ger">eigener</span>':''}${p.bem?`<br><span class="nr">${esc(p.bem)}</span>`:''}</span><span class="loc">${a?ortKurz(a.ort):p.artnr?'nicht im Artikelstamm':'–'}</span></div>`}).join('')}
  ${S.orders.some(o=>o.nr===e.nr)?'<div class="warn">Diese Bestell-Nr. ist schon im Tool.</div>':''}
- <button class="btn" data-pdfsend>An Magazin senden 🔔</button></div>`;
+ ${empfWahl('')}<button class="btn" data-pdfsend>An Magazin senden 🔔</button></div>`;
 }
 /* PDF lesen: Zeilen nach Höhe gruppieren, Spalten über die Kopfzeile «Pos. Menge Einheit …» zuordnen */
 async function pdfLesen(file){
@@ -1009,7 +1024,7 @@ function vMStart(){
  const zuTun=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)).sort((a,b)=>a.termin<b.termin?-1:1);
  const wartet=S.orders.filter(o=>o.status==='warten').length;
  const unterwegs=S.nbs.filter(n=>['bestellt','teil'].includes(n.status)).length;
- const msgs=S.msgs.filter(m=>m.to==='mag'&&!m.read).slice(0,3);
+ const msgs=S.msgs.filter(m=>fuerMich(m,'mag')&&!m.read).slice(0,3);
  const icon={neu:'✅',nachrichten:'↺',ausliefern:'🚚',abholung:'🏃'};
  const items=[...zuTun.map(o=>`<button class="it" data-go="mauftrag" data-id="${o.id}"><span class="ic">${icon[o.status]}</span><span class="tx"><b>${esc(o.objekt)}</b><small>${esc(o.nr)} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${kurzTag(o.termin)}</small></span>${o.status==='neu'?'<span class="chip c-neu">Richten</span>':oChip(o)}</button>`),
   ...msgs.filter(m=>!(m.ref?.[0]==='order'&&zuTun.some(o=>o.id===m.ref[1]))).map(m=>`<button class="it" data-openmsg="${m.id}"><span class="ic">🔔</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}</small></span><span class="chip c-rot">Neu</span></button>`)];
@@ -1191,7 +1206,7 @@ function vMOrt(){
  <button class="btn" data-saveort="${a.nr}">Speichern</button>`);
 }
 function vMeld(){
- const r=isAdm()?'admin':'mag';const list=S.msgs.filter(m=>m.to===r);
+ const r=isAdm()?'admin':'mag';const list=S.msgs.filter(m=>fuerMich(m,r));
  return shell('Meldungen','',isAdm()?'aeingang':'mstart',`<div class="list tight">${list.map(m=>`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${m.read?'·':'🔔'}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
  ${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}
  <div style="margin-top:18px"></div>${pushKarte()}
@@ -1293,7 +1308,7 @@ function vAAuftrag(){
   rechts=`<div class="card"><div class="ti">Entscheid</div>${fehl.length?`<div class="bad" style="margin-bottom:6px">Es fehlen: ${fehl.map(p=>`${p.menge-p.ger} ${esc(p.einheit)} ${esc(p.name)}`).join(', ')}</div>`:'<div class="ok" style="margin-bottom:6px">Alles vollständig gerichtet.</div>'}
   ${opt.map(([k,t,s])=>`<button class="dec ${entsch===k?'rec':''}" data-ent="${k}"><b>${t}</b>${s}</button>`).join('')}
   <label class="f" style="margin-top:10px"><span>Nachricht an Magaziner</span><textarea id="atext" rows="2">${entsch==='abholung'?'Hauswart holt ab.':entsch==='warten'?'Bitte warten, bis der Nachschub da ist.':'Bitte am '+dwt(o.termin)+' liefern.'}${fehl.length&&entsch!=='warten'?' Rest folgt nach Eingang.':''}</textarea></label>
-  <button class="btn" data-entsch="${entsch}">An Magaziner senden</button></div>`}
+  ${empfWahl(o.an||'')}<button class="btn" data-entsch="${entsch}">An Magaziner senden</button></div>`}
  else if(['ausliefern','abholung'].includes(o.status))rechts=`<div class="card"><div class="ti">Beim Magazin</div><p>Wartet auf «${o.status==='abholung'?'Abgeholt':'Ausgeliefert'}» vom Magaziner.</p><button class="btn2" data-adminausg>Selbst als erledigt bestätigen</button></div>`;
  else if(o.status==='ausgeliefert')rechts=`<div class="card"><div class="ti">Abschluss</div><p>Dateien herunterladen und in der Access-Materialverwaltung einlesen.</p>${dateiKnoepfe('order:'+o.id)}<button class="btn" data-abschluss>In Access übernommen · abschliessen</button></div>`;
  else if(['neu','nachrichten'].includes(o.status))rechts=`<div class="card"><div class="ti">Im Magazin</div><p>Der Magaziner ${o.status==='neu'?'richtet den Auftrag':'richtet die Nachlieferung'}.</p></div>`;
@@ -1311,7 +1326,7 @@ function vANbDet(){
  const pos=[...n.pos].sort((a,b)=>artX(a.artnr).lieferant<artX(b.artnr).lieferant?-1:1);
  const tab=`<div class="scroll"><table><tr><th>Nr.</th><th>Artikel</th><th>VPE</th><th>Pal.</th><th>Lieferant</th><th>Erhalten</th></tr>${pos.map(p=>{const a=artX(p.artnr);return `<tr><td>${a.nr}</td><td>${esc(a.name)}</td><td>${p.vpe||'–'}</td><td>${p.pal||'–'}</td><td>${esc(a.lieferant)}</td><td>${p.erh===null?'–':p.erh}</td></tr>`}).join('')}</table></div>`;
  const form=n.status==='gesendet'?`<div class="card"><div class="ti">Bestellt melden</div><label class="f"><span>Voraussichtlicher Liefertermin</span><input type="date" id="nblt" value="${isoLokal(plusTage(5))}"></label>
- <label class="f"><span>Bestellbestätigung (Datei anhängen)</span><input type="file" id="nbbest"></label><label class="f"><span>Nachricht an Magaziner</span><textarea id="nbmsg" rows="2">Ist bestellt.</textarea></label><button class="btn" data-nbbestellt="${n.id}">An Magaziner senden</button></div>`
+ <label class="f"><span>Bestellbestätigung (Datei anhängen)</span><input type="file" id="nbbest"></label><label class="f"><span>Nachricht an Magaziner</span><textarea id="nbmsg" rows="2">Ist bestellt.</textarea></label>${empfWahl(S.users.find(u=>u.rolle==='mag'&&u.name===n.von)?.id||'')}<button class="btn" data-nbbestellt="${n.id}">An Magaziner senden</button></div>`
  :`<div class="card"><div class="ti">${NSTAT[n.status][0]}</div><p>${n.liefertermin?'Liefertermin '+dwt(n.liefertermin):''}${n.bestaetigung?`<br><button class="linkbtn" data-bestdl="${n.id}">📎 ${esc(n.bestaetigung)}</button>`:''}</p>${n.status==='erhalten'?`<button class="btn" data-nbab="${n.id}">Abschliessen</button>`:''}</div>`;
  return shell('Nachschub '+n.nr,'','anb',`<div class="cols"><div class="card"><div class="nr">erfasst von ${vonText(n)} · ${datZeit(n.gesendet)}${n.bem?' · «'+esc(n.bem)+'»':''}</div><div class="ti">Nachschub · ${n.pos.length} Artikel ${nChip(n)}</div>${tab}<p class="muted">Nach Lieferant geordnet.</p>${dateiKnoepfe('nb:'+n.id)}</div>${form}</div>`);
 }
@@ -1814,7 +1829,7 @@ document.addEventListener('click',async e=>{
  if(d.go){if(['mausgabe','mnachschub'].includes(d.go)&&V.v!==d.go){listQ='';listGrp=''}go(d.go,{id:d.id,nr:d.nr,tab:d.tab,step:d.step?+d.step:undefined,korb:d.korb});return}
  if(d.openmsg){const m=S.msgs.find(x=>x.id===d.openmsg);m.read=true;save();const [t,id]=m.ref||[];
   if(isAdm())go(t==='order'?'aauftrag':t==='nb'?'anbdet':t==='aus'?'aausdet':'aeingang',{id});else go(t==='order'?'mauftrag':t==='nb'?'mnachschub':'mmeld',{id,tab:t==='nb'?'unterwegs':undefined});return}
- if(d.allread!==undefined){S.msgs.forEach(m=>{if(m.to===(isAdm()?'admin':'mag'))m.read=true});save();render();return}
+ if(d.allread!==undefined){S.msgs.forEach(m=>{if(fuerMich(m,isAdm()?'admin':'mag'))m.read=true});save();render();return}
  // Richten
  if(d.iconwahl){if(!iconPfad(d.iconwahl))return;S.einst.icon=d.iconwahl;save();iconAnwenden(d.iconwahl);toast('✓ App-Icon: '+iconTitel(d.iconwahl));render();return}
  if(d.ortan!==undefined){S.zeigeOrt=!S.zeigeOrt;save();render();return}
@@ -1873,16 +1888,16 @@ document.addEventListener('click',async e=>{
  // Admin
  if(d.pdfsend!==undefined){const e2=pdfErg;let nr=e2.nr||'PDF-'+Date.now();if(S.orders.some(o=>o.nr===nr))nr+='-2';
   const o={id:uid('o'),nr,objekt:e2.objekt,besteller:e2.besteller,ks:e2.ks,bezug:/Abh/i.test(e2.bezug)?'Abholen':'Lieferung',termin:e2.termin||isoLokal(plusTage(3)),adresse:e2.adresse,bem:e2.bem,status:'neu',inAccess:false,pos:e2.pos.map(p=>({artnr:p.artnr,name:p.name,menge:p.menge,einheit:p.einheit,bem:p.bem||'',ger:null,grund:''})),log:[]};
-  log(o,'PDF hochgeladen, an Magazin gesendet');S.orders.unshift(o);pdfErg=null;melden('mag','Neue Bestellung',o.nr+' · '+o.objekt+' · '+o.pos.length+' Positionen',['order',o.id]);go('aeingang');return}
+  const an=empf();if(an)o.an=an;log(o,'PDF hochgeladen, an '+(an?S.users.find(u=>u.id===an)?.name:'Magazin')+' gesendet');S.orders.unshift(o);pdfErg=null;melden('mag','Neue Bestellung',o.nr+' · '+o.objekt+' · '+o.pos.length+' Positionen',['order',o.id],false,an);go('aeingang');return}
  if(d.ent){entsch=d.ent;render();return}
  if(d.entsch){const o=S.orders.find(x=>x.id===V.id);o.restOffen=d.entsch!=='warten'&&fehlPos(o).length>0;o.status=d.entsch;o.adminText=$('#atext').value;
-  const t={ausliefern:'Bitte liefern',abholung:'Hauswart holt ab',warten:'Warten auf Nachschub'}[d.entsch];log(o,t);melden('mag',t,o.nr+' · '+o.objekt+' · '+o.adminText,['order',o.id]);entsch=null;go('aeingang');return}
+  const t={ausliefern:'Bitte liefern',abholung:'Hauswart holt ab',warten:'Warten auf Nachschub'}[d.entsch];const an=empf();if(an)o.an=an;else delete o.an;log(o,t);melden('mag',t,o.nr+' · '+o.objekt+' · '+o.adminText,['order',o.id],false,an);entsch=null;go('aeingang');return}
  if(d.adminausg!==undefined){const o=S.orders.find(x=>x.id===V.id);o.pos.forEach(p=>p.geliefert=p.ger||0);if(o.restOffen&&fehlPos(o).length){o.status='warten';log(o,'Teil ausgeliefert (vom Admin bestätigt), Rest offen')}else{o.status='ausgeliefert';log(o,'ausgeliefert (vom Admin bestätigt)')}save();render();return}
  if(d.abschluss!==undefined){const o=S.orders.find(x=>x.id===V.id);o.status='abgeschlossen';o.inAccess=true;log(o,'in Access übernommen, abgeschlossen');save();go('aeingang');return}
  if(d.nbbestellt){const n=S.nbs.find(x=>x.id===d.nbbestellt);const f=$('#nbbest').files[0];
   if(f){b.disabled=true;const pfad='nb/'+n.id+'/'+f.name.replace(/[^\w.\-]+/g,'_');const {error}=await sb.storage.from('dateien').upload(pfad,f,{upsert:true});if(error){b.disabled=false;toast('⚠️ Datei konnte nicht hochgeladen werden: '+error.message);return}n.bestaetigung=f.name;n.bestPfad=pfad}
   n.status='bestellt';n.liefertermin=$('#nblt').value;n.nachricht=$('#nbmsg').value;
-  melden('mag','Nachschub bestellt',n.nr+' · voraussichtlich '+dwt(n.liefertermin)+' · '+n.nachricht,['nb',n.id]);go('aeingang');return}
+  melden('mag','Nachschub bestellt',n.nr+' · voraussichtlich '+dwt(n.liefertermin)+' · '+n.nachricht,['nb',n.id],false,empf());go('aeingang');return}
  if(d.nbab){const n=S.nbs.find(x=>x.id===d.nbab);n.status='abgeschlossen';save();go('aeingang');return}
  if(d.ausacc){S.ausg.find(x=>x.id===d.ausacc).inAccess=true;save();go('aeingang');return}
  if(d.bulk){if(d.bulk==='none')SEL.clear();else{if(!SEL.size){toast('Zuerst Artikel wählen');return}S.articles.forEach(a=>{if(SEL.has(a.nr))a.shop=d.bulk==='shopja'});toast(SEL.size+' Artikel '+(d.bulk==='shopja'?'ins Sortiment':'aus dem Sortiment'));save()}render();return}
