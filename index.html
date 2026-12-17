@@ -411,6 +411,12 @@ label.f input[readonly]{color:var(--g)}
 .scantipp{display:flex;gap:8px;margin-top:8px}.scantipp input{flex:1;border:0;border-radius:10px;padding:12px;font-size:16px}.scantipp button{border:0;border-radius:10px;background:var(--y);font-weight:bold;padding:0 18px}
 .tbk{display:flex;gap:12px;align-items:center}.em.gr{width:64px;height:64px;font-size:32px}.tbk .ok{color:#1E7B34;font-weight:bold;font-size:13px}
 .qty .qv{display:flex;flex-direction:column;align-items:center}.qty .qv small{font-size:12px;color:var(--g)}
+.pz-ok{background:#DDF2E1;color:#1d6b30}.pz-neu{background:#D9ECF5;color:var(--pe)}
+.chk.pzoffen{background:#FFFBE0;margin:0 -8px;padding-left:8px;padding-right:8px;width:calc(100% + 16px)}
+.pzpdf{background:#F1F1F1;border-radius:10px;padding:10px;margin:6px 0 4px;font-size:15px}
+.pzprog{height:6px;background:#ddd;border-radius:3px;margin:2px 0 8px}.pzprog i{display:block;height:6px;background:var(--k);border-radius:3px}
+.btn2.pzneu{background:#D9ECF5;border-color:#9cc}
+.pzfuss{display:flex;justify-content:space-between;margin-top:10px}.lnk{background:none;border:0;font:inherit;font-weight:bold;padding:8px 4px;cursor:pointer}
 .hinw{background:#FFF7CC;border:1px solid #E8D200;border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
 .zuo{flex:none;border:0;background:var(--y);border-radius:8px;padding:8px 10px;font-weight:bold;font-size:13px}
 .qrk{display:flex;gap:12px;align-items:center}.qrimg{width:110px;height:110px;flex:none}.qrimg img{width:100%;height:100%;display:block}
@@ -510,10 +516,10 @@ const plusTage=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 /* ===== Datenstand ===== */
 // Gemeinsame Daten kommen aus dem Online-Speicher; nur Geräte-Einstellungen und Warenkörbe bleiben lokal.
 const LOKAL=['zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','seq','test'];
-function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
+function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},pdfZuo:{},cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
 let S=leerStand();
 try{const L=JSON.parse(localStorage.getItem(KEY)||'{}');LOKAL.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]})}catch(e){}
-S.cart=S.cart||{nb:[],aus:[]};
+S.cart=S.cart||{nb:[],aus:[]};S.pdfZuo=S.pdfZuo||{};
 // Standardwerte für Einstellungen
 if(S.zeigeOrt===undefined)S.zeigeOrt=false;S.ansicht=S.ansicht||'auto';
 // Speichern: lokale Teile sofort, gemeinsame Daten kurz danach online (nur was sich geändert hat)
@@ -523,7 +529,7 @@ const save=()=>{try{const L={};LOKAL.forEach(k=>L[k]=S[k]);localStorage.setItem(
 /* Welche Liste im Speicher zu welcher Dokument-Art gehört (Art, Liste, Schlüssel-Feld) */
 const ARTEN=[['order','orders','id'],['nb','nbs','id'],['aus','ausg','id'],['msg','msgs','id'],['art','articles','nr'],['hw','hw','name'],['obj','objekte','name'],['ks','ks','nr']];
 const CACHE={};let geladen=false,syncLaeuft=false,syncNochmal=false,offlineGemeldet=false;
-function cfgDocs(){return [['lagerorte',S.lagerorte],['einst',S.einst]]}
+function cfgDocs(){return [['lagerorte',S.lagerorte],['einst',S.einst],['pdfzuo',S.pdfZuo]]}
 async function sync(){
  if(!geladen||!S.me)return;
  if(syncLaeuft){syncNochmal=true;return}syncLaeuft=true;
@@ -543,7 +549,7 @@ async function sync(){
 const SORT={orders:(a,b)=>(b.log?.[0]?.t||0)-(a.log?.[0]?.t||0),nbs:(a,b)=>(b.gesendet||0)-(a.gesendet||0),ausg:(a,b)=>(b.t||0)-(a.t||0),msgs:(a,b)=>(b.t||0)-(a.t||0),articles:(a,b)=>a.nr-b.nr};
 // Ein Dokument (von der Datenbank oder Live-Änderung) in den Speicher übernehmen
 function docUebernehmen(k,id,doc,loeschen){
- if(k==='cfg'){if(!loeschen&&doc){if(id==='lagerorte')S.lagerorte=doc;if(id==='einst'){S.einst=doc;if(doc.icon)iconAnwenden(doc.icon)}CACHE['cfg|'+id]=JSON.stringify(doc)}return}
+ if(k==='cfg'){if(!loeschen&&doc){if(id==='lagerorte')S.lagerorte=doc;if(id==='einst'){S.einst=doc;if(doc.icon)iconAnwenden(doc.icon)}if(id==='pdfzuo')S.pdfZuo=doc;CACHE['cfg|'+id]=JSON.stringify(doc)}return}
  const a=ARTEN.find(x=>x[0]===k);if(!a)return;const [,l,f]=a;const L=S[l];const i=L.findIndex(x=>String(x[f])===String(id));
  if(loeschen){if(i>=0)L.splice(i,1);delete CACHE[k+'|'+id];return}
  CACHE[k+'|'+id]=JSON.stringify(doc);
@@ -713,9 +719,94 @@ function teilDialog(o,i){
 function pdfKarte(e){
  return `<div class="card"><div class="nr">Erkannt aus «${esc(e.datei)}» · <b style="color:#5a5400">✓ ${e.pos.length} Positionen</b></div><div class="ti">${esc(e.nr||'ohne Nummer')} · ${esc(e.objekt)}</div>
  <div class="list" style="box-shadow:none;padding:0"><div class="li"><span>Besteller</span><b>${esc(e.besteller)}</b></div><div class="li"><span>Kostenstelle</span><b>${esc(e.ks)}</b></div><div class="li"><span>Bezugsart · Termin</span><b>${esc(e.bezug)} · ${e.termin?dwt(e.termin):'–'}</b></div>${e.adresse?`<div class="li"><span>Lieferadresse</span><b>${esc(e.adresse)}</b></div>`:''}${e.bem?`<div class="li"><span>Bemerkung</span><b>${esc(e.bem)}</b></div>`:''}</div>
- <h2>Positionen</h2>${e.pos.map(p=>{const a=artX(p.artnr);return `<div class="chk"><span class="box"></span><span>${p.menge} ${esc(p.einheit)} · ${p.artnr||''} ${esc(p.name)}${!p.artnr?' <span class="chip c-ger">eigener</span>':''}${p.bem?`<br><span class="nr">${esc(p.bem)}</span>`:''}</span><span class="loc">${a?ortKurz(a.ort):p.artnr?'nicht im Artikelstamm':'–'}</span></div>`}).join('')}
+ ${pdfOffen(e).length?`<div class="hinw pzban"><b>⚠ ${pdfOffen(e).length===1?'1 Position kennt':pdfOffen(e).length+' Positionen kennt'} die App nicht.</b><br>Passenden Artikel wählen oder neu anlegen.<br><button class="zuo" data-pdfzuo="alle" style="margin-top:6px">Jetzt zuordnen ›</button></div>`:''}
+ <h2>Positionen</h2>${e.pos.map((p,i)=>{const a=p.artnr?art(p.artnr):null;
+  const chip=p.offen?`<br><span class="tag">? ${p.pdfNr?'Nr. '+p.pdfNr+' nicht im Artikelstamm':'unbekannt'}</span>`
+   :p.zuo==='neu'?' <span class="chip pz-neu">＋ neu angelegt</span>':p.zuo==='gewaehlt'||p.zuo==='gemerkt'?` <span class="chip pz-ok">✓ ${p.zuo==='gemerkt'?'gemerkt':'zugeordnet'}</span>`:!p.artnr?' <span class="chip c-ger">eigener</span>':'';
+  const imPdf=p.zuo&&p.zuo!=='eigen'&&p.pdfName&&p.pdfName!==p.name?`<br><span class="nr">im PDF: «${esc((p.pdfNr?p.pdfNr+' ':'')+p.pdfName)}»</span>`:'';
+  return `<div class="chk${p.offen?' pzoffen':''}"><span class="box"></span><span style="flex:1">${p.menge} ${esc(p.einheit)} · ${p.artnr||''} ${esc(p.name)}${chip}${imPdf}${p.bem?`<br><span class="nr">${esc(p.bem)}</span>`:''}</span>${p.offen||p.zuo?`<button class="${p.offen?'zuo':'att'}" data-pdfzuo="${i}" aria-label="Artikel zuordnen">${p.offen?'Zuordnen':'✎'}</button>`:`<span class="loc">${a?ortKurz(a.ort):'–'}</span>`}</div>`}).join('')}
  ${S.orders.some(o=>o.nr===e.nr)?'<div class="warn">Diese Bestell-Nr. ist schon im Tool.</div>':''}
- ${empfWahl('')}<button class="btn" data-pdfsend>An Magazin senden 🔔</button></div>`;
+ ${empfWahl('')}${e.warnOffen&&pdfOffen(e).length?`<div class="warn">${pdfOffen(e).length} Position${pdfOffen(e).length>1?'en':''} ohne Artikel. Nochmals tippen, um trotzdem zu senden.</div>`:''}<button class="btn" data-pdfsend>An Magazin senden 🔔</button></div>`;
+}
+/* ===== Unbekannte Positionen im Bestell-PDF zuordnen =====
+   Eine Position ist «offen», wenn sie keine Artikelnummer hat oder die Nummer nicht im Artikelstamm steht.
+   Der Admin wählt einen passenden Artikel, legt einen neuen an oder lässt sie als eigenen Artikel.
+   «Zuordnung merken» speichert PDF-Text → Artikelnummer gemeinsam (cfg «pdfzuo»): nächstes PDF ordnet automatisch zu. */
+const pdfOffen=e=>(e?.pos||[]).filter(p=>p.offen);
+const pzNorm=t=>String(t||'').toLowerCase().replace(/[^\wäöüéèàç]+/g,' ').trim();
+const pzKey=p=>(p.pdfNr||'')+'|'+pzNorm(p.pdfName);
+const artAktiv=a=>a&&a.aktiv!==false&&!a.zusammengelegtIn;
+function pdfPruefen(e){
+ e.pos.forEach(p=>{
+  p.pdfName=p.pdfName??p.name;p.pdfNr=p.pdfNr??p.artnr;
+  if(p.artnr&&art(p.artnr)){p.offen=false;return}
+  const g=S.pdfZuo[pzKey(p)],a=g&&art(g);
+  if(a){p.artnr=a.nr;p.name=a.name;p.zuo='gemerkt';p.offen=false;return}
+  p.artnr=null;p.offen=true});
+ return e;
+}
+// Vorschläge: gemeinsame Wörter im Namen (auch Wortanfänge), aktive Artikel zuerst
+function pzVorschlaege(p){
+ const w=pzNorm(p.pdfName).split(' ').filter(x=>x.length>=3&&!/^\d+$/.test(x));if(!w.length)return [];
+ return S.articles.filter(artAktiv).map(a=>{const n=pzNorm(a.name+' '+(a.gruppe||'')).split(' ');let sc=0;
+   w.forEach(x=>{if(n.includes(x))sc+=2;else if(n.some(y=>y.length>=4&&x.length>=4&&(y.startsWith(x.slice(0,4))||x.startsWith(y.slice(0,4)))))sc+=1});
+   return {a,sc:sc+(a.shop?.5:0)}}).filter(x=>x.sc>=1.5).sort((x,y)=>y.sc-x.sc).slice(0,3).map(x=>x.a);
+}
+function pzZeile(a,knopf){return `<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${a.nr} · ${esc(a.einheit||a.vpe||'')}${a.ort?' · '+esc(ortKurz(a.ort)):''}${a.shop?'':' · <span class="tag">nicht im Sortiment</span>'}</small></span><button class="zuo" data-pzw="${a.nr}">${knopf}</button></div>`}
+let pzMerken=true;
+function pdfZuordnen(start){
+ const e=pdfErg;if(!e)return;
+ // «alle»: der Reihe nach durch alle offenen; Zahl: nur diese eine Position
+ const einzeln=start!=='alle';
+ let liste=einzeln?[+start]:e.pos.map((p,i)=>p.offen?i:-1).filter(i=>i>=0);if(!liste.length)return;
+ let k=0,q='',modus='wahl';
+ const m=document.createElement('div');m.className='modal';
+ const p=()=>e.pos[liste[k]];
+ const fertig=()=>{m.remove();$('#pdferg').innerHTML=pdfKarte(e);const r=pdfOffen(e).length;
+  if(!einzeln)toast(r?r+' Position'+(r>1?'en':'')+' noch offen':'✓ Alle Positionen zugeordnet')};
+ const weiter=()=>{if(k<liste.length-1){k++;q='';modus='wahl';draw()}else fertig()};
+ const draw=()=>{const P=p();
+  if(modus==='neu'){
+   const gr=[...new Set(S.articles.map(a=>a.gruppe).filter(Boolean))].sort(),lf=[...new Set(S.articles.map(a=>a.lieferant).filter(Boolean))].sort();
+   m.innerHTML=`<div role="dialog" aria-label="Neuer Artikel"><div class="ti">＋ Neuer Artikel (aus PDF)</div>
+   <label class="f"><span>Bezeichnung</span><input id="pzn" value="${esc(P.pdfName)}"></label>
+   <div class="row"><label class="f"><span>Gruppe</span><select id="pzg">${gr.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label><label class="f"><span>Einheit</span><input id="pze" value="${esc(P.einheit||'Stk.')}"></label></div>
+   <label class="f"><span>Verpackung / VPE</span><input id="pzv" value="${esc(P.verp||P.einheit||'Stk.')}"></label>
+   <label class="f"><span>Lieferant</span><select id="pzl"><option value="">– später wählen –</option>${lf.map(g=>`<option>${esc(g)}</option>`).join('')}</select></label>
+   <label class="rad"><input type="checkbox" id="pzs"> Im Shop sichtbar</label>
+   <button class="btn" data-pzanlegen>Anlegen und zuordnen</button><p class="muted" style="margin:6px 0 0">Die Nummer kommt automatisch (ab 90001). Lagerort, Bild usw. später unter Artikel ergänzen.</p>
+   <button class="btn2" data-pzzur>‹ Zurück</button></div>`;
+   if(window.innerWidth>=700)m.querySelector('#pzn').focus();return}
+  const vs=pzVorschlaege(P),vsNr=new Set(vs.map(a=>a.nr));
+  const tr=q?S.articles.filter(a=>(a.name+' '+a.nr+' '+(a.gruppe||'')).toLowerCase().includes(q.toLowerCase())).sort((x,y)=>(artAktiv(y)-artAktiv(x))).slice(0,40):[];
+  m.innerHTML=`<div role="dialog" aria-label="Unbekannte Position"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="ti">Unbekannte Position</div>${liste.length>1?`<span class="nr">${k+1} von ${liste.length}</span>`:''}</div>
+  ${liste.length>1?`<div class="pzprog"><i style="width:${Math.round((k+1)/liste.length*100)}%"></i></div>`:''}
+  <div class="pzpdf"><span class="nr">IM PDF STEHT</span><br><b>${esc(P.pdfName)}</b><br>${P.menge} ${esc(P.einheit)}${P.verp?' · '+esc(P.verp):''} · ${P.pdfNr?'Art.-Nr. '+P.pdfNr+' (nicht im Artikelstamm)':'ohne Art.-Nr.'}</div>
+  ${vs.length?`<h2>Vorschläge (ähnlicher Name)</h2><div class="list tight">${vs.map(a=>pzZeile(a,'Wählen')).join('')}</div>`:''}
+  <div class="search" style="margin-top:10px"><span>🔍</span><input id="pzq" placeholder="${vs.length?'Anderen Artikel suchen …':'Artikel suchen …'}" value="${esc(q)}" aria-label="Artikel suchen"></div>
+  <div class="list tight" id="pzl">${q?(tr.map(a=>pzZeile(a,'Wählen')).join('')||'<p class="muted" style="padding:6px 0">Nichts gefunden.</p>'):''}</div>
+  <label class="rad" style="margin:8px 0"><input type="checkbox" id="pzm" ${pzMerken?'checked':''}> Zuordnung merken (nächstes PDF automatisch)</label>
+  <button class="btn2 pzneu" data-pzneu>＋ Als neuen Artikel anlegen</button>
+  <button class="btn2" data-pzeigen>So lassen (eigener Artikel)</button>
+  <div class="pzfuss">${k>0?'<button class="lnk" data-pzback>‹ Zurück</button>':'<span></span>'}<button class="lnk muted" data-pzspaeter>${einzeln?'Abbrechen':'Später'}</button></div></div>`;
+  const qi=m.querySelector('#pzq');qi.oninput=()=>{q=qi.value;const pos=qi.selectionStart;draw();const n=m.querySelector('#pzq');n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}};
+  m.querySelector('#pzm').onchange=ev=>{pzMerken=ev.target.checked};
+ };
+ const zuordnen=(a,wie)=>{const P=p();P.artnr=a.nr;P.name=a.name;P.zuo=wie;P.offen=false;
+  if(pzMerken){S.pdfZuo[pzKey(P)]=a.nr;save()}weiter()};
+ draw();document.body.append(m);
+ m.onclick=async ev=>{if(ev.target===m){fertig();return}const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pzw){zuordnen(art(d.pzw),'gewaehlt');return}
+  if(d.pzneu!==undefined){modus='neu';draw();return}
+  if(d.pzzur!==undefined){modus='wahl';draw();return}
+  if(d.pzeigen!==undefined){const P=p();P.artnr=null;P.name=P.pdfName;P.zuo='eigen';P.offen=false;weiter();return}
+  if(d.pzback!==undefined){k--;q='';modus='wahl';draw();return}
+  if(d.pzspaeter!==undefined){fertig();return}
+  if(d.pzanlegen!==undefined){const n=$('#pzn').value.trim();if(!n){toast('Bitte Bezeichnung eingeben');return}
+   b.disabled=true;let z;try{z=(await sb.rpc('naechste_nr',{k:'artneu'})).data;if(!z)throw 0}catch(x){b.disabled=false;toast('⚠️ Keine Verbindung');return}
+   const a={nr:90000+z,name:n,gruppe:$('#pzg').value,lieferant:$('#pzl').value,emo:'📦',einheit:$('#pze').value.trim()||'Stk.',vpe:$('#pzv').value.trim()||'Stk.',palVpe:0,ort:'',shop:$('#pzs').checked,foto:'',neu:true,ausPdf:e.nr||e.datei};
+   S.articles.unshift(a);save();toast('✓ Artikel '+a.nr+' angelegt');zuordnen(a,'neu');return}
+ };
 }
 /* PDF lesen: Zeilen nach Höhe gruppieren, Spalten über die Kopfzeile «Pos. Menge Einheit …» zuordnen */
 async function pdfLesen(file){
@@ -1475,7 +1566,7 @@ function render(){
 }
 async function pdfVerarbeiten(f){
  $('#pdferg').innerHTML='<div class="card">PDF wird gelesen …</div>';
- try{pdfErg=await pdfLesen(f);if(!pdfErg.pos.length)throw new Error('keine Positionen gefunden');$('#pdferg').innerHTML=pdfKarte(pdfErg)}
+ try{pdfErg=await pdfLesen(f);if(!pdfErg.pos.length)throw new Error('keine Positionen gefunden');pdfPruefen(pdfErg);$('#pdferg').innerHTML=pdfKarte(pdfErg);if(pdfOffen(pdfErg).length)pdfZuordnen('alle')}
  catch(e){pdfErg=null;$('#pdferg').innerHTML=`<div class="warn">Konnte das PDF nicht lesen (${esc(e.message)}). Ist es ein Bestell-PDF der Materialbestellung?</div>`}
 }
 // Laufnummer vom Server (gemeinsam für alle Geräte)
@@ -1886,8 +1977,9 @@ document.addEventListener('click',async e=>{
  if(d.innb){const c=S.cart.nb.find(x=>x.artnr==d.innb);if(c)c.vpe++;else S.cart.nb.push({artnr:+d.innb,vpe:1,pal:0});save();toast('1 VPE im Nachschub-Warenkorb');return}
  if(d.saveort){const a=art(d.saveort);a.ort=[$('#or').value,$('#og').value,$('#of').value].join('|');if(fotoNeu){a.foto=fotoNeu;fotoNeu=null}save();toast('Lagerort gespeichert');go('martikel',{nr:a.nr});return}
  // Admin
- if(d.pdfsend!==undefined){const e2=pdfErg;let nr=e2.nr||'PDF-'+Date.now();if(S.orders.some(o=>o.nr===nr))nr+='-2';
-  const o={id:uid('o'),nr,objekt:e2.objekt,besteller:e2.besteller,ks:e2.ks,bezug:/Abh/i.test(e2.bezug)?'Abholen':'Lieferung',termin:e2.termin||isoLokal(plusTage(3)),adresse:e2.adresse,bem:e2.bem,status:'neu',inAccess:false,pos:e2.pos.map(p=>({artnr:p.artnr,name:p.name,menge:p.menge,einheit:p.einheit,bem:p.bem||'',ger:null,grund:''})),log:[]};
+ if(d.pdfzuo!==undefined){pdfZuordnen(d.pdfzuo);return}
+ if(d.pdfsend!==undefined){const e2=pdfErg;if(pdfOffen(e2).length&&!e2.warnOffen){e2.warnOffen=true;$('#pdferg').innerHTML=pdfKarte(e2);return}let nr=e2.nr||'PDF-'+Date.now();if(S.orders.some(o=>o.nr===nr))nr+='-2';
+  const o={id:uid('o'),nr,objekt:e2.objekt,besteller:e2.besteller,ks:e2.ks,bezug:/Abh/i.test(e2.bezug)?'Abholen':'Lieferung',termin:e2.termin||isoLokal(plusTage(3)),adresse:e2.adresse,bem:e2.bem,status:'neu',inAccess:false,pos:e2.pos.map(p=>{const x={artnr:p.artnr,name:p.name,menge:p.menge,einheit:p.einheit,bem:p.bem||'',ger:null,grund:''};if(p.pdfName&&(p.pdfName!==p.name||p.pdfNr!==p.artnr))x.pdfText=((p.pdfNr?p.pdfNr+' ':'')+p.pdfName);return x}),log:[]};
   const an=empf();if(an)o.an=an;log(o,'PDF hochgeladen, an '+(an?S.users.find(u=>u.id===an)?.name:'Magazin')+' gesendet');S.orders.unshift(o);pdfErg=null;melden('mag','Neue Bestellung',o.nr+' · '+o.objekt+' · '+o.pos.length+' Positionen',['order',o.id],false,an);go('aeingang');return}
  if(d.ent){entsch=d.ent;render();return}
  if(d.entsch){const o=S.orders.find(x=>x.id===V.id);o.restOffen=d.entsch!=='warten'&&fehlPos(o).length>0;o.status=d.entsch;o.adminText=$('#atext').value;
