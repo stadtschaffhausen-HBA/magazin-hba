@@ -856,6 +856,11 @@ const isAdm=()=>echterAdm()&&!S.als;
 const echtHw=()=>me()?.rolle==='hw';
 const alsHw=()=>echterAdm()&&String(S.als||'').startsWith('hw:')?S.als.slice(3):null;
 const istHw=()=>echtHw()||!!alsHw();
+// Eigenes Besteller-Profil des Admins (profiles.hw): hier kann er wirklich bestellen. Fremde Shops sind nur Ansicht.
+const alsHwIch=()=>!!alsHw()&&alsHw()===me()?.hw;
+const nurAnsicht=()=>!!alsHw()&&!alsHwIch();
+let ICHFAV=[];// Favoriten des eigenen Besteller-Profils
+async function ichFavLaden(){try{const {data,error}=await sb.rpc('hw_laden',{p_artikel:false});if(!error&&data){ICHFAV=data.favs||[];liveRender()}}catch(e){}}
 const ROLLEN={admin:'Admin',mag:'Magaziner',hw:'Besteller'};
 // Als wen wird gerade gearbeitet? (für Protokoll und «von»): beim Umschalten der gewählte Magaziner
 const alsUser=()=>S.als&&S.als!=='ich'?S.users.find(u=>u.id===S.als):null;
@@ -1329,6 +1334,7 @@ function badge(k){
  return 0}
 function protoBar(){
  if(!echterAdm()||!S.als)return '';
+ if(alsHwIch())return `<div class="alsbar"><span>🛒 Dein Besteller-Profil</span><button data-als="">Zurück zu Admin</button></div>`;
  if(alsHw())return `<div class="alsbar"><span>👁 Shop von <b>${esc(alsHw())}</b> · nur Ansicht</span><button data-als="">Zurück zu Admin</button></div>`;
  return `<div class="alsbar"><span>👤 Magaziner-Ansicht · als <b>${esc(alsUser()?.name||me()?.name||'')}</b></span><button data-als="">Zurück zu Admin</button></div>`;
 }
@@ -1337,7 +1343,7 @@ function alsGruppen(){
  const ich=me()?.name||'Admin',N=(a,b)=>a.name.localeCompare(b.name,'de');
  return [{k:'admin',ic:'🛡',t:'Admin',L:[{als:'',n:ich,s:'Admin-Ansicht (ich)'},...S.users.filter(u=>u.rolle==='admin'&&u.id!==S.me).sort(N).map(u=>({id:u.id,n:u.name,s:'gleiche Ansicht wie du'}))]},
   {k:'mag',ic:'📦',t:'Magaziner',L:[{als:'ich',n:ich,s:'Magaziner-Ansicht (ich)'},...S.users.filter(u=>u.rolle==='mag'&&!u.gesperrt).sort(N).map(u=>({als:u.id,n:u.name,s:'als Magaziner arbeiten'}))]},
-  {k:'hw',ic:'🛒',t:'Besteller',L:S.hw.filter(h=>!h.inaktiv).sort(N).map(h=>({als:'hw:'+h.name,n:h.name,s:S.users.some(u=>u.hw===h.name)?'Shop ansehen':'Shop ansehen · noch ohne Login'}))}];
+  {k:'hw',ic:'🛒',t:'Besteller',L:[...(S.hw.some(h=>h.name===me()?.hw&&!h.inaktiv)?[{als:'hw:'+me().hw,n:me().hw,s:'Dein Besteller-Profil (ich)'}]:[]),...S.hw.filter(h=>!h.inaktiv&&h.name!==me()?.hw).sort(N).map(h=>({als:'hw:'+h.name,n:h.name,s:S.users.some(u=>u.hw===h.name)?'Shop ansehen':'Shop ansehen · noch ohne Login'}))]}];
 }
 const alsAkt=()=>{const a=S.als||'';return a.startsWith('hw:')?'hw':a?'mag':'admin'};
 // Einträge einer Gruppe; andere Admins haben keine eigene Ansicht, dort öffnet sich die Benutzer-Seite
@@ -1345,7 +1351,7 @@ const alsEintrag=(x,ic)=>{const an=x.als!==undefined&&(S.als||'')===x.als;
  return `<button ${x.als!==undefined?`data-als="${esc(x.als)}"`:`data-go="abenutzer" data-id="${x.id}"`} class="${an?'a':''}"><span>${ic}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span>${an?'<i>✓</i>':''}</button>`};
 const alsListe=()=>alsGruppen().map(g=>`<details class="agr" name="agr" ${g.k===alsAkt()?'open':''}><summary><span>${g.ic}</span><b>${g.t}</b><em>${g.L.length}</em></summary><div>${g.L.map(x=>alsEintrag(x,g.ic)).join('')||'<p class="muted">Noch niemand.</p>'}</div></details>`).join('');
 function alsKarte(){
- return `<div class="card" style="max-width:620px"><div class="ti">Ansicht wechseln</div><p class="muted" style="margin-top:0">Gruppe öffnen, dann die Person wählen. Als Magaziner arbeitest du unter dem gewählten Namen. Den Shop eines Bestellers siehst du nur an. Zurück geht es über die gelbe Leiste oben.</p><div class="agl">${alsListe()}</div></div>`;
+ return `<div class="card" style="max-width:620px"><div class="ti">Ansicht wechseln</div><p class="muted" style="margin-top:0">Gruppe öffnen, dann die Person wählen. Als Magaziner arbeitest du unter dem gewählten Namen. Mit deinem eigenen Besteller-Profil kannst du bestellen, andere Shops siehst du nur an. Zurück geht es über die gelbe Leiste oben.</p><div class="agl">${alsListe()}</div></div>`;
 }
 /* Profil-Wechsel oben im Balken (nur Admin-Konto): Gruppen Admin, Magaziner, Besteller mit allen Personen */
 function profilMenue(){
@@ -2121,12 +2127,12 @@ function vABenutzer(){
  // Hauswarte: alle aktiven aus «Bezüger & Objekte», mit oder ohne Login
  const HW=tab!=='hw'?[]:[...S.hw].filter(h=>!h.inaktiv||S.users.some(x=>x.hw===h.name)).sort((a,b)=>a.name.localeCompare(b.name,'de')).map(h=>({h,u:S.users.find(x=>x.hw===h.name)}));
  const ohne=tab==='hw'&&!gew?(HW.find(x=>x.h.name===V.nr&&!x.u)||(V.nr?null:HW.find(x=>!x.u))):null;
- const u=gew||(ohne?null:tab==='hw'?HW.find(x=>x.u)?.u:alle.find(x=>x.id!==S.me)||alle[0]);const z=u&&ZUGANG[u.id];
+ const u=gew||(ohne?null:tab==='hw'?HW.find(x=>x.u?.rolle==='hw')?.u:alle.find(x=>x.id!==S.me)||alle[0]);const z=u&&ZUGANG[u.id];
  const reiter=`<div class="achips">${[['admin','Admin'],['mag','Magaziner'],['hw','Besteller']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-go="abenutzer" data-tab="${k}">${t}<b>${S.users.filter(x=>x.rolle===k).length}</b></button>`).join('')}</div>`;
  // Kopfdaten, mit denen der Hauswart bestellt: kommen aus den Stammdaten, der Hauswart kann sie nicht ändern
  const kopfd=h=>`<div class="kopfd" style="text-align:left"><b>🔒 Kopfdaten für die Bestellungen</b><div><span>Besteller</span><b>${esc(h.name)}</b></div>${S.users.some(x=>x.hw===h.name)?`<div><span>Kürzel</span><b>${esc(hwKz(h))}</b></div>`:''}${hwObj(h).map(n=>{const o=S.objekte.find(x=>x.name===n);return `<div><span>Objekt</span><b>${esc(n)} · KS ${esc(o?.ks||'–')}${o?.inaktiv?' (inaktiv)':''}</b></div>`}).join('')||'<div class="bad">Noch kein Objekt zugeteilt</div>'}${h.inaktiv?'<div class="bad">Hauswart ist inaktiv und kann nicht bestellen</div>':''}<button class="att" data-m="hw" data-id="${esc(h.name)}">✏️ Kopfdaten ändern</button></div>`;
  const uh=u?.rolle==='hw'?S.hw.find(h=>h.name===u.hw):null;
- return shell('Benutzer & Zugang','Logins anlegen und Geräte einrichten',null,`${reiter}<div class="cols"><div>${tab==='hw'?`<div class="list tight">${HW.map(({h,u:x})=>`<button class="al ${(u&&x===u)||ohne?.h===h?'hwsel':''}" data-go="abenutzer" data-tab="hw" ${x?`data-id="${x.id}"`:`data-nr="${esc(h.name)}"`}><span class="em av">${esc(h.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span><span class="n"><b>${esc(h.name)}</b><small>${esc(hwObj(h).join(', ')||'kein Objekt')}</small></span><span class="chip ${!x?'c-ger':x.gesperrt?'c-rot':'c-aus'}">${!x?'＋ Login':x.gesperrt?'gesperrt':x.aktiv?'aktiv':'eingeladen'}</span></button>`).join('')||'<p class="muted">Noch keine Hauswarte unter «Bezüger & Objekte».</p>'}</div>`:`<div class="scroll"><table><tr><th>Name</th><th>Rolle</th><th>Geräte</th><th>Zuletzt</th></tr>
+ return shell('Benutzer & Zugang','Logins anlegen und Geräte einrichten',null,`${reiter}<div class="cols"><div>${tab==='hw'?`<div class="list tight">${HW.map(({h,u:x})=>`<button class="al ${(u&&x===u)||ohne?.h===h?'hwsel':''}" data-go="abenutzer" data-tab="hw" ${x?.id===S.me?`data-als="hw:${esc(h.name)}"`:x?`data-id="${x.id}"`:`data-nr="${esc(h.name)}"`}><span class="em av">${esc(h.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span><span class="n"><b>${esc(h.name)}</b><small>${esc(hwObj(h).join(', ')||'kein Objekt')}</small></span><span class="chip ${!x?'c-ger':x.gesperrt?'c-rot':'c-aus'}">${!x?'＋ Login':x.id===S.me?'dein Profil':x.gesperrt?'gesperrt':x.aktiv?'aktiv':'eingeladen'}</span></button>`).join('')||'<p class="muted">Noch keine Hauswarte unter «Bezüger & Objekte».</p>'}</div>`:`<div class="scroll"><table><tr><th>Name</th><th>Rolle</th><th>Geräte</th><th>Zuletzt</th></tr>
  ${alle.map(x=>`<tr class="click ${u&&u.id===x.id?'sel':''}" data-go="abenutzer" data-id="${x.id}"><td>${esc(x.name)}${x.id===S.me?' (du)':''}</td><td><span class="chip ${x.rolle==='admin'?'c-k':'c-ger'}">${x.rolle==='admin'?'Admin':'Magaziner'}</span></td><td>${esc(x.gesperrt?'gesperrt':x.geraete)}</td><td>${x.aktiv?wann(x.aktiv):'nie'}</td></tr>`).join('')}</table></div>
  <div class="card" style="margin-top:12px"><div class="ti">＋ Benutzer anlegen</div><label class="f"><span>Name</span><input id="un" placeholder="z. B. Magaziner 2"></label><label class="f"><span>Rolle</span><select id="ur"><option value="mag">Magaziner</option><option value="admin" ${tab==='admin'?'selected':''}>Admin</option></select></label><label class="f"><span>PIN (6 Ziffern, für die Anmeldung auf jedem Gerät)</span><input id="upin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn" data-uadd>Anlegen</button></div>`}</div>
  ${ohne?`<div class="card"><div class="ti">＋ Login für ${esc(ohne.h.name)}</div>${kopfd(ohne.h)}<label class="f"><span>Kürzel für die Bestell-Nr. (z. B. ${esc(hwKz(ohne.h))}-00001-${new Date().getFullYear()})</span><input id="hwkz" maxlength="8" autocapitalize="off" autocomplete="off" value="${esc(hwKz(ohne.h))}"></label><label class="f"><span>PIN (6 Ziffern, für die Anmeldung auf jedem Gerät)</span><input id="hwpin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn" data-hwadd="${esc(ohne.h.name)}" ${hwObj(ohne.h).length?'':'disabled'}>Login anlegen</button><button class="btn2" data-als="hw:${esc(ohne.h.name)}">👁 Shop ansehen</button><p class="muted" style="margin-bottom:0">Danach bekommst du einen QR-Code und einen Link. Der Hauswart sieht nur den Shop, seine Favoriten und seine Bestellungen.</p></div>`:''}${u?`<div class="card" style="text-align:center"><div class="ti">Zugang ${esc(u.name)}</div>
@@ -2261,7 +2267,7 @@ function vShop(){
  const K=sKategorien(),anz=modus()==='handy'?7:modus()==='pc'?5:5,zeig=SHALLE||K.length<=anz+1?K:K.slice(0,anz);
  const kat=zeig.map(k=>`<button data-go="skat" data-tab="${esc(k.g)}"><span class="im">${sBild(k.a)}</span><b>${esc(k.g)}</b></button>`).join('')+(zeig.length<K.length?`<button data-salle><span class="im"><span>☰</span></span><b>Alle ${K.length}</b></button>`:'');
  const F=SH.favs.map(sArt).filter(Boolean),max=modus()==='handy'?4:8;
- const fav=alsHw()?'<div class="card muted">Favoriten sind privat. Nur der Besteller selbst sieht sie.</div>':F.length?sGitter(F.slice(0,max)):'<div class="card muted">Tippe bei einem Artikel auf ☆. Dann findest du ihn hier sofort wieder. Deine Favoriten siehst nur du.</div>';
+ const fav=nurAnsicht()?'<div class="card muted">Favoriten sind privat. Nur der Besteller selbst sieht sie.</div>':F.length?sGitter(F.slice(0,max)):'<div class="card muted">Tippe bei einem Artikel auf ☆. Dann findest du ihn hier sofort wieder. Deine Favoriten siehst nur du.</div>';
  const offen=SH.orders.filter(o=>!sFertig(o)).slice(0,2);
  return shopShell(`${sOhne()}${sSuche()}<div class="shkat">${kat}</div>
  <div class="shh"><h3>⭐ Meine Favoriten</h3>${F.length>max?`<button class="lnk2" data-go="sfav">Alle ${F.length} ›</button>`:''}</div>${fav}
@@ -2279,7 +2285,7 @@ function vSArt(){
  <div class="shl">Einheit</div>${sEinh(a)}<p class="muted" style="margin:4px 0 12px">${esc(sEinhTxt(a,w.e))}</p><div class="shl">Menge</div>${sMenge(w.m,`data-smenge="${a.nr}"`)}
  <button class="btn" data-sin="${a.nr}">🛒 In den Warenkorb</button></div></div>${L.length?`<div class="shh"><h3>Aus der gleichen Kategorie</h3></div>${sGitter(L)}`:''}`);
 }
-function vSFav(){if(alsHw())return shopShell('<h1>⭐ Meine Favoriten</h1><div class="card muted">Favoriten sind privat. Nur der Besteller selbst sieht sie.</div>');const F=SH.favs.map(sArt).filter(Boolean);return shopShell(`<h1>⭐ Meine Favoriten</h1>${sListe(F,'f','Noch keine Favoriten. Tippe im Shop bei einem Artikel auf ☆. Deine Favoriten siehst nur du.')}`)}
+function vSFav(){if(nurAnsicht())return shopShell('<h1>⭐ Meine Favoriten</h1><div class="card muted">Favoriten sind privat. Nur der Besteller selbst sieht sie.</div>');const F=SH.favs.map(sArt).filter(Boolean);return shopShell(`<h1>⭐ Meine Favoriten</h1>${sListe(F,'f','Noch keine Favoriten. Tippe im Shop bei einem Artikel auf ☆. Deine Favoriten siehst nur du.')}`)}
 function vSKorb(){
  const k=sKorb(),o=sObjekt(),bz=k.bezug||'Lieferung',tm=k.termin&&k.termin>=isoLokal(new Date())?k.termin:isoLokal(plusTage(3));
  if(!k.pos.length)return shopShell('<h1>Warenkorb</h1><div class="card muted">Dein Warenkorb ist leer.</div><button class="btn" data-go="shome">Zum Shop</button>',{ohneKorb:1});
@@ -2288,7 +2294,7 @@ function vSKorb(){
  <div><div class="kopfd"><b>🔒 Vom Admin vorgegeben</b><div><span>Besteller</span><b>${esc(SH.name)}</b></div>${SH.objekte.length>1?`<label class="f"><span>Für welches deiner Objekte?</span><select id="sobj">${SH.objekte.map(x=>`<option value="${esc(x.name)}" ${x===o?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:`<div><span>Objekt</span><b>${esc(o?.name||'–')}</b></div>`}<div><span>Kostenstelle</span><b>${esc(o?.ks||'–')}</b></div></div>
  <div class="seg3">${[['Lieferung','🚚 Lieferung'],['Abholen','🏃 Abholen']].map(([x,t])=>`<button data-sbez="${x}" class="${bz===x?'on':''}" aria-pressed="${bz===x}">${t}</button>`).join('')}</div>
  <label class="f"><span>Wunschtermin</span><input type="date" id="stermin" min="${isoLokal(new Date())}" value="${esc(tm)}"></label><label class="f"><span>Bemerkung (optional)</span><input id="sbem" maxlength="300" value="${esc(k.bem||'')}" placeholder="z. B. Hintereingang"></label>
- ${sOhne()}${alsHw()?'<div class="warn">Nur Ansicht: Hier kannst du nicht bestellen. Für einen Besteller bestellst du als Admin mit «Auftrag erfassen».</div>':''}<button class="btn" data-ssenden ${schlecht||!o||alsHw()?'disabled':''}>Jetzt bestellen</button><p class="muted" style="text-align:center">Die Bestellung geht zuerst an den Admin. Du bekommst Bescheid, sobald sie weitergeht.</p></div></div>`,{ohneKorb:1});
+ ${sOhne()}${nurAnsicht()?'<div class="warn">Nur Ansicht: Hier kannst du nicht bestellen. Für einen Besteller bestellst du als Admin mit «Auftrag erfassen».</div>':''}<button class="btn" data-ssenden ${schlecht||!o||nurAnsicht()?'disabled':''}>Jetzt bestellen</button><p class="muted" style="text-align:center">Die Bestellung geht zuerst an den Admin. Du bekommst Bescheid, sobald sie weitergeht.</p></div></div>`,{ohneKorb:1});
 }
 function vSBest(){
  const tab=V.tab==='fertig'?'fertig':'offen',of=SH.orders.filter(o=>!sFertig(o)),fe=SH.orders.filter(sFertig),L=tab==='offen'?of:fe;
@@ -2301,7 +2307,7 @@ function vSBestDet(){
  <div class="list tight">${o.pos.map(p=>`<div class="al"><span class="em shem">${sBild(sArt(p.artnr))}</span><span class="n"><b>${esc(p.name)}</b>${p.best?`<small class="bad">${p.menge?'vom Admin geändert, bestellt war '+esc(p.best):'vom Admin gestrichen, bestellt war '+esc(p.best)}</small>`:''}</span><b style="white-space:nowrap">${p.menge} ${esc(p.einheit)}</b></div>`).join('')}</div>
  <button class="btn2" data-snochmal="${esc(o.id)}">↻ Nochmals bestellen</button>`);
 }
-function vSKonto(){return shopShell(`<h1>Mein Konto</h1><div class="kopfd" style="max-width:620px"><b>🔒 Vom Admin vorgegeben</b><div><span>Name</span><b>${esc(SH.name)}</b></div>${SH.objekte.map(o=>`<div><span>Objekt</span><b>${esc(o.name)} · KS ${esc(o.ks||'–')}</b></div>`).join('')}<p class="muted" style="margin:8px 0 0">Stimmt etwas nicht? Bitte beim Admin melden.</p></div>${alsHw()?'<div class="card muted" style="max-width:620px">Push, PIN und Abmelden sieht nur der Besteller selbst. Den PIN setzt du unter «Benutzer & Zugang».</div>':pushKarte()+`<div class="card" style="max-width:620px">${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`}`,{ohneKorb:1})}
+function vSKonto(){return shopShell(`<h1>Mein Konto</h1><div class="kopfd" style="max-width:620px"><b>🔒 Vom Admin vorgegeben</b><div><span>Name</span><b>${esc(SH.name)}</b></div>${SH.objekte.map(o=>`<div><span>Objekt</span><b>${esc(o.name)} · KS ${esc(o.ks||'–')}</b></div>`).join('')}<p class="muted" style="margin:8px 0 0">Stimmt etwas nicht? Bitte beim Admin melden.</p></div>${alsHwIch()?'<div class="card muted" style="max-width:620px">Das ist dein Admin-Konto mit Besteller-Profil. Push, PIN und Abmelden findest du als Admin unter «Einstellungen».</div>':alsHw()?'<div class="card muted" style="max-width:620px">Push, PIN und Abmelden sieht nur der Besteller selbst. Den PIN setzt du unter «Benutzer & Zugang».</div>':pushKarte()+`<div class="card" style="max-width:620px">${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`}`,{ohneKorb:1})}
 function sInKorb(nr,e,m){const k=sKorb(),x=k.pos.find(p=>String(p.artnr)===String(nr)&&p.einheit===e);if(x)x.menge=Math.min(999,x.menge+m);else k.pos.push({artnr:String(nr),einheit:e,menge:m});sKorbNeu()}
 // Klicks im Shop; true = erledigt
 async function shopKlick(d,b){
@@ -2311,8 +2317,8 @@ async function shopKlick(d,b){
  if(d.seinh){sWahl(sArt(d.nr)).e=d.seinh;render();return true}
  if(d.smenge){const w=sWahl(sArt(d.smenge));w.m=Math.max(1,Math.min(999,w.m+ +d.sd));render();return true}
  if(d.sin){const a=sArt(d.sin),w=sWahl(a);sInKorb(a.nr,w.e,w.m);toast('🛒 '+w.m+' '+w.e+' '+a.name);delete SHWAHL[a.nr];render();return true}
- if(alsHw()&&(d.sfav||d.ssenden!==undefined)){toast('Nur Ansicht: Das kann nur der Besteller selbst');return true}
- if(d.sfav){const nr=d.sfav,an=!istFav(nr);const setz=x=>{SH.favs=x?[...SH.favs,String(nr)]:SH.favs.filter(f=>String(f)!==String(nr))};setz(an);render();
+ if(nurAnsicht()&&(d.sfav||d.ssenden!==undefined)){toast('Nur Ansicht: Das kann nur der Besteller selbst');return true}
+ if(d.sfav){const nr=d.sfav,an=!istFav(nr);const setz=x=>{SH.favs=x?[...SH.favs,String(nr)]:SH.favs.filter(f=>String(f)!==String(nr));if(alsHwIch())ICHFAV=SH.favs};setz(an);render();
   const {error}=await sb.rpc('hw_fav',{p_artnr:String(nr),p_an:an});if(error){setz(!an);toast('⚠️ Nicht gespeichert. Bitte nochmals versuchen.');render()}return true}
  if(d.skdel!==undefined){sKorb().pos.splice(+d.skdel,1);sKorbNeu();render();return true}
  if(d.sbez){sKorb().bezug=d.sbez;sKorbNeu();render();return true}
@@ -2321,7 +2327,9 @@ async function shopKlick(d,b){
   k.key=k.key||Array.from(crypto.getRandomValues(new Uint8Array(12))).map(x=>x.toString(16).padStart(2,'0')).join('');save();
   const {data,error}=await sb.rpc('hw_bestellen',{p:{schluessel:k.key,objekt:o.name,bezug:k.bezug||'Lieferung',termin:$('#stermin').value,bem:$('#sbem').value,pos:k.pos}});
   if(error){b.disabled=false;toast('⚠️ '+(error.code==='P0001'?error.message:'Keine Verbindung. Bitte nochmals senden, es gibt keine doppelte Bestellung.'));return true}
-  S.shop=null;sKorb();save();try{await hwLaden(false)}catch(e){}V={v:'shome'};VERLAUF=[];go('sbest');toast('✓ Bestellung '+data+' gesendet');return true}
+  const oid='hw'+k.key;S.shop=null;sKorb();save();
+  // Admin mit eigenem Profil: die neue Bestellung sofort holen, sonst den ganzen Stand des Bestellers auffrischen
+  try{if(alsHwIch()){const {data:neu}=await sb.from('docs').select('kind,id,doc').eq('kind','order').eq('id',oid);(neu||[]).forEach(x=>docUebernehmen(x.kind,x.id,x.doc))}else await hwLaden(false)}catch(e){}V={v:'shome'};VERLAUF=[];go('sbest');toast('✓ Bestellung '+data+' gesendet');return true}
  return false;
 }
 /* Admin: In welchen Einheiten darf der Hauswart einen Artikel bestellen? (a.hwEinh; leer = Standard-Einheit aus Access) */
@@ -2337,7 +2345,7 @@ function render(){
  if(!S.me||!geladen){if(V.v!=='login')V={v:'login'}}
  else if((faceNoetig()==='einrichten'&&FACE_OK!==true)||(faceNoetig()==='pruefen'&&!FACE_OK))V={v:'face'};
  else if(V.v==='face'||V.v==='login')V={v:startSeite()};
- if(S.me&&geladen&&alsHw()){if(S.hw.some(h=>h.name===alsHw()))SH=shVorschau(alsHw());else S.als=null}
+ if(S.me&&geladen&&alsHw()){if(S.hw.some(h=>h.name===alsHw())){SH=shVorschau(alsHw());if(alsHwIch())SH.favs=ICHFAV}else S.als=null}
  if(S.me&&geladen&&istHw()!==(V.v[0]==='s'))V={v:startSeite()};
  if(S.me&&isAdm()&&V.v[0]==='m')V={v:'adash'};
  if(S.me&&!isAdm()&&!istHw()&&V.v[0]==='a')V={v:'mstart'};
@@ -2649,7 +2657,8 @@ function mSpeichern(){const m=V.m,e=mDatensatz(m);
   if(kzFest)neu.kuerzel=kz;else delete neu.kuerzel;
   if(e&&!e.neu)neu.geaendert=true;if(e)S.hw[S.hw.indexOf(e)]=neu;else S.hw.push(neu);
   // Hat dieser Hauswart ein Login, zieht der neue Name dort nach
-  if(e&&e.name!==n&&S.users.some(u=>u.hw===e.name))sb.from('profiles').update({hw:n,name:n}).eq('hw',e.name).then(({error})=>{if(error)toast('⚠️ Login-Name nicht angepasst: '+error.message);else benutzerLaden().then(liveRender)});
+  if(e&&e.name!==n&&S.users.some(u=>u.hw===e.name))// Beim Admin mit eigenem Besteller-Profil bleibt der Anmelde-Name, nur die Verknüpfung zieht nach
+   Promise.all([sb.from('profiles').update({hw:n,name:n}).eq('hw',e.name).eq('rolle','hw'),sb.from('profiles').update({hw:n}).eq('hw',e.name).eq('rolle','admin')]).then(L=>({error:L.find(x=>x.error)?.error})).then(({error})=>{if(error)toast('⚠️ Login-Name nicht angepasst: '+error.message);else benutzerLaden().then(liveRender)});
   S.hwRecent=(S.hwRecent||[]).map(x=>e&&x===e.name?n:x)}
  if(m.t==='ks'){const nr=mWert('m_nr'),name=mWert('m_name');if(!nr||!name){toast('Bitte Nummer und Bezeichnung eingeben');return}
   if(S.ks.some(k=>String(k.nr)===nr&&k!==e)){toast('Diese Nummer gibt es schon');return}
@@ -2897,7 +2906,7 @@ document.addEventListener('click',async e=>{
  if(d.wdel!==undefined&&wahlAn()){loeschFragen([...WAHL.sel].filter(r=>WREFS.includes(r)),()=>{WAHL={liste:null,sel:new Set()};render()});return}
  if(d.wgelesen!==undefined&&isAdm()){loeschFragen(S.msgs.filter(m=>fuerMich(m,'admin')&&m.read).map(m=>'msg:'+m.id),()=>render());return}
  if(d.ansicht){S.ansicht=d.ansicht;save();render();return}
- if(d.als!==undefined&&echterAdm()){S.als=d.als||null;VERLAUF=[];SHQ='';SHALLE=false;S.shop=null;V={v:startSeite()};save();render();scrollTo(0,0);toast(alsHw()?'Shop von '+alsHw():S.als?'Magaziner-Ansicht als '+wer():'Admin-Ansicht');return}
+ if(d.als!==undefined&&echterAdm()){S.als=d.als||null;VERLAUF=[];SHQ='';SHALLE=false;V={v:startSeite()};save();render();if(alsHwIch())ichFavLaden();scrollTo(0,0);toast(alsHwIch()?'Dein Besteller-Profil':alsHw()?'Shop von '+alsHw():S.als?'Magaziner-Ansicht als '+wer():'Admin-Ansicht');return}
  if(d.einst){S.einst[d.einst]=!S.einst[d.einst];save();render();return}
  if(d.file){datei(d.file,d.ref==='alle:0'&&ESEL.size?'auswahl:0':d.ref);return}
 });
@@ -3003,7 +3012,7 @@ async function sitzungStarten(){
  try{if(ich.rolle==='hw'){await hwLaden(true);geladen=true}else await allesLaden()}catch(e){console.error(e);LOGIN.zustand='anmelden';LOGIN.fehler='Daten konnten nicht geladen werden. Internet prüfen und Seite neu laden.';S.me=null;render();return}
  if(ich.rolle==='hw'){sb.rpc('bin_aktiv').then(()=>{});hwTakt();V={v:'shome'};render();pushPruefen().then(render);if(new URLSearchParams(location.search).get('msg')){history.replaceState(null,'',location.pathname);go('sbest')}return}
  sb.from('profiles').update({aktiv:new Date().toISOString()}).eq('id',S.me).then(()=>{});
- liveStarten();onlineStarten();V={v:startSeite()};render();
+ liveStarten();onlineStarten();V={v:startSeite()};render();if(alsHwIch())ichFavLaden();
  pushPruefen().then(render);
  const mq=new URLSearchParams(location.search).get('msg');
  if(mq){history.replaceState(null,'',location.pathname);msgOeffnen(mq)}
