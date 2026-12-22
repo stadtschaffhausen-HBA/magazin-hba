@@ -553,6 +553,24 @@ h2.dh:first-child{margin-top:4px}
 .dk.k{background:var(--k);border-color:var(--k);color:#fff}.dk.k .dki{background:#333;color:var(--y)}.dk.k small{color:#bbb}
 .dash2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
 .dash2>div{min-width:0}
+/* Admin-Dashboard */
+.adm.m-pc main:has(.adk){max-width:1680px}
+.adkopf{display:flex;gap:10px;align-items:center;margin:4px 0 16px}.adkopf h1{margin:0;font-size:22px;flex:1;min-width:0}.adkopf h1 small{display:block;font-size:13.5px;font-weight:normal;color:var(--g);margin-top:2px}
+.adkopf button{border-radius:10px;min-height:44px;padding:0 16px;font-weight:bold;font-size:14.5px;border:2px solid var(--k);background:#fff;color:#000;flex:none}.adkopf .y,.adh .y{background:var(--y);border-color:var(--y)}
+.adk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.adk button{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:left;color:var(--k);min-height:70px}
+.adk button:hover{box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.adk .e{font-size:22px}.adk .x{flex:1;min-width:0;font-weight:bold;font-size:14.5px;line-height:1.25}.adk .x small{display:block;font-weight:normal;color:var(--g);font-size:12.5px}
+.adk .nz{font-size:30px;line-height:1;color:var(--g)}.adk .an .nz{color:var(--rot)}
+.adm1{display:block;width:100%;background:none;border:0;border-top:1px solid #eee;padding:10px 0;text-align:left;font-size:13.5px;color:var(--k)}.adm1:first-child{border-top:0}
+.adm1 .r{display:flex;justify-content:space-between;align-items:center;gap:8px}.adm1 small{color:var(--g)}.adm1 .bar{display:block;margin-top:6px}
+.adon{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px;font-size:13px;color:var(--g);text-align:left}
+.adh{display:flex;gap:8px;margin:2px 0 10px}.adh button{flex:1;border-radius:12px;min-height:50px;font-weight:bold;font-size:14.5px;border:1.5px solid var(--k);background:#fff;color:#000;white-space:nowrap}.adh .y{flex:1.35}
+.m-tablet .adk{gap:10px}.m-tablet .adk button{padding:10px 12px;gap:8px;min-height:60px}.m-tablet .adk .e{font-size:18px}.m-tablet .adk .x{font-size:13.5px}.m-tablet .adk .x small{display:none}.m-tablet .adk .nz{font-size:24px}
+@media (max-width:800px){.m-tablet .adk{grid-template-columns:1fr 1fr}}
+.m-handy .adk{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.m-handy .adk button{padding:10px 12px;min-height:58px;gap:8px}.m-handy .adk .e{font-size:18px}.m-handy .adk .x{font-size:13.5px}.m-handy .adk .x small{display:none}.m-handy .adk .nz{font-size:24px}
+.hlink{display:block;background:none;border:0;color:var(--pe);font-weight:bold;font-size:14px;padding:14px 2px;min-height:44px;text-align:left}
+.hjahr{border:1px solid var(--line);border-radius:12px;background:#fff;min-height:44px;padding:0 10px;font-size:14px;width:auto;flex:none}
 .pan>h3 .ico{color:var(--k)}
 .dchips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid #EEE}
 .dch{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
@@ -745,7 +763,7 @@ try{iconAnwenden(localStorage.getItem(ICONKEY))}catch(e){}
    Der «publishable key» darf öffentlich sein: Was jemand sehen oder ändern darf,
    entscheidet die Datenbank selbst (Zeilen-Rechte), nicht dieser Schlüssel. */
 /* Symbole: Roman will Emojis (17.12.2026). ico(Name, Grösse) liefert das passende Emoji. */
-const IC={'layout-dashboard':'📊',inbox:'📥','clipboard-check':'✅',package:'📦','package-plus':'🛒',send:'📤','folder-open':'🗂','building-2':'🏫',users:'👥',download:'⬇️',settings:'⚙️',bell:'🔔','file-up':'📄',scale:'⚖️',database:'💾',truck:'🚚','calendar-clock':'📅',search:'🔍','scan-line':'📷',hourglass:'⏳','check-check':'✔️','chevron-right':'›',menu:'☰','user-round':'🏃',check:'✓'};
+const IC={history:'🕘','layout-dashboard':'📊',inbox:'📥','clipboard-check':'✅',package:'📦','package-plus':'🛒',send:'📤','folder-open':'🗂','building-2':'🏫',users:'👥',download:'⬇️',settings:'⚙️',bell:'🔔','file-up':'📄',scale:'⚖️',database:'💾',truck:'🚚','calendar-clock':'📅',search:'🔍','scan-line':'📷',hourglass:'⏳','check-check':'✔️','chevron-right':'›',menu:'☰','user-round':'🏃',check:'✓'};
 const ico=(n,z=20)=>`<span class="ico" style="font-size:${Math.round(z*.9)}px" aria-hidden="true">${IC[n]||''}</span>`;
 const SB_URL='https://nothprdbadeqjdwvscvz.supabase.co';
 const SB_KEY='sb_publishable_Z08DIeIqgBu_y0IsQeEJmQ_TiTbPYWK';
@@ -815,7 +833,7 @@ async function allesLaden(){
 async function benutzerLaden(){const {data}=await sb.from('profiles').select('*').order('created_at');S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}))}
 // Live-Änderungen von anderen Geräten
 let liveKanal=null,renderWartet=false;
-function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|hfq|aufq|bzq|shopq)$/.test(a.id)}
+function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|hfq|aufq|bzq|shopq|histq)$/.test(a.id)}
 function liveRender(){if(tipptGerade()||document.querySelector('.modal')){renderWartet=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(renderWartet&&!tipptGerade()&&!document.querySelector('.modal')){renderWartet=false;render()}},50));
 function liveStarten(){
@@ -1321,7 +1339,7 @@ function go(v,p={}){if(WAHL.liste&&WAHL.liste!==v)WAHL={liste:null,sel:new Set()
 function zurueck(){let z;while((z=VERLAUF.pop())&&z.v===V.v&&JSON.stringify(z)===JSON.stringify(V));
  if(WAHL.liste)WAHL={liste:null,sel:new Set()};V=z||{v:startSeite()};render();window.scrollTo(0,0)}
 const MAGNAV=[['mstart','layout-dashboard','Dashboard'],['mauftraege','clipboard-check','Aufträge'],['mausgabe','send','Ausgabe'],['mnachschub','package','Nachschub'],['msuche','search','Suche']];
-const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
+const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['ahist','history','Historie'],['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
 const ADMBOTTOM=[['adash','layout-dashboard','Dashboard'],['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['amehr','menu','Mehr']];
 const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',aauferf:'aauftraege',apdf:'aeingang',anbdet:'anb',aausdet:'aaus',ameld:'adash',apushicon:'aeinst',aicon:'aeinst'};
 function badge(k){
@@ -1783,79 +1801,101 @@ function vMOrt(){
  <label class="btn2" style="text-align:center">📷 Foto aufnehmen / wählen<input type="file" accept="image/*" capture="environment" id="fotoin" hidden></label>
  <button class="btn" data-saveort="${a.nr}">Speichern</button>`);
 }
+let MFILT='neu';// Meldungen: neu = ungelesen, gelesen, alle
 function vMeld(){
- const r=isAdm()?'admin':'mag';const list=S.msgs.filter(m=>fuerMich(m,r));
+ const r=isAdm()?'admin':'mag',alle=S.msgs.filter(m=>fuerMich(m,r)),MF={neu:m=>!m.read,gelesen:m=>m.read,alle:()=>true},list=alle.filter(MF[MFILT]);
+ const chips=`<div class="achips">${[['neu','Ungelesen'],['gelesen','Gelesen'],['alle','Alle']].map(([k,t])=>{const n=alle.filter(MF[k]).length;return `<button class="${MFILT===k?'on':''} ${k==='neu'&&n?'rd':''}" data-mfilt="${k}">${t}<b>${n}</b></button>`}).join('')}</div>`;
  const wa=wahlAn();if(wa)WREFS=list.map(m=>'msg:'+m.id);
- const gelesen=list.filter(m=>m.read);
- return shell('Meldungen','',isAdm()?'adash':'mstart',`${list.length?wahlKnopf():''}<div class="list tight">${list.map(m=>wa?`<button class="it ${m.read?'read':''} ${WAHL.sel.has('msg:'+m.id)?'wsel':''}" data-wsel="msg:${m.id}"><span class="ic wk"><input type="checkbox" ${WAHL.sel.has('msg:'+m.id)?'checked':''} tabindex="-1" aria-label="wählen"></span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span></button>`
-  :`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${msgIcon(m)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">Keine Meldungen.</p>'}</div>
- ${wa?wahlLeiste(WREFS):`${list.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}${isAdm()&&gelesen.length?`<button class="btn2 warn2" data-wgelesen>🗑 Gelesene löschen (${gelesen.length})</button>`:''}`}
+ const gelesen=alle.filter(m=>m.read);
+ return shell('Meldungen','',isAdm()?'adash':'mstart',`${chips}${list.length?wahlKnopf():''}<div class="list tight">${list.map(m=>wa?`<button class="it ${m.read?'read':''} ${WAHL.sel.has('msg:'+m.id)?'wsel':''}" data-wsel="msg:${m.id}"><span class="ic wk"><input type="checkbox" ${WAHL.sel.has('msg:'+m.id)?'checked':''} tabindex="-1" aria-label="wählen"></span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span></button>`
+  :`<button class="it ${m.read?'read':''}" data-openmsg="${m.id}"><span class="ic">${msgIcon(m)}</span><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)}<br>${wann(m.t)} · ${esc(m.von)}</small></span><span>›</span></button>`).join('')||'<p class="muted" style="padding:12px 0">'+(MFILT==='neu'?'Keine ungelesenen Meldungen. 👍':'Keine Meldungen.')+'</p>'}</div>
+ ${wa?wahlLeiste(WREFS):`${alle.some(m=>!m.read)?'<button class="btn2" data-allread>Alle als gelesen markieren</button>':''}${isAdm()&&gelesen.length?`<button class="btn2 warn2" data-wgelesen>🗑 Gelesene löschen (${gelesen.length})</button>`:''}`}
  <div style="margin-top:18px"></div>${pushKarte()}
  <div class="card"><div class="nr">Angemeldet als</div><div class="ti">${esc(wer())} · ${isAdm()?'Admin':'Magazin'}</div>${echterAdm()&&S.als?'<button class="btn" data-als="">Zurück zur Admin-Ansicht</button>':pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`);
 }
 
 /* ===== Admin: Eingang «Zu erledigen» ===== */
+// Alles, was der Admin noch tun muss. k = Art (für Filter im Eingang und die Kacheln im Dashboard)
+const TODO_ART=[['pruefen','🛒','Prüfen','neue Bestellungen'],['ent','⚖️','Entscheiden','vom Magazin gerichtet'],['nb','📦','Nachschub','bestellen, abschliessen'],['access','💾','In Access','noch zu übernehmen']];
 function todoAdmin(){
- const T=[];
- S.orders.filter(o=>o.status==='hwneu').forEach(o=>T.push({ic:'🛒',bg:'#FBE3E5',t:o.nr+' · '+o.objekt,s:'Neue Bestellung von '+o.besteller+' · '+o.pos.length+' Artikel · '+wann(o.log[0].t),chip:['Prüfen','c-rot'],go:['aauftrag',o.id]}));
- S.orders.filter(o=>o.status==='gerichtet').forEach(o=>{const f=fehlPos(o).length;T.push({ic:f?'⚠️':'✅',bg:'#FBE3E5',t:o.nr+' · '+o.objekt,s:'Gerichtet'+(f?', '+f+' Position(en) unvollständig':', vollständig'),chip:['Entscheiden','c-rot'],go:['aauftrag',o.id]})});
- S.nbs.filter(n=>n.status==='gesendet').forEach(n=>T.push({ic:'📦',bg:'#E0EEF4',t:n.nr+' · Nachschub',s:n.pos.length+' Artikel · '+wann(n.gesendet),chip:['Bestellen','c-best'],go:['anbdet',n.id]}));
- S.nbs.filter(n=>n.status==='erhalten').forEach(n=>T.push({ic:'📦',bg:'#F4F1CC',t:n.nr+' · erhalten',s:'vollständig geliefert',chip:['Abschliessen','c-aus'],go:['anbdet',n.id]}));
- S.orders.filter(o=>o.status==='ausgeliefert').forEach(o=>T.push({ic:'✅',bg:'#F4F1CC',t:o.nr+' · '+o.objekt,s:'Ausgeliefert · 📄 📊 ⬇',chip:['In Access?','c-aus'],go:['aauftrag',o.id]}));
- S.ausg.filter(a=>!a.inAccess).forEach(a=>T.push({ic:'📤',bg:'#F4F1CC',t:a.nr+' · '+a.objekt,s:'Materialausgabe · '+wann(a.t)+' · 📄 📊 ⬇',chip:['In Access?','c-aus'],go:['aausdet',a.id]}));
+ const T=[],nachTermin=(a,b)=>a.termin<b.termin?-1:1;
+ S.orders.filter(o=>o.status==='hwneu').forEach(o=>T.push({k:'pruefen',ic:'🛒',bg:'#FBE3E5',t:o.objekt,s:o.nr+' · '+o.besteller+' · '+o.pos.length+' Artikel · '+wann(o.log[0].t),chip:['Prüfen','c-rot'],go:['aauftrag',o.id]}));
+ S.orders.filter(o=>o.status==='gerichtet').sort(nachTermin).forEach(o=>{const f=fehlPos(o).length;T.push({k:'ent',ic:f?'⚠️':'✅',bg:'#FBE3E5',t:o.objekt,s:o.nr+' · '+kurzTag(o.termin)+' · '+(f?f+(f===1?' Position fehlt':' Positionen fehlen'):'vollständig'),chip:['Entscheiden','c-rot'],go:['aauftrag',o.id]})});
+ S.nbs.filter(n=>n.status==='gesendet').forEach(n=>T.push({k:'nb',ic:'📦',bg:'#E0EEF4',t:'Nachschub '+n.nr,s:n.pos.length+' Artikel · '+wann(n.gesendet),chip:['Bestellen','c-best'],go:['anbdet',n.id]}));
+ S.nbs.filter(n=>n.status==='erhalten').forEach(n=>T.push({k:'nb',ic:'📦',bg:'#F4F1CC',t:'Nachschub '+n.nr,s:'vollständig geliefert',chip:['Abschliessen','c-aus'],go:['anbdet',n.id]}));
+ S.orders.filter(o=>o.status==='ausgeliefert').sort(nachTermin).forEach(o=>T.push({k:'access',ic:'✅',bg:'#F4F1CC',t:o.objekt,s:o.nr+' · ausgeliefert',chip:['In Access','c-aus'],go:['aauftrag',o.id]}));
+ S.ausg.filter(a=>!a.inAccess).forEach(a=>T.push({k:'access',ic:'📤',bg:'#F4F1CC',t:a.objekt,s:a.nr+' · Materialausgabe · '+wann(a.t),chip:['In Access','c-aus'],go:['aausdet',a.id]}));
  return T;
 }
 /* Einklappbare Bereiche im Dashboard (Glocke, Termine, Nachschub): Zustand pro Gerät in S.zu */
 const istZu=k=>!!(S.zu&&S.zu[k]);
 const klappKopf=(k,titel,info='')=>`<button class="zuk" data-zu="${k}" aria-expanded="${!istZu(k)}"><span class="pf">${istZu(k)?'▸':'▾'}</span>${titel}${istZu(k)&&info?`<span class="zinfo">${info}</span>`:''}</button>`;
 /* Bausteine fürs Dashboard (Admin und Magaziner): Termine der nächsten 7 Tage, Nachschub unterwegs */
-function dashTermine(detail){
+function dashTermine(detail,mitNb){
  const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'];
- const tage=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const L=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin).toDateString()===d.toDateString());if(i===0||L.length)tage.push([d,L])}
- const ueber=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin)<new Date(new Date().setHours(0,0,0,0)));
- const anz=tage.reduce((n,[,L])=>n+L.length,0);
- return `<div class="pan ${istZu('termine')?'zu':''}"><h3>${klappKopf('termine',ico('calendar-clock',19)+' Termine nächste 7 Tage',anz+' Termin(e)'+(ueber.length?' · '+ueber.length+' überfällig':''))}</h3><div class="bd">${ueber.length?`<div class="warn" style="margin:8px 0">${ueber.length} Auftrag/Aufträge mit Termin in der Vergangenheit</div>`:''}${tage.map(([d,L])=>`<div class="dtag ${heute(d)?'h':''}"><span class="d">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="e">${L.length?L.map(o=>`<button data-go="${detail}" data-id="${o.id}">${ico(o.bezug==='Abholen'?'user-round':'truck',16)} ${esc(o.objekt)}</button>`).join(''):'<span class="muted">keine Termine</span>'}</span></div>`).join('')}</div></div>`;
+ const heute0=new Date(new Date().setHours(0,0,0,0)),nbU=mitNb?S.nbs.filter(n=>['bestellt','teil'].includes(n.status)):[],nbDa=new Set();
+ const tage=[];for(let i=0;i<7;i++){const d=new Date(heute0);d.setDate(d.getDate()+i);const am=x=>x&&new Date(x).toDateString()===d.toDateString();
+  const L=S.orders.filter(o=>aktiv.includes(o.status)&&am(o.termin)),N=nbU.filter(n=>am(n.liefertermin));N.forEach(n=>nbDa.add(n.id));if(i===0||L.length||N.length)tage.push([d,L,N])}
+ const ueber=S.orders.filter(o=>aktiv.includes(o.status)&&new Date(o.termin)<heute0);
+ // Nachschub ohne Platz in den 7 Tagen: verspätet, später oder ohne Termin
+ const rest=nbU.filter(n=>!nbDa.has(n.id)),nbTxt=n=>!n.liefertermin?'ohne Liefertermin':new Date(n.liefertermin)<heute0?'<span class="bad">überfällig seit '+dch(n.liefertermin)+'</span>':'erwartet '+dch(n.liefertermin);
+ const anz=tage.reduce((n,[,L,N])=>n+L.length+N.length,0);
+ return `<div class="pan ${istZu('termine')?'zu':''}"><h3>${klappKopf('termine',ico('calendar-clock',19)+' Termine nächste 7 Tage',anz+' Termin(e)'+(ueber.length?' · '+ueber.length+' überfällig':''))}</h3><div class="bd">${ueber.length?`<div class="warn" style="margin:8px 0">${ueber.length} Auftrag/Aufträge mit Termin in der Vergangenheit</div>`:''}${tage.map(([d,L,N])=>`<div class="dtag ${heute(d)?'h':''}"><span class="d">${WT[d.getDay()]}<b>${d.getDate()}</b></span><span class="e">${L.map(o=>`<button data-go="${detail}" data-id="${o.id}">${ico(o.bezug==='Abholen'?'user-round':'truck',16)} ${esc(o.objekt)}</button>`).join('')+N.map(n=>`<button data-go="anbdet" data-id="${n.id}">${ico('package',16)} Nachschub ${esc(n.nr)} kommt</button>`).join('')||'<span class="muted">keine Termine</span>'}</span></div>`).join('')}${rest.map(n=>`<div class="dtag"><span class="e"><button data-go="anbdet" data-id="${n.id}">${ico('package',16)} Nachschub ${esc(n.nr)} · ${nbTxt(n)}</button></span></div>`).join('')}</div></div>`;
 }
 function dashNb(detail,tab){
  const L=S.nbs.filter(n=>['bestellt','teil'].includes(n.status));
- return `<div class="pan ${istZu('nb')?'zu':''}"><h3>${klappKopf('nb',ico('truck',19)+' Nachschub unterwegs')} ${L.length?`<span class="n">${L.length}</span>`:''}</h3>${L.length?`<div class="bd">${L.map(n=>`<button class="dmini" data-go="${detail}" data-id="${n.id}"${tab?` data-tab="${tab}"`:''}><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel · gesendet ${wann(n.gesendet)}${n.termin?' · erwartet '+dch(n.termin):''}</small></span>${nChip(n)}</button>`).join('')}</div>`:'<div class="leer">Nichts unterwegs.</div>'}</div>`;
+ return `<div class="pan ${istZu('nb')?'zu':''}"><h3>${klappKopf('nb',ico('truck',19)+' Nachschub unterwegs')} ${L.length?`<span class="n">${L.length}</span>`:''}</h3>${L.length?`<div class="bd">${L.map(n=>`<button class="dmini" data-go="${detail}" data-id="${n.id}"${tab?` data-tab="${tab}"`:''}><span class="tx"><b>${esc(n.nr)}</b><small>${n.pos.length} Artikel · gesendet ${wann(n.gesendet)}${n.liefertermin?' · erwartet '+dch(n.liefertermin):''}</small></span>${nChip(n)}</button>`).join('')}</div>`:'<div class="leer">Nichts unterwegs.</div>'}</div>`;
 }
-/* ===== Admin: Startseite am PC als Dashboard =====
-   Nutzt die ganze Bildschirmbreite: Kennzahlen oben, links die Arbeit (zu erledigen, im Magazin, Aktivitäten),
-   rechts der Überblick (Termine der nächsten Tage, Meldungen, Nachschub unterwegs, Team). */
+/* ===== Admin: Dashboard =====
+   Oben die zwei Knöpfe und vier Zahlen (nur was auf den Admin wartet), darunter die offene Arbeit.
+   Erledigtes erscheint hier nicht, es steht in der Historie. */
+const todoZeile=x=>`<button class="dz" data-go="${x.go[0]}" data-id="${x.go[1]}"><span class="dmi" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="dr"><em>${x.chip[0]} ›</em></span></button>`;
 function vADash(){
- const T=todoAdmin(),jetzt=new Date();
- const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'];
- const mag=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status)).sort((a,b)=>a.termin<b.termin?-1:1);
- const heuteL=S.orders.filter(o=>aktiv.includes(o.status)&&heute(o.termin));
- const unterwegs=S.nbs.filter(n=>['bestellt','teil'].includes(n.status));
- const k=[
-  [S.orders.filter(o=>o.status==='gerichtet').length,'Entscheid nötig','gerichtet, wartet auf dich','r','aauftraege'],
-  [mag.length,'im Magazin','wird gerichtet oder geliefert','','aauftraege'],
-  [heuteL.length,'heute fällig',heuteL.filter(o=>o.bezug==='Abholen').length+' Abholung(en) · '+heuteL.filter(o=>o.bezug!=='Abholen').length+' Lieferung(en)','y','aauftraege'],
-  [S.nbs.filter(n=>n.status==='gesendet').length,'Nachschub bestellen',unterwegs.length+' unterwegs','p','anb'],
-  [S.orders.filter(o=>o.status==='ausgeliefert').length+S.ausg.filter(a=>!a.inAccess).length,'noch nicht in Access','Aufträge und Ausgaben','','aaus']];
- const kpi=`<div class="kpi dkpi">${k.map(x=>`<button class="${x[3]}" data-go="${x[4]}"><b>${x[0]}</b>${x[1]}<small>${esc(x[2])}</small></button>`).join('')}</div>`;
- const qa=`<div class="dqa"><button class="y" data-go="apdf"><span>＋</span>PDF-Bestellung hochladen</button><button data-go="aauferf" data-step="1"><span>📝</span>Auftrag erfassen</button><button data-go="anb"><span>📦</span>Nachschub</button><button data-go="aaus"><span>📤</span>Ausgaben</button><button data-go="aexport"><span>⬇</span>Exporte & Archiv</button></div>`;
- // Links: Zu erledigen
- const todo=`<div class="pan"><h3>Zu erledigen ${T.length?`<span class="n">${T.length}</span>`:''}</h3>${T.length?`<div class="bd">${T.map(x=>`<button class="it" data-go="${x.go[0]}" data-id="${x.go[1]}"><span class="ic" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="chip ${x.chip[1]}">${x.chip[0]}</span><span class="go">Öffnen ›</span></button>`).join('')}</div>`:'<div class="leer">Nichts zu erledigen. 👍</div>'}</div>`;
- // Links: Im Magazin als Tabelle mit Fortschritt
- const tab=`<div class="pan"><h3>Im Magazin ${mag.length?`<span class="n">${mag.length}</span>`:''}<button class="lnk2" data-go="aauftraege">Alle Aufträge ›</button></h3>${mag.length?`<table><tr><th>Nr.</th><th>Objekt</th><th>Hauswart</th><th>Termin</th><th>Fortschritt</th><th>Status</th></tr>${mag.map(o=>`<tr class="click" data-go="aauftrag" data-id="${o.id}"><td>${esc(o.nr)}</td><td><b>${esc(o.objekt)}</b></td><td>${esc(o.besteller)}</td><td>${o.bezug==='Abholen'?'🏃 Abholung':'🚚 Lieferung'}<br><span class="muted">${kurzTag(o.termin)}</span></td><td>${o.pos.filter(p=>p.ger!==null).length} / ${o.pos.length}<span class="bar"><i style="width:${fortschritt(o)}%"></i></span></td><td>${oChip(o)}</td></tr>`).join('')}</table>`:'<div class="leer">Im Moment ist nichts im Magazin.</div>'}</div>`;
- // Links: Letzte Aktivitäten (aus Verlauf der Aufträge, Ausgaben und Nachschub)
- const ev=[];S.orders.forEach(o=>(o.log||[]).forEach(l=>ev.push({t:l.t,x:`<b>${esc(o.nr)}</b> · ${esc(o.objekt)}: ${esc(l.x)}`,w:l.w,go:['aauftrag',o.id]})));
- S.ausg.forEach(a=>ev.push({t:a.t,x:`<b>${esc(a.nr)}</b> · Materialausgabe ${esc(a.objekt||'')}`,w:a.von||a.hw||'',go:['aausdet',a.id]}));
- S.nbs.forEach(n=>n.gesendet&&ev.push({t:n.gesendet,x:`<b>${esc(n.nr)}</b> · Nachschub gesendet (${n.pos.length} Artikel)`,w:n.von||'',go:['anbdet',n.id]}));
- ev.sort((a,b)=>b.t-a.t);
- const akt=`<div class="pan"><h3>Letzte Aktivitäten</h3>${ev.length?`<div class="bd">${ev.slice(0,8).map(e=>`<div class="dakt"><span class="dz">${wann(e.t)}</span><span style="flex:1">${e.x}${e.w?` <span class="muted">· ${esc(e.w)}</span>`:''}</span></div>`).join('')}</div>`:'<div class="leer">Noch keine Aktivitäten.</div>'}</div>`;
- const term=dashTermine('aauftrag');
- // Rechts: Meldungen
- const ms=S.msgs.filter(m=>m.to==='admin').slice(0,5),neuM=S.msgs.filter(m=>m.to==='admin'&&!m.read).length;
- const meld=`<div class="pan"><h3>🔔 Meldungen ${neuM?`<span class="n" style="background:var(--rot)">${neuM}</span>`:''}<button class="lnk2" data-go="ameld">Alle ›</button></h3>${ms.length?`<div class="bd">${ms.map(m=>`<button class="dmini ${m.read?'':'neu'}" data-openmsg="${m.id}"><span class="tx"><b>${esc(m.titel)}</b><small>${esc(m.text)} · ${wann(m.t)}</small></span></button>`).join('')}</div>`:'<div class="leer">Keine Meldungen.</div>'}</div>`;
- const nb=dashNb('anbdet');
- // Rechts: Team (zuletzt aktiv)
- const tm=[...S.users].filter(u=>!u.gesperrt&&u.rolle!=='hw').sort((a,b)=>(b.aktiv||0)-(a.aktiv||0));
- const team=`<div class="pan"><h3>👥 Team<button class="lnk2" data-go="abenutzer">Verwalten ›</button></h3><div class="bd">${tm.map(u=>{const on=u.aktiv&&Date.now()-u.aktiv<15*60e3;return `<div class="dmini"><span class="ddot ${on?'on':''}"></span><span class="tx"><b>${esc(u.name)}</b><small>${u.rolle==='admin'?'Admin':'Magazin'} · ${on?'gerade aktiv':u.aktiv?'zuletzt '+wann(u.aktiv):'noch nie angemeldet'}</small></span></div>`}).join('')||'<span class="muted">Noch keine Benutzer.</span>'}</div></div>`;
- return shell(gruss()+', '+(me()?.name||'').split(' ')[0],'Admin · '+dwt(jetzt)+' · Magazin HBA',null,`${kpi}${qa}<div class="dash"><div>${todo}${tab}${akt}</div><div>${term}${meld}${nb}${team}</div></div>`);
+ const T=todoAdmin(),handy=modus()==='handy',vor=(wer()||'').split(' ')[0];
+ const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'],nachTermin=(a,b)=>a.termin<b.termin?-1:1;
+ const mag=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status)).sort(nachTermin);
+ const kacheln=`<div class="adk">${TODO_ART.map(([k,ic,t,sub])=>{const n=T.filter(x=>x.k===k).length;return `<button class="${n?'an':''}" data-go="aeingang" data-tab="${k}"><span class="e" aria-hidden="true">${ic}</span><span class="x">${t}<small>${sub}</small></span><b class="nz">${n}</b></button>`}).join('')}</div>`;
+ const magZ=L=>L.map(o=>`<button class="adm1" data-go="aauftrag" data-id="${o.id}"><span class="r"><b>${esc(o.objekt)}</b>${oChip(o)}</span><small>${esc(o.nr)} · ${o.pos.filter(p=>p.ger!==null).length} von ${o.pos.length} gerichtet · ${kurzTag(o.termin)}</small><span class="bar"><i style="width:${fortschritt(o)}%"></i></span></button>`).join('')||'<div class="leer">Im Moment ist nichts im Magazin.</div>';
+ const nix='<div class="leer">Nichts zu erledigen. 👍</div>';
+ if(handy){
+  const tab=['termine','mag'].includes(DTAB)?DTAB:'todo';
+  const ter=[...S.orders.filter(o=>aktiv.includes(o.status)).map(o=>({d:o.termin,go:'aauftrag',id:o.id,t:o.objekt,s:o.nr+' · '+(o.bezug==='Abholen'?'Abholung':'Lieferung'),c:oChip(o)})),
+   ...S.nbs.filter(n=>['bestellt','teil'].includes(n.status)).map(n=>({d:n.liefertermin,go:'anbdet',id:n.id,t:'Nachschub '+n.nr,s:n.pos.length+' Artikel'+(n.liefertermin?'':' · ohne Liefertermin'),c:nChip(n)}))].sort((a,b)=>(a.d||'9999')<(b.d||'9999')?-1:1);
+  const tabs=[['todo','Zu erledigen',T.length],['termine','Termine',ter.length],['mag','Im Magazin',mag.length]];
+  const inhalt=tab==='todo'?(T.slice(0,5).map(todoZeile).join('')||nix)+(T.length>5?`<div class="dfuss"><button data-go="aeingang">Alle ${T.length} anzeigen ›</button></div>`:'')
+   :tab==='termine'?(ter.slice(0,5).map(x=>{const d=x.d?new Date(x.d):null;return `<button class="dz" data-go="${x.go}" data-id="${x.id}"><span class="dd ${d&&heute(d)?'h':''}">${d?WT[d.getDay()]+'<b>'+d.getDate()+'</b>':'<b>?</b>'}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="dr">${x.c}</span></button>`}).join('')||'<div class="leer">Keine Termine.</div>')+'<div class="dfuss"><button data-go="aauftraege">Alle Aufträge ›</button></div>'
+   :`<div class="bd">${magZ(mag.slice(0,5))}</div><div class="dfuss"><button data-go="aauftraege">Alle Aufträge ›</button></div>`;
+  return shell('Dashboard',gruss()+', '+vor,null,`<div class="adh"><button class="y" data-go="apdf">📄 PDF hochladen</button><button data-go="aauferf" data-step="1">📝 Erfassen</button></div>${kacheln}<div class="dtabs">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='todo'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
+ }
+ const hL=S.orders.filter(o=>aktiv.includes(o.status)&&heute(o.termin)),lie=hL.filter(o=>o.bezug!=='Abholen').length,abh=hL.length-lie;
+ const satz=(T.length?T.length===1?'1 Aufgabe wartet auf dich':T.length+' Aufgaben warten auf dich':'Nichts wartet auf dich')+'. Heute fällig: '+(hL.length?[lie?lie+(lie===1?' Lieferung':' Lieferungen'):'',abh?abh+(abh===1?' Abholung':' Abholungen'):''].filter(Boolean).join(', '):'nichts')+'.';
+ const liste=`<div class="pan"><h3>Zu erledigen ${T.length?`<span class="n" style="background:var(--rot)">${T.length}</span>`:''}<button class="lnk2" data-go="aeingang">Alle im Eingang ›</button></h3>${T.slice(0,8).map(x=>`<div class="dm"><span class="dmi" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><button class="btn2 sm" data-go="${x.go[0]}" data-id="${x.go[1]}">${x.chip[0]}</button></div>`).join('')||nix}${T.length>8?`<button class="dmehr" data-go="aeingang">${T.length-8} weitere ›</button>`:''}</div>`;
+ const on=onlineListe().filter(x=>x.on);
+ return shell('Dashboard',dwt(new Date())+' · Magazin HBA',null,`<div class="adkopf"><h1>${gruss()}, ${esc(vor)}<small>${satz}</small></h1><button data-go="aauferf" data-step="1">📝 Auftrag erfassen</button><button class="y" data-go="apdf">📄 PDF-Bestellung hochladen</button></div>${kacheln}
+ <div class="dash2"><div>${liste}</div><div>${dashTermine('aauftrag',true)}<div class="pan"><h3>Im Magazin ${mag.length?`<span class="n">${mag.length}</span>`:''}<button class="lnk2" data-go="aauftraege">Alle ›</button></h3>${mag.length?`<div class="bd">${magZ(mag.slice(0,5))}</div>${mag.length>5?`<button class="dmehr" data-go="aauftraege">${mag.length-5} weitere ›</button>`:''}`:magZ([])}</div>
+ <button class="adon" data-go="abenutzer"><span class="ddot ${on.length?'on':''}"></span>Online: ${on.length?on.map(x=>esc(x.u.name)).join(' · '):'niemand'}</button></div></div>`);
+}
+/* ===== Admin: Historie =====
+   Alles Abgeschlossene an einem Ort: Aufträge (auch abgelehnte), Ausgaben in Access, abgeschlossener Nachschub. */
+let HI={art:'alle',jahr:'alle',q:''};
+const oFertig=o=>['abgeschlossen','abgelehnt'].includes(o.status);
+function histAlle(){
+ return [...S.orders.filter(oFertig).map(o=>({k:'order',id:o.id,go:'aauftrag',ic:'✅',art:'Auftrag',nr:o.nr,d:(o.log||[]).at(-1)?.t||Date.parse(o.termin),t:o.objekt,s:o.besteller,ks:o.ks,n:o.pos.length,chip:oChip(o),pos:o.pos})),
+  ...S.ausg.filter(a=>a.inAccess).map(a=>({k:'aus',id:a.id,go:'aausdet',ic:'📤',art:'Ausgabe',nr:a.nr,d:a.t,t:a.objekt,s:a.hw,ks:a.ks,n:a.pos.length,chip:'<span class="chip c-k">In Access</span>',pos:a.pos})),
+  ...S.nbs.filter(n=>n.status==='abgeschlossen').map(n=>({k:'nb',id:n.id,go:'anbdet',ic:'📦',art:'Nachschub',nr:n.nr,d:n.gesendet,t:'Nachschub '+n.nr,s:n.von,ks:'',n:n.pos.length,chip:nChip(n),pos:n.pos}))].sort((a,b)=>b.d-a.d);
+}
+const histLink=()=>{const n=histAlle().length;return `<button class="hlink" data-go="ahist">🕘 Erledigtes steht in der Historie${n?' ('+n+')':''} ›</button>`};
+function vAHist(){
+ const A=histAlle(),q=HI.q.trim().toLowerCase(),jahre=[...new Set(A.map(x=>new Date(x.d).getFullYear()))].sort((a,b)=>b-a);
+ const B=A.filter(x=>(HI.jahr==='alle'||new Date(x.d).getFullYear()===+HI.jahr)&&(!q||[x.nr,x.t,x.s,x.ks,...x.pos.map(p=>(p.artnr||'')+' '+(p.name||artX(p.artnr)?.name||''))].join(' ').toLowerCase().includes(q)));
+ const L=HI.art==='alle'?B:B.filter(x=>x.k===HI.art),P=seite('hist',L,JSON.stringify(HI));
+ const chips=[['alle','Alle'],['order','Aufträge'],['aus','Ausgaben'],['nb','Nachschub']].map(([k,t])=>`<button class="${HI.art===k?'on':''}" data-hiart="${k}">${t}<b>${k==='alle'?B.length:B.filter(x=>x.k===k).length}</b></button>`).join('');
+ const wa=wahlAn(),ref=x=>x.k+':'+x.id;
+ const inhalt=!L.length?`<div class="card muted">${A.length?'Nichts gefunden. Suche oder Filter anpassen.':'Noch nichts abgeschlossen.'}</div>`
+  :modus()==='handy'&&!wa?`<div class="pan">${P.teil.map(x=>`<button class="dz" data-go="${x.go}" data-id="${x.id}"><span class="dmi">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.nr)}${x.s?' · '+esc(x.s):''}</small></span><span class="dr"><small>${dch(x.d)}</small>${x.chip}</span></button>`).join('')}</div>`
+  :`<div class="apan scroll"><table class="atab"><tr>${wahlTh()}<th>Datum</th><th>Art</th><th>Objekt / Person</th><th>Nr.</th><th>KS</th><th>Artikel</th><th>Status</th></tr>${P.teil.map(x=>`${wahlTr(ref(x),`data-go="${x.go}" data-id="${x.id}"`)}<td>${dch(x.d)}</td><td>${x.ic} ${x.art}</td><td><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small></td><td>${esc(x.nr)}</td><td>${esc(x.ks||'–')}</td><td>${x.n}</td><td>${x.chip}</td></tr>`).join('')}</table></div>`;
+ return shell('Historie','Erledigtes',null,`<div class="atb"><label class="asrch"><span>🔍</span><input id="histq" value="${esc(HI.q)}" placeholder="Nr., Objekt, Person oder Artikel suchen …" aria-label="Historie durchsuchen"></label><select id="histj" class="hjahr" aria-label="Jahr"><option value="alle">Alle Jahre</option>${jahre.map(j=>`<option ${String(j)===String(HI.jahr)?'selected':''}>${j}</option>`).join('')}</select></div>
+ <div class="achips">${chips}</div>${L.length?`<div class="awahl">${wahlKnopf()}</div>`:''}${inhalt}${P.nav}${wahlLeiste(WREFS=P.teil.map(ref))}`);
 }
 /* ===== Dashboard (Admin und Magaziner, PC/Tablet/Handy) =====
    Oben die Kacheln «Arbeiten» (Zahl = was zu tun ist, Klick öffnet die Arbeit),
@@ -1884,29 +1924,16 @@ function onlinePan(){
 }
 let KD=[];// Daten der Kacheln, fürs kompakte Handy-Dashboard
 const kachel=(c,ic,z,l,sub,go,extra='')=>(KD.push([c,ic,z,l,sub,go,extra]),`<button class="dk ${c}" ${go?`data-go="${go}"`:''} ${extra}><span class="dk1"><span class="dki">${ico(ic,22)}</span>${z!==''?`<b>${z}</b>`:''}</span><span class="dkl">${esc(l)}</span><small>${esc(sub)}</small><span class="dkg">${ico('chevron-right',18)}</span></button>`);
-let DTAB='glocke';// Handy: welcher Bereich unten offen ist
+let DTAB='glocke';// Handy: welcher Bereich unten offen ist (Admin: todo, termine, mag)
 function vDash(){
- KD=[];const adm=isAdm(),r=adm?'admin':'mag';
+ if(isAdm())return vADash();
+ KD=[];const adm=false,r=adm?'admin':'mag';
  const aktiv=['neu','nachrichten','ausliefern','abholung','warten','gerichtet'];
  const heuteL=S.orders.filter(o=>(adm?aktiv:['neu','nachrichten','ausliefern','abholung']).includes(o.status)&&heute(o.termin));
  const hT=heuteL.length?heuteL.filter(o=>o.bezug!=='Abholen').length+' Lieferung(en) · '+heuteL.filter(o=>o.bezug==='Abholen').length+' Abholung(en)':'keine Termine heute';
  const unterwegs=S.nbs.filter(n=>['bestellt','teil'].includes(n.status));
  let K;
- if(adm){
-  const ger=S.orders.filter(o=>o.status==='gerichtet').length,nbG=S.nbs.filter(n=>n.status==='gesendet').length;
-  const accA=S.orders.filter(o=>o.status==='ausgeliefert').length,accB=S.ausg.filter(a=>!a.inAccess).length;
-  const mag=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status)).length;
-  const ausH=S.ausg.filter(a=>heute(a.t)).length;
-  const hwN=S.orders.filter(o=>o.status==='hwneu').length;
-  K=[...(hwN?[kachel('r','inbox',hwN,'Hauswart-Bestellungen','prüfen und weiterleiten','aeingang')]:[]),kachel('y','file-up','','PDF-Bestellung hochladen','Bestellung eines Hauswarts','apdf'),
-   kachel(ger?'r':'','scale',ger,'Entscheiden',ger?'gerichtet, wartet auf dich':'nichts zu entscheiden','aauftraege'),
-   kachel(nbG?'p':'','package-plus',nbG,'Nachschub bestellen',unterwegs.length+' unterwegs','anb'),
-   kachel(accA+accB?'o':'','database',accA+accB,'In Access übernehmen',accA+' Auftrag/Aufträge · '+accB+' Ausgabe(n)','aeingang'),
-   kachel('','clipboard-check',mag,'Im Magazin','wird gerichtet oder geliefert','aauftraege'),
-   kachel(heuteL.length?'r':'','calendar-clock',heuteL.length,'Heute fällig',hT,'aauftraege'),
-   kachel('','send',ausH,'Ausgaben heute','alle Ausgaben ansehen','aaus'),
-   kachel('k','download','','Exporte & Archiv','PDF · Excel · CSV','aexport')];
- }else{
+ {
   const zuTun=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status));
   const wartet=S.orders.filter(o=>o.status==='warten').length;
   const naechst=unterwegs.filter(n=>n.liefertermin).sort((a,b)=>a.liefertermin<b.liefertermin?-1:1)[0];
@@ -1915,7 +1942,7 @@ function vDash(){
    kachel(zuTun.length?'r':'','clipboard-check',zuTun.length,'Aufträge erledigen',zuTun.filter(o=>o.status==='neu').length+' neu · '+zuTun.filter(o=>o.status==='nachrichten').length+' Nachlieferung','mauftraege'),
    kachel(heuteL.length?'r':'','calendar-clock',heuteL.length,'Heute fällig',hT,'mauftraege'),
    kachel(wartet?'o':'','hourglass',wartet,'Wartet','auf Nachlieferung','mauftraege','data-tab="wartet"'),
-   kachel(unterwegs.length?'p':'','truck',unterwegs.length,'Nachschub unterwegs',naechst?'erwartet '+kurzTag(naechst.liefertermin):'nichts unterwegs','mnachschub','data-tab="unterwegs"'),
+   kachel(unterwegs.length?'p':'','truck',unterwegs.length,'Nachschub unterwegs',naechst?'erwartet '+kurzTag(naechst.liefertermin):unterwegs.length?'Liefertermin offen':'nichts unterwegs','mnachschub','data-tab="unterwegs"'),
    kachel('','package-plus',korb,'Nachschub bestellen',korb?korb+' Artikel im Warenkorb':'Warenkorb leer','mnachschub'),
    kachel('','search','','Artikel & Lagerort','Name, Nummer oder Ort','msuche'),
    ein('scan')?kachel('k','scan-line','','Scannen','Strichcode oder QR-Code','','data-scan="such"'):''];
@@ -1953,13 +1980,13 @@ function vDash(){
   <h2 class="dh">${ico('bell',16)} Meldungen und Termine</h2><div class="dash2"><div>${glocke}</div><div>${rechts}</div></div>`);
 }
 function vAEingang(){
- const T=todoAdmin();
- const mag=S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status));
- const k=[[S.orders.filter(o=>o.status==='gerichtet').length,'Entscheid nötig','r'],[mag.length,'im Magazin',''],[S.nbs.filter(n=>n.status==='gesendet').length,'Nachschub zu bestellen','p'],[S.orders.filter(o=>o.status==='ausgeliefert').length+S.ausg.filter(a=>!a.inAccess).length,'noch nicht in Access','']];
- return shell('Eingang','Admin · '+(me()?.name||'')+' · '+dwt(new Date()),null,`<div class="tb"><h2 class="h">Zu erledigen</h2><button class="btn2 sm" data-go="aexport">⬇ Exporte</button><button class="btn sm" data-go="apdf">＋ PDF-Bestellung hochladen</button></div>
- <div class="kpi k4">${k.map(x=>`<div class="${x[2]}"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
- ${T.length?`<div class="list tight">${T.map(x=>`<button class="it" data-go="${x.go[0]}" data-id="${x.go[1]}"><span class="ic" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="chip ${x.chip[1]}">${x.chip[0]}</span><span class="go">Öffnen ›</span></button>`).join('')}</div>`:'<div class="hint">Nichts zu erledigen. Lade eine PDF-Bestellung hoch oder spiele einen Ablauf als Magaziner durch.</div>'}
- ${mag.length?`<h2>Im Magazin</h2><div class="list tight">${mag.map(o=>`<button class="it" data-go="aauftrag" data-id="${o.id}"><span class="ic">✅</span><span class="tx"><b>${esc(o.nr)} · ${esc(o.objekt)}</b><small>${o.status==='neu'?'wird gerichtet · '+o.pos.filter(p=>p.ger!==null).length+' von '+o.pos.length:OSTAT[o.status][0]} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${kurzTag(o.termin)}</small></span>${oChip(o)}</button>`).join('')}</div>`:''}`);
+ const A=todoAdmin(),f=TODO_ART.some(x=>x[0]===V.tab)?V.tab:'alle',T=f==='alle'?A:A.filter(x=>x.k===f);
+ const mag=f==='alle'?S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status)):[];
+ const chips=[['alle','','Alle'],...TODO_ART].map(([k,ic,t])=>{const n=k==='alle'?A.length:A.filter(x=>x.k===k).length;return `<button class="${f===k?'on':''} ${n&&k!=='alle'?'rd':''}" data-go="aeingang" data-tab="${k}">${ic} ${t}<b>${n}</b></button>`}).join('');
+ return shell('Eingang','Offene Arbeit',null,`<div class="tb"><h2 class="h">Zu erledigen</h2><button class="btn2 sm" data-go="aexport">⬇ Exporte</button><button class="btn sm" data-go="apdf">＋ PDF-Bestellung hochladen</button></div>
+ <div class="achips">${chips}</div>
+ ${T.length?`<div class="list tight">${T.map(x=>`<button class="it" data-go="${x.go[0]}" data-id="${x.go[1]}"><span class="ic" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="chip ${x.chip[1]}">${x.chip[0]}</span><span class="go">Öffnen ›</span></button>`).join('')}</div>`:'<div class="hint">Nichts zu erledigen. 👍</div>'}
+ ${mag.length?`<h2>Im Magazin</h2><div class="list tight">${mag.map(o=>`<button class="it" data-go="aauftrag" data-id="${o.id}"><span class="ic">✅</span><span class="tx"><b>${esc(o.objekt)}</b><small>${esc(o.nr)} · ${o.status==='neu'?'wird gerichtet · '+o.pos.filter(p=>p.ger!==null).length+' von '+o.pos.length:OSTAT[o.status][0]} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${kurzTag(o.termin)}</small></span>${oChip(o)}</button>`).join('')}</div>`:''}${histLink()}`);
 }
 let pdfErg=null;
 function vAPdf(){
@@ -1969,16 +1996,16 @@ function vAPdf(){
  <div id="pdferg">${pdfErg?pdfKarte(pdfErg):'<div class="card muted">Hier erscheint, was die App aus dem PDF liest.</div>'}</div></div>`);
 }
 function vAAuftraege(){
- const f=V.tab||'offen';
- const F={pruefen:o=>o.status==='hwneu',offen:o=>!['abgeschlossen','abgelehnt'].includes(o.status),ent:o=>['gerichtet','warten'].includes(o.status),mag:o=>['neu','nachrichten'].includes(o.status),unterwegs:o=>['ausliefern','abholung'].includes(o.status),access:o=>o.status==='ausgeliefert',fertig:o=>['abgeschlossen','abgelehnt'].includes(o.status),alle:()=>true};
+ const F={pruefen:o=>o.status==='hwneu',offen:o=>!oFertig(o),ent:o=>['gerichtet','warten'].includes(o.status),mag:o=>['neu','nachrichten'].includes(o.status),unterwegs:o=>['ausliefern','abholung'].includes(o.status),access:o=>o.status==='ausgeliefert'};
+ const f=F[V.tab]?V.tab:'offen';
  const n=k=>S.orders.filter(F[k]).length;
- const list=aufSuche(S.orders.filter(F[f]||F.offen)).sort((a,b)=>f==='fertig'||f==='alle'?(a.termin<b.termin?1:-1):(a.termin<b.termin?-1:1));
- const kopf=aufKopf([['offen','Alle offen',n('offen')],...(n('pruefen')||f==='pruefen'?[['pruefen','Zu prüfen',n('pruefen'),1]]:[]),['ent','Entscheiden',n('ent'),1],['mag','Im Magazin',n('mag')],['unterwegs','Lieferung/Abholung',n('unterwegs')],['access','In Access?',n('access'),1],['fertig','Abgeschlossen',n('fertig')],['alle','Alle',n('alle')]],f,'aauftraege',true);
+ const list=aufSuche(S.orders.filter(F[f])).sort((a,b)=>a.termin<b.termin?-1:1);
+ const kopf=aufKopf([['offen','Alle offen',n('offen')],...(n('pruefen')||f==='pruefen'?[['pruefen','Zu prüfen',n('pruefen'),1]]:[]),['ent','Entscheiden',n('ent'),1],['mag','Im Magazin',n('mag')],['unterwegs','Lieferung/Abholung',n('unterwegs')],['access','In Access?',n('access'),1]],f,'aauftraege',true);
  const leer=`<div class="card muted">${AUFQ?'Kein Auftrag passt zur Suche.':'Keine Aufträge in diesem Filter.'}</div>`;
  let inhalt;
  if(modus()==='handy'&&!wahlAn())inhalt=list.length?`<div class="aklist">${list.map(o=>aufKarte(o,'aauftrag','')).join('')}</div>`:leer;
  else inhalt=list.length?`<div class="apan scroll"><table class="atab"><tr>${wahlTh()}<th>Termin</th><th>Objekt / Hauswart</th><th>Nr.</th><th>Art</th><th>Fortschritt</th><th>Gerichtet von</th><th>Status</th><th></th></tr>${list.map(o=>`${wahlTr('order:'+o.id,`data-go="aauftrag" data-id="${o.id}"`,o.status==='gerichtet'?'hl':'')}<td>${tagSchild(o)}</td><td><b>${esc(o.objekt)}</b><small>${esc(o.besteller)} · KS ${esc(o.ks)}</small></td><td>${esc(o.nr)}</td><td>${artIcon(o)}</td><td>${o.pos.filter(p=>p.ger!==null).length} / ${o.pos.length} Pos.<span class="bar"><i style="width:${fortschritt(o)}%"></i></span></td><td>${esc(gerichtetVon(o))}</td><td>${oChip(o)}</td><td class="pfeil">›</td></tr>`).join('')}</table></div>`:leer;
- return shell('Aufträge','Bestellungen der Hauswarte',null,`${kopf}<div class="awahl">${wahlKnopf()}</div>${inhalt}${wahlLeiste(WREFS=list.map(o=>'order:'+o.id))}`);
+ return shell('Aufträge','Bestellungen der Hauswarte',null,`${kopf}<div class="awahl">${wahlKnopf()}</div>${inhalt}${histLink()}${wahlLeiste(WREFS=list.map(o=>'order:'+o.id))}`);
 }
 // Wer hat den Auftrag gerichtet? (aus dem Verlauf)
 const gerichtetVon=o=>{const l=[...(o.log||[])].reverse().find(x=>/gerichtet/i.test(x.x));return l?l.w:'–'};
@@ -2016,8 +2043,8 @@ function vAAuftrag(){
 }
 const dateiKnoepfe=ref=>`<div><button class="att" data-file="pdf" data-ref="${ref}">📄 PDF</button><button class="att" data-file="xlsx" data-ref="${ref}">📊 Excel</button><button class="att" data-file="csv" data-ref="${ref}">⬇ CSV</button></div>`;
 function vANb(){
- const [list,bar]=histFilter(S.nbs,'gesendet',false);
- return shell('Nachschub','Verlauf aller Nachbestellungen',null,`${bar}${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Gesendet</th><th>Erfasst von</th><th>Artikel</th><th>Liefertermin</th><th>Status</th></tr>${list.map(n=>`${wahlTr('nb:'+n.id,`data-go="anbdet" data-id="${n.id}"`,n.status==='gesendet'?'sel':'')}<td>${esc(n.nr)}</td><td>${datZeit(n.gesendet)}</td><td>${vonText(n)}</td><td>${n.pos.length}</td><td>${n.liefertermin?dch(n.liefertermin):'–'}</td><td>${nChip(n)}</td></tr>`).join('')}</table></div>${S.nbs.length?'':'<p class="muted">Noch kein Nachschub.</p>'}${wahlLeiste(WREFS=list.map(n=>'nb:'+n.id))}`);
+ const [list,bar]=histFilter(S.nbs.filter(n=>n.status!=='abgeschlossen'),'gesendet',false);
+ return shell('Nachschub','Offene Nachbestellungen',null,`${bar}${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Gesendet</th><th>Erfasst von</th><th>Artikel</th><th>Liefertermin</th><th>Status</th></tr>${list.map(n=>`${wahlTr('nb:'+n.id,`data-go="anbdet" data-id="${n.id}"`,n.status==='gesendet'?'sel':'')}<td>${esc(n.nr)}</td><td>${datZeit(n.gesendet)}</td><td>${vonText(n)}</td><td>${n.pos.length}</td><td>${n.liefertermin?dch(n.liefertermin):'–'}</td><td>${nChip(n)}</td></tr>`).join('')}</table></div>${list.length?'':'<p class="muted">Kein offener Nachschub.</p>'}${histLink()}${wahlLeiste(WREFS=list.map(n=>'nb:'+n.id))}`);
 }
 function vANbDet(){
  const n=S.nbs.find(x=>x.id===V.id);if(!n)return vANb();
@@ -2029,8 +2056,8 @@ function vANbDet(){
  return shell('Nachschub '+n.nr,'','anb',`<div class="cols"><div class="card"><div class="nr">erfasst von ${vonText(n)} · ${datZeit(n.gesendet)}${n.bem?' · «'+esc(n.bem)+'»':''}</div><div class="ti">Nachschub · ${n.pos.length} Artikel ${nChip(n)}</div>${tab}<p class="muted">Nach Lieferant geordnet.</p>${dateiKnoepfe('nb:'+n.id)}</div><div>${form}<button class="btn2 warn2" data-del1="nb:${n.id}" style="margin-top:12px">🗑 Nachschub löschen</button></div></div>`);
 }
 function vAAus(){
- const [list,bar]=histFilter(S.ausg,'t',true);
- return shell('Ausgaben','Verlauf aller Materialausgaben',null,`${bar}${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Datum</th><th>Erfasst von</th><th>Hauswart</th><th>Objekt</th><th>KS</th><th>Pos.</th><th>Access</th></tr>${list.map(a=>`${wahlTr('aus:'+a.id,`data-go="aausdet" data-id="${a.id}"`,a.inAccess?'':'sel')}<td>${esc(a.nr)}</td><td>${datZeit(a.t)}</td><td>${vonText(a)}</td><td>${esc(a.hw)}</td><td>${esc(a.objekt)}</td><td>${esc(a.ks)}</td><td>${a.pos.length}</td><td>${a.inAccess?'✓':'☐'}</td></tr>`).join('')}</table></div>${S.ausg.length?'':'<p class="muted">Noch keine Ausgaben.</p>'}${wahlLeiste(WREFS=list.map(a=>'aus:'+a.id))}`);
+ const [list,bar]=histFilter(S.ausg.filter(a=>!a.inAccess),'t',true);
+ return shell('Ausgaben','Noch nicht in Access',null,`${bar}${wahlKnopf()}<div class="scroll"><table><tr>${wahlTh()}<th>Nr.</th><th>Datum</th><th>Erfasst von</th><th>Hauswart</th><th>Objekt</th><th>KS</th><th>Pos.</th><th>Access</th></tr>${list.map(a=>`${wahlTr('aus:'+a.id,`data-go="aausdet" data-id="${a.id}"`,a.inAccess?'':'sel')}<td>${esc(a.nr)}</td><td>${datZeit(a.t)}</td><td>${vonText(a)}</td><td>${esc(a.hw)}</td><td>${esc(a.objekt)}</td><td>${esc(a.ks)}</td><td>${a.pos.length}</td><td>${a.inAccess?'✓':'☐'}</td></tr>`).join('')}</table></div>${list.length?'':'<p class="muted">Alle Ausgaben sind in Access.</p>'}${histLink()}${wahlLeiste(WREFS=list.map(a=>'aus:'+a.id))}`);
 }
 function vAAusDet(){
  const a=S.ausg.find(x=>x.id===V.id);if(!a)return vAAus();
@@ -2339,7 +2366,7 @@ function hwEinhSetzen(a,L){L=EINHEITEN.filter(e=>L.includes(e));if(!L.length)ret
 function hwPosAendern(o,i,neu){const p=o.pos[i],alt=p.menge+' '+p.einheit;if(!p.best)p.best=alt;Object.assign(p,neu);if(p.best===p.menge+' '+p.einheit)delete p.best;save();render()}
 
 const VIEWS={shome:vShop,skat:vSKat,sart:vSArt,sfav:vSFav,skorb:vSKorb,sbest:vSBest,sbestdet:vSBestDet,skonto:vSKonto,login:vLogin,face:vFace,mstart:vMStart,mauftraege:vMAuftraege,mauftrag:vMAuftrag,mausgabe:vMAusgabe,aauferf:vMAusgabe,mnachschub:vMNachschub,mnbdet:vMNbDet,msuche:vMSuche,martikel:vMArtikel,mort:vMOrt,mmeld:vMeld,
- apushicon:vAPushIcon,adash:vDash,aeingang:vAEingang,ameld:vMeld,apdf:vAPdf,aauftraege:vAAuftraege,aauftrag:vAAuftrag,anb:vANb,anbdet:vANbDet,aaus:vAAus,aausdet:vAAusDet,aartikel:vAArtikel,abezueger:vABezueger,abenutzer:vABenutzer,aexport:vAExport,aeinst:vAEinst,aicon:vAIcon,amehr:vAMehr};
+ apushicon:vAPushIcon,adash:vDash,aeingang:vAEingang,ameld:vMeld,apdf:vAPdf,aauftraege:vAAuftraege,aauftrag:vAAuftrag,anb:vANb,anbdet:vANbDet,aaus:vAAus,ahist:vAHist,aausdet:vAAusDet,aartikel:vAArtikel,abezueger:vABezueger,abenutzer:vABenutzer,aexport:vAExport,aeinst:vAEinst,aicon:vAIcon,amehr:vAMehr};
 let FACE_OK=false;
 function render(){
  if(!S.me||!geladen){if(V.v!=='login')V={v:'login'}}
@@ -2351,7 +2378,7 @@ function render(){
  if(S.me&&!isAdm()&&!istHw()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
- if(fokus&&/^(listq|suchq|afq|hwq|hfq|aufq|bzq|shopq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
+ if(fokus&&/^(listq|suchq|afq|hwq|hfq|aufq|bzq|shopq|histq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
  if(window.QRCode)document.querySelectorAll('[data-qrbild]').forEach(el=>{try{el.innerHTML=`<img src="${qrBild(el.dataset.qrbild,220)}" alt="QR-Code">`}catch(e){}});
  setTimeout(artLinkPruefen,0);
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
@@ -2762,6 +2789,8 @@ document.addEventListener('click',async e=>{
  if(d.openmsg){const m=S.msgs.find(x=>x.id===d.openmsg);m.read=true;save();const [t,id]=m.ref||[];
   if(isAdm())go(t==='order'?'aauftrag':t==='nb'?'anbdet':t==='aus'?'aausdet':'aeingang',{id});else go(t==='order'?'mauftrag':t==='nb'?'mnachschub':'mmeld',{id,tab:t==='nb'?'unterwegs':undefined});return}
  if(d.zu){S.zu=S.zu||{};S.zu[d.zu]=!S.zu[d.zu];save();render();return}
+ if(d.hiart){HI.art=d.hiart;render();return}
+ if(d.mfilt){MFILT=d.mfilt;render();return}
  if(d.dtab){DTAB=d.dtab;render();return}
  if(d.dfilt){DFILT=d.dfilt;render();return}
  if(d.allread!==undefined){S.msgs.forEach(m=>{if(fuerMich(m,isAdm()?'admin':'mag'))m.read=true});save();render();return}
@@ -2953,6 +2982,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='hwq'){hwQ=t.value;render()}
  if(t.id==='hfq'){HF.q=t.value;render()}
  if(t.id==='aufq'){AUFQ=t.value;render()}
+ if(t.id==='histq'){HI.q=t.value;render()}
  if(t.id==='ausbem')S.ausBem=t.value;
 });
 document.addEventListener('change',async e=>{const t=e.target;
@@ -2967,6 +2997,7 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='m_bild'&&t.files[0]){bildLaden(t.files[0],u=>{MBILD=u;$('#m_bildvor').innerHTML=`<img src="${u}" alt="">`});return}
  if(t.classList?.contains('hwo')){const n=$('#objn');if(n)n.textContent=document.querySelectorAll('.hwo:checked').length+' gewählt';return}
  if(t.name==='hwstd'){const c=t.closest('label').querySelector('.hwo');if(c&&!c.checked){c.checked=true;const n=$('#objn');if(n)n.textContent=document.querySelectorAll('.hwo:checked').length+' gewählt'}return}
+ if(t.id==='histj'){HI.jahr=t.value;render();return}
  if(t.dataset.hf){HF[t.dataset.hf]=t.value;render();return}
  if(t.dataset.bz){BZ[t.dataset.bz]=t.value;render();return}
  if(t.dataset.osel!==undefined){t.checked?OSEL.add(t.dataset.osel):OSEL.delete(t.dataset.osel);render();return}
