@@ -42,7 +42,7 @@ create table public.zugaenge(
 
 -- Nummernkreise
 create table public.zaehler(kind text primary key, wert int not null default 0);
-insert into public.zaehler values ('nb',0),('aus',0),('artneu',0);
+insert into public.zaehler values ('nb',0),('aus',0),('artneu',0),('adm',0);
 create or replace function public.naechste_nr(k text) returns int
 language plpgsql security definer set search_path='' as $$
 declare n int;

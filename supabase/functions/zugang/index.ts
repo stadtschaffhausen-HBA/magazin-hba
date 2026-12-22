@@ -85,8 +85,16 @@ Deno.serve(async (req) => {
     let userId: string = body.user_id;
     if (!userId) {
       // Neues Konto ohne Passwort (Anmeldung nur über Einmal-Zugang)
-      const name = String(body.name || "").trim().slice(0, 60);
-      const rolle = body.rolle === "admin" ? "admin" : "mag";
+      const rolle = body.rolle === "admin" ? "admin" : body.rolle === "hw" ? "hw" : "mag";
+      // Hauswart: Name kommt aus den Stammdaten («Bezüger & Objekte»), pro Hauswart ein Login
+      const hw = rolle === "hw" ? String(body.hw || "") : null;
+      if (hw !== null) {
+        const { data: h } = await admin.from("docs").select("doc").eq("kind", "hw").eq("id", hw).maybeSingle();
+        if (!h) return antwort({ fehler: "Diesen Hauswart gibt es unter «Bezüger & Objekte» nicht." }, 400);
+        const { data: da } = await admin.from("profiles").select("id").eq("hw", hw);
+        if (da && da.length) return antwort({ fehler: "Dieser Hauswart hat schon ein Login." }, 400);
+      }
+      const name = hw !== null ? hw : String(body.name || "").trim().slice(0, 60);
       if (!name) return antwort({ fehler: "Name fehlt" }, 400);
       const { data: gleich } = await admin.from("profiles").select("id").ilike("name", name.replace(/[%_\\]/g, "\\$&"));
       if (gleich && gleich.length) return antwort({ fehler: "Diesen Namen gibt es schon. Bitte einen anderen wählen (z. B. mit Nachname)." }, 400);
@@ -94,7 +102,7 @@ Deno.serve(async (req) => {
       if (body.pin && pinEinfach(body.pin)) return antwort({ fehler: "Dieser PIN ist zu einfach. Bitte einen anderen wählen." }, 400);
       const email = `b-${zufall(6)}@magazin-hba.example.com`;
       // Konto vormerken: die Datenbank lässt nur vorgemerkte Konten zu (Name und Rolle kommen von hier)
-      const { error: ve } = await admin.from("anlagen").insert({ email, name, rolle });
+      const { error: ve } = await admin.from("anlagen").insert({ email, name, rolle, ...(hw !== null ? { hw } : {}) });
       if (ve) return antwort({ fehler: "Vormerken fehlgeschlagen: " + ve.message }, 400);
       const { data, error } = await admin.auth.admin.createUser({
         email, email_confirm: true,
