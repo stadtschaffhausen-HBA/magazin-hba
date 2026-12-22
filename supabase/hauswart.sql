@@ -120,7 +120,7 @@ end $$;
 --    schluessel: vom Gerät erzeugt, damit ein zweites Senden (schlechtes Netz) keine doppelte Bestellung gibt
 create or replace function public.hw_bestellen(p jsonb) returns text
 language plpgsql security definer set search_path='' as $$
-declare n text := public.hw_ich(); u uuid := auth.uid(); v_id text; v_nr text; o record; z record; a jsonb; v_pos jsonb := '[]'; m int; t date; v_t bigint := (extract(epoch from clock_timestamp())*1000)::bigint;
+declare n text := public.hw_ich(); u uuid := auth.uid(); v_id text; v_nr text; v_kz text; o record; z record; a jsonb; v_pos jsonb := '[]'; m int; t date; v_t bigint := (extract(epoch from clock_timestamp())*1000)::bigint;
 begin
   if coalesce(p->>'schluessel','') !~ '^[0-9a-z]{16,40}$' then raise exception 'ungültige Bestellung'; end if;
   v_id := 'hw'||(p->>'schluessel');
@@ -143,8 +143,14 @@ begin
     m := (z.x->>'menge')::int;
     v_pos := v_pos || jsonb_build_object('artnr',a->'nr','name',a->'name','menge',m,'einheit',z.x->>'einheit','bem','','ger',null,'grund','');
   end loop;
-  update public.zaehler set wert=wert+1 where kind='hw' returning 'HW-'||lpad(wert::text,5,'0')||'-'||to_char(now() at time zone 'Europe/Zurich','YYYY') into v_nr;
-  if v_nr is null then raise exception 'Zähler «hw» fehlt'; end if;
+  -- Bestell-Nr. = Kürzel des Hauswarts, fortlaufende Nummer (über alle Hauswarte), Jahr: temus-00001-2026.
+  -- Gibt es die Nummer schon (z. B. aus einem alten Bestell-PDF), wird die nächste genommen.
+  select coalesce(substring(doc->>'kuerzel' from '^[a-z]{2,8}$'),'hw') into v_kz from public.docs where kind='hw' and id=n;
+  loop
+    update public.zaehler set wert=wert+1 where kind='hw' returning v_kz||'-'||lpad(wert::text,5,'0')||'-'||to_char(now() at time zone 'Europe/Zurich','YYYY') into v_nr;
+    if v_nr is null then raise exception 'Zähler «hw» fehlt'; end if;
+    exit when not exists(select 1 from public.docs where kind='order' and lower(doc->>'nr')=v_nr);
+  end loop;
   insert into public.docs(kind,id,doc) values ('order',v_id,jsonb_build_object('id',v_id,'nr',v_nr,'objekt',o.name,'besteller',n,'ks',o.ks,'bezug',p->>'bezug','termin',p->>'termin',
     'adresse','','bem',left(btrim(coalesce(p->>'bem','')),300),'status','hwneu','inAccess',false,'erfasst','hw','von',n,'hwUid',u,'pos',v_pos,
     'log',jsonb_build_array(jsonb_build_object('t',v_t,'w',n,'x','im Shop bestellt'))));
