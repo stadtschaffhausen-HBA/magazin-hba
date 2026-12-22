@@ -638,8 +638,17 @@ table.apos td.ab{width:56px}.ortk{display:inline-block;background:var(--k);color
 .amenu{position:absolute;right:16px;top:14px}.amenu summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:18px;font-weight:bold}.amenu summary::-webkit-details-marker{display:none}
 .amenu>div{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18);width:260px;padding:10px;z-index:20}.amenu .gh{font-size:11px;color:var(--g);font-weight:bold;text-transform:uppercase;margin-bottom:4px}
 .amenu .btn2{margin-top:10px}
-.asticky{position:fixed;left:0;right:0;bottom:64px;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 12px rgba(0,0,0,.06);z-index:6}.asticky .btn{margin:0}
-.m-handy .anurpc{display:none}.m-handy main:has(.asticky){padding-bottom:160px}
+.atb .btn.hell{background:#fff;border:1.5px solid var(--k)}
+.m-handy .atb{gap:8px}.m-handy .atb+.achips{gap:6px}.m-handy .atb+.achips button{padding:7px 9px;gap:5px}.m-handy .atb .btn.sm{padding:0 11px;font-size:14px}
+.az{display:flex;align-items:center;gap:8px;margin:16px 4px 7px;font-size:16px;color:var(--k);text-transform:none;letter-spacing:0}.az span{background:#DDD;color:var(--k);border-radius:10px;font-size:12px;padding:1px 8px}.az.u{color:var(--rot)}.az.u span{background:var(--rot);color:#fff}
+.ab3{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);overflow:hidden}
+.ar{display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(0,1.3fr) 100px 112px 12px;gap:14px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #EEE;padding:9px 14px;text-align:left;font-size:14px;color:var(--k);cursor:pointer}.ar:last-child{border-bottom:0}.ar:hover{background:#FFFBE0}.ar.wsel{background:#FFF7B0}
+.ar>span{min-width:0}.ar b{font-size:14.5px}.ar small{display:block;color:var(--g);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}.ar .d{text-align:center;font-size:12px;color:var(--g);line-height:1.25}.ar .d b{display:block;font-size:14px;color:var(--k)}.ar .d.wh{font-size:22px;color:var(--k)}
+.ar .f{color:var(--rot);font-weight:bold}.ar .o{color:#5A5400}.ar .p{color:#999;font-size:20px}
+.m-tablet .ar{grid-template-columns:46px minmax(0,1.4fr) minmax(0,1fr) 96px 104px 10px;gap:10px}.m-handy .ar{grid-template-columns:42px minmax(0,1fr) auto;gap:10px;padding:9px 12px}
+.awl{display:block;margin:14px 0 0 auto;border:0;background:none;color:var(--g);font-size:13.5px;min-height:44px;padding:0 6px;cursor:pointer}
+.afk{padding:10px 18px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.aoben{border-bottom:1px solid var(--line);background:#FFFDF0}.aoben .card{margin:0;box-shadow:none;border:0;border-radius:0;background:none}
 .arich{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.m-tablet .arich{grid-template-columns:minmax(0,1fr) 260px}
 .asum{position:sticky;top:84px}.abig{font-size:34px;font-weight:bold;margin:2px 0 6px}.asum .bar{display:block}
 .aside-act .btn{margin-top:10px}.aside-act small{display:block;color:var(--g);font-size:12.5px;margin-top:6px;text-align:center}
@@ -1351,13 +1360,13 @@ function zurueck(){let z;while((z=VERLAUF.pop())&&z.v===V.v&&JSON.stringify(z)==
 const MAGNAV=[['mstart','layout-dashboard','Dashboard'],['mauftraege','clipboard-check','Aufträge'],['mausgabe','send','Ausgabe'],['mnachschub','package','Nachschub'],['msuche','search','Suche']];
 const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['ahist','history','Historie'],['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
 const ADMBOTTOM=[['adash','layout-dashboard','Dashboard'],['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['amehr','menu','Mehr']];
-const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',aauferf:'aauftraege',apdf:'aeingang',anbdet:'anb',aausdet:'aaus',ameld:'adash',apushicon:'aeinst',aicon:'aeinst'};
+const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',aauferf:'aauftraege',apdf:'aauftraege',anbdet:'anb',aausdet:'aaus',ameld:'adash',apushicon:'aeinst',aicon:'aeinst'};
 function badge(k){
  if(k==='mauftraege')return S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)).length;
  if(k==='mnachschub')return S.cart.nb.length;
  if(k==='mausgabe')return ausOffenAlle().length;
  if(k==='aeingang')return todoAdmin().length;
- if(k==='aauftraege')return S.orders.filter(o=>['hwneu','gerichtet'].includes(o.status)).length;
+ if(k==='aauftraege')return S.orders.filter(AUF_F.mein).length;
  if(k==='anb')return S.nbs.filter(n=>n.status==='gesendet').length;
  return 0}
 function protoBar(){
@@ -1522,14 +1531,14 @@ const aufSuche=L=>{const q=AUFQ.trim().toLowerCase();return q?L.filter(o=>[o.nr,
 // Farbe des linken Rands einer Auftrags-Karte
 const aufFarbe=o=>({hwneu:'r',gerichtet:'r',warten:'r',neu:'y',nachrichten:'y',ausliefern:'p',abholung:'p',ausgeliefert:'ol'}[o.status]||'');
 function aufKopf(chips,akt,go,pdf){
- return `<div class="atb"><label class="asrch"><span>🔍</span><input id="aufq" value="${esc(AUFQ)}" placeholder="Nr., Objekt oder Hauswart suchen …" aria-label="Aufträge suchen"></label>${pdf?`<button class="btn sm" data-go="aauferf" data-step="1">＋ Auftrag</button><button class="btn sm" data-go="apdf">＋ ${modus()==='handy'?'PDF':'PDF-Bestellung'}</button>`:''}</div>
+ return `<div class="atb"><label class="asrch"><span>🔍</span><input id="aufq" value="${esc(AUFQ)}" placeholder="${pdf&&modus()==='handy'?'Suchen …':'Nr., Objekt oder Hauswart suchen …'}" aria-label="Aufträge suchen"></label>${pdf?`<button class="btn sm" data-go="apdf">📄 ${modus()==='handy'?'PDF':'PDF hochladen'}</button><button class="btn sm hell" data-go="aauferf" data-step="1">📝 Erfassen</button>`:''}</div>
  <div class="achips">${chips.map(([k,t,n,rot])=>`<button class="${akt===k?'on':''} ${rot&&n?'rd':''}" data-go="${go}" data-tab="${k}">${t}<b>${n}</b></button>`).join('')}</div>`}
 // Karte fürs Handy
 function aufKarte(o,ziel,txt){
  return `<button class="akarte ${aufFarbe(o)}" data-go="${ziel}" data-id="${o.id}">${tagSchild(o)}<span class="tx"><b class="o">${esc(o.objekt)}</b><small>${esc(o.nr)} · ${esc(o.besteller)}${o.erfasst==='admin'?' · 🛠 Admin':''} · ${artIcon(o)}</small>${txt?`<small class="bad">${txt}</small>`:''}<span class="ft">${oChip(o)}<span class="bar"><i style="width:${fortschritt(o)}%"></i></span><small>${o.pos.filter(p=>p.ger!==null).length}/${o.pos.length}</small></span></span><span class="go">›</span></button>`}
 // Schritt-Anzeige eines Auftrags
 function aufSchritte(o){
- const S6=[o.hwUid?'Bestellt':'Hochgeladen','Gerichtet','Entscheid','Geliefert','In Access','Fertig'];
+ const S6=[o.hwUid||o.status==='hwneu'?'Bestellt':o.erfasst==='admin'?'Erfasst':'Hochgeladen','Gerichtet','Entscheid','Geliefert','In Access','Fertig'];
  const i={hwneu:0,abgelehnt:0,neu:1,nachrichten:1,gerichtet:2,warten:2,ausliefern:3,abholung:3,ausgeliefert:4,abgeschlossen:6}[o.status]??1;
  return `<div class="astep">${S6.map((t,k)=>`<div class="${k<i?'d':k===i?'c':''}"><i></i>${t}</div>`).join('')}</div>`}
 /* ===== Magaziner: Aufträge ===== */
@@ -1539,7 +1548,7 @@ function vMAuftraege(){
  const L={richten:S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung'].includes(o.status)),wartet:S.orders.filter(o=>['warten','gerichtet'].includes(o.status)),erledigt:S.orders.filter(o=>['ausgeliefert','abgeschlossen'].includes(o.status))};
  Object.values(L).forEach(x=>x.sort((a,b)=>a.termin<b.termin?-1:1));L.erledigt.reverse();
  const list=aufSuche(L[tab]);
- const fehlTxt=o=>['warten','gerichtet'].includes(o.status)?(fehlPos(o).length?'fehlt: '+fehlPos(o).map(p=>(p.menge-p.ger)+' '+p.einheit+' '+p.name).join(', '):'beim Admin'):'';
+ const fehlTxt=o=>['warten','gerichtet'].includes(o.status)?(fehlPos(o).length?'fehlt: '+fehltText(o):'beim Admin'):'';
  const kopf=aufKopf([['richten','Zu erledigen',L.richten.length,1],['wartet','Wartet',L.wartet.length],['erledigt','Erledigt',L.erledigt.length]],tab,'mauftraege');
  const leer=`<div class="card muted">${AUFQ?'Kein Auftrag passt zur Suche.':tab==='richten'?'Nichts zu richten. Neue Bestellungen lädt der Admin hoch. 👍':tab==='wartet'?'Kein Auftrag wartet.':'Noch nichts erledigt.'}</div>`;
  let inhalt;
@@ -2025,26 +2034,44 @@ function accAlleFragen(){
 }
 let pdfErg=null;
 function vAPdf(){
- return shell('PDF-Bestellung hochladen','aus dem Mail der Materialbestellung','aeingang',`<div class="cols"><div>
+ return shell('PDF-Bestellung hochladen','aus dem Mail der Materialbestellung','aauftraege',`<div class="cols"><div>
  <label class="drop" id="drop"><div style="font-size:44px">📄</div><b>Bestell-PDF hierher ziehen</b><br><span class="muted">oder</span><span class="btn" style="max-width:240px;margin:10px auto 0">Datei wählen</span><input type="file" accept="application/pdf" id="pdfin" hidden></label>
  <p class="muted">Funktioniert mit PDFs aus der Materialbestellung HBA (Text-PDF).</p></div>
  <div id="pdferg">${pdfErg?pdfKarte(pdfErg):'<div class="card muted">Hier erscheint, was die App aus dem PDF liest.</div>'}</div></div>`);
 }
+// Liste zeigt zuerst nur, was beim Admin liegt. Der Rest kommt erst auf Wunsch (Filter oder Suche).
+const AUF_F={mein:o=>['hwneu','gerichtet','ausgeliefert'].includes(o.status),mag:o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status),offen:o=>!oFertig(o),erledigt:o=>oFertig(o)};
+const fehltText=o=>fehlPos(o).map(p=>(p.menge-p.ger)+' '+p.einheit+' '+p.name).join(', ');
+// Stand des Richtens in Worten
+function aufLage(o){
+ if(oFertig(o))return '';
+ if(o.status==='hwneu')return `<span>${o.pos.length} Position${o.pos.length===1?'':'en'}</span>`;
+ if(['neu','nachrichten'].includes(o.status))return `<span>${o.pos.filter(p=>p.ger!==null).length} von ${o.pos.length} gerichtet</span>`;
+ return fehlPos(o).length?`<span class="f">fehlt: ${esc(fehltText(o))}</span>`:'<span class="o">✓ vollständig</span>'}
+function aufZeile(o){
+ const d=new Date(o.termin),h=modus()==='handy',w=wahlAn(),ref='order:'+o.id,sel=WAHL.sel.has(ref);
+ const tag=`<span class="d">${WT[d.getDay()]}<b>${d.getDate()}.${d.getMonth()+1}.</b></span>`,adm=o.erfasst==='admin'?' · 🛠 Admin':'';
+ return `<button class="ar ${sel?'wsel':''}" ${w?`data-wsel="${ref}" aria-pressed="${sel}"`:`data-go="aauftrag" data-id="${o.id}"`}>${w?`<span class="d wh">${sel?'☑':'☐'}</span>`:tag}`+(h
+  ?`<span><b>${esc(o.objekt)}</b><small>${o.bezug==='Abholen'?'🏃':'🚚'} ${esc(o.nr)}${aufLage(o)?' · '+aufLage(o):''}</small></span>${oChip(o)}`
+  :`<span><b>${esc(o.objekt)}</b><small>${esc(o.nr)} · ${esc(o.besteller)} · KS ${esc(o.ks)}${adm}</small></span>${aufLage(o)||'<span></span>'}<span>${artIcon(o)}</span><span>${oChip(o)}</span><span class="p">›</span>`)+'</button>'}
 function vAAuftraege(){
- const F={pruefen:o=>o.status==='hwneu',offen:o=>!oFertig(o),ent:o=>['gerichtet','warten'].includes(o.status),mag:o=>['neu','nachrichten'].includes(o.status),unterwegs:o=>['ausliefern','abholung'].includes(o.status),access:o=>o.status==='ausgeliefert'};
- const f=F[V.tab]?V.tab:'offen';
- const n=k=>S.orders.filter(F[k]).length;
- const list=aufSuche(S.orders.filter(F[f])).sort((a,b)=>a.termin<b.termin?-1:1);
- const kopf=aufKopf([['offen','Alle offen',n('offen')],...(n('pruefen')||f==='pruefen'?[['pruefen','Zu prüfen',n('pruefen'),1]]:[]),['ent','Entscheiden',n('ent'),1],['mag','Im Magazin',n('mag')],['unterwegs','Lieferung/Abholung',n('unterwegs')],['access','In Access?',n('access'),1]],f,'aauftraege',true);
- const leer=`<div class="card muted">${AUFQ?'Kein Auftrag passt zur Suche.':'Keine Aufträge in diesem Filter.'}</div>`;
- let inhalt;
- if(modus()==='handy'&&!wahlAn())inhalt=list.length?`<div class="aklist">${list.map(o=>aufKarte(o,'aauftrag','')).join('')}</div>`:leer;
- else inhalt=list.length?`<div class="apan scroll"><table class="atab"><tr>${wahlTh()}<th>Termin</th><th>Objekt / Hauswart</th><th>Nr.</th><th>Art</th><th>Fortschritt</th><th>Gerichtet von</th><th>Status</th><th></th></tr>${list.map(o=>`${wahlTr('order:'+o.id,`data-go="aauftrag" data-id="${o.id}"`,o.status==='gerichtet'?'hl':'')}<td>${tagSchild(o)}</td><td><b>${esc(o.objekt)}</b><small>${esc(o.besteller)} · KS ${esc(o.ks)}</small></td><td>${esc(o.nr)}</td><td>${artIcon(o)}</td><td>${o.pos.filter(p=>p.ger!==null).length} / ${o.pos.length} Pos.<span class="bar"><i style="width:${fortschritt(o)}%"></i></span></td><td>${esc(gerichtetVon(o))}</td><td>${oChip(o)}</td><td class="pfeil">›</td></tr>`).join('')}</table></div>`:leer;
- return shell('Aufträge','Bestellungen der Hauswarte',null,`${kopf}<div class="awahl">${wahlKnopf()}</div>${inhalt}${histLink()}${wahlLeiste(WREFS=list.map(o=>'order:'+o.id))}`);
+ const f=AUF_F[V.tab]?V.tab:'mein',q=AUFQ.trim(),n=k=>S.orders.filter(AUF_F[k]).length;
+ // Suche geht immer über alle Aufträge, auch erledigte
+ const alle=aufSuche(q?S.orders:S.orders.filter(AUF_F[f])).sort((a,b)=>a.termin<b.termin?-1:1);
+ const offen=alle.filter(o=>!oFertig(o)),P=seite('aauf',alle.filter(oFertig).reverse(),f+'|'+q);
+ const h0=new Date(new Date().setHours(0,0,0,0)),lauf=offen.filter(o=>o.status!=='ausgeliefert');
+ const G=[['Überfällig',lauf.filter(o=>new Date(o.termin)<h0&&!heute(new Date(o.termin))),'u'],['Heute',lauf.filter(o=>heute(new Date(o.termin)))],['Kommende Tage',lauf.filter(o=>new Date(o.termin)>=h0&&!heute(new Date(o.termin)))],['In Access übernehmen',offen.filter(o=>o.status==='ausgeliefert')]];
+ const gruppe=(t,L,c,n)=>L.length?`<h2 class="az ${c||''}">${t} <span>${n??L.length}</span></h2><div class="ab3">${L.map(aufZeile).join('')}</div>`:'';
+ const inhalt=G.map(([t,L,c])=>gruppe(t,L,c)).join('')+P.navOben+gruppe('Erledigt',P.teil,'',alle.length-offen.length)+P.nav;
+ const kopf=aufKopf([['mein','Für mich',n('mein'),1],['mag',modus()==='handy'?'Magazin':'Beim Magazin',n('mag')],['offen',modus()==='handy'?'Offen':'Alle offen',n('offen')],['erledigt','Erledigt',n('erledigt')]],q?'':f,'aauftraege',true);
+ const leer=`<div class="hint">${q?'Kein Auftrag passt zur Suche.':f==='mein'?'Kein Auftrag wartet auf dich. 👍':'Keine Aufträge in diesem Filter.'}</div>`;
+ const refs=[...G.flatMap(g=>g[1]),...P.teil].map(o=>'order:'+o.id);
+ return shell('Aufträge',q?'Suche in allen Aufträgen':n('mein')?n('mein')+' für dich':'Nichts für dich',null,`${kopf}${wahlAn()?wahlKnopf():''}${alle.length?inhalt:leer}${alle.length&&!wahlAn()?'<button class="awl" data-lwahl="1">Mehrere löschen …</button>':''}${wahlLeiste(WREFS=refs)}`);
 }
 // Wer hat den Auftrag gerichtet? (aus dem Verlauf)
 const gerichtetVon=o=>{const l=[...(o.log||[])].reverse().find(x=>/gerichtet/i.test(x.x));return l?l.w:'–'};
-let entsch=null;
+let entsch=null,entschId=null;// gewählter Entscheid und zu welchem Auftrag er gehört
+const ENT_TXT={ausliefern:'🚚 Lieferung auslösen',abholung:'🏃 Abholung melden',warten:'⏳ Auf Nachschub warten'};
 function vAAuftrag(){
  const o=S.orders.find(x=>x.id===V.id);if(!o)return vAAuftraege();
  const fehl=fehlPos(o),lief=o.bezug!=='Abholen';
@@ -2052,11 +2079,11 @@ function vAAuftrag(){
  let rechts='';
  if(o.status==='gerichtet'||o.status==='warten'){
   const opt=fehl.length?[['ausliefern','🚚 Vorhandenes liefern, Rest folgt','Lieferung '+dwt(o.termin)+' · Rest als Nachlieferung'],['abholung','🏃 Vorhandenes abholen lassen, Rest folgt','Hauswart holt ab'],...(o.status!=='warten'?[['warten','⏳ Erst liefern, wenn alles da ist','Auftrag wartet auf Nachschub']]:[])]:[['ausliefern','🚚 Lieferung auslösen','Lieferung '+dwt(o.termin)],['abholung','🏃 Abholung melden','Hauswart holt ab']];
-  const rec=lief?'ausliefern':'abholung';if(!entsch||!opt.some(x=>x[0]===entsch))entsch=rec;
+  const rec=lief?'ausliefern':'abholung';if(!entsch||entschId!==o.id||!opt.some(x=>x[0]===entsch))entsch=rec;entschId=o.id;
   rechts=`<div class="card"><div class="ti">⚖️ Entscheid</div>${fehl.length?`<div class="bad" style="margin-bottom:6px">Es fehlen: ${fehl.map(p=>`${p.menge-p.ger} ${esc(p.einheit)} ${esc(p.name)}`).join(', ')}</div>`:'<div class="ok" style="margin-bottom:6px">Alles vollständig gerichtet.</div>'}
   ${opt.map(([k,t,s])=>`<button class="dec ${entsch===k?'rec':''}" data-ent="${k}"><b>${t}</b>${s}</button>`).join('')}
   <label class="f" style="margin-top:10px"><span>Nachricht an Magaziner</span><textarea id="atext" rows="2">${entsch==='abholung'?'Hauswart holt ab.':entsch==='warten'?'Bitte warten, bis der Nachschub da ist.':'Bitte am '+dwt(o.termin)+' liefern.'}${fehl.length&&entsch!=='warten'?' Rest folgt nach Eingang.':''}</textarea></label>
-  ${empfWahl(o.an||'')}<button class="btn ${modus()==='handy'?'anurpc':''}" data-entsch="${entsch}">An Magaziner senden</button></div>`}
+  ${empfWahl(o.an||'')}<button class="btn" data-entsch="${entsch}">${ENT_TXT[entsch]}</button></div>`}
  else if(['ausliefern','abholung'].includes(o.status))rechts=`<div class="card"><div class="ti">Beim Magazin</div><p>Wartet auf «${o.status==='abholung'?'Abgeholt':'Ausgeliefert'}» vom Magaziner.</p><button class="btn2" data-adminausg>Selbst als erledigt bestätigen</button></div>`;
  else if(o.status==='ausgeliefert')rechts=`<div class="card"><div class="ti">Abschluss</div><p>Dateien herunterladen und in der Access-Materialverwaltung einlesen.</p>${dateiKnoepfe('order:'+o.id)}<button class="btn" data-abschluss>In Access übernommen · abschliessen</button></div>`;
  else if(o.status==='hwneu')rechts=`<div class="card"><div class="ti">🛒 Bestellung prüfen</div><p style="margin-top:0">Das Magazin sieht diese Bestellung erst, wenn du sie weiterleitest. Mengen und Einheiten kannst du in der Liste noch ändern (Menge 0 = streichen).</p>${o.bem?`<div class="hint" style="margin-bottom:10px">💬 «${esc(o.bem)}»</div>`:''}
@@ -2070,11 +2097,13 @@ function vAAuftrag(){
  const zust=p=>{const z=posZustand(p);return z==='g'?'<span class="ok">✓ ganz</span>':z==='t'?`<span class="bad">${p.ger} von ${p.menge}</span><small class="bad">${esc(p.grund)}</small>`:z==='f'?`<span class="bad">fehlt</span><small class="bad">${esc(p.grund)}</small>`:'<span class="muted">offen</span>'};
  const pos=`<table class="atab apos"><tr><th></th><th>Menge</th><th>Artikel</th>${pc?'<th>Lagerort</th>':''}<th>Gerichtet</th></tr>${o.pos.map((p,i)=>{const a=p.artnr?artX(p.artnr):null;return `<tr><td class="ab"><span class="em">${a?artBild(a):'📦'}</span></td><td>${o.status==='hwneu'?`<input type="number" class="shnum" min="0" max="999" inputmode="numeric" value="${p.menge}" data-hwmg="${i}" aria-label="Menge ${esc(p.name)}"><select class="hweh" data-hweh="${i}" aria-label="Einheit ${esc(p.name)}">${EINHEITEN.map(e=>`<option ${e===p.einheit?'selected':''}>${e}</option>`).join('')}</select>`:`<b>${p.menge} ${esc(p.einheit)}</b>`}</td><td><b>${esc(p.name)}</b>${p.best?`<small class="bad">${p.menge?'':'gestrichen · '}bestellt: ${esc(p.best)}</small>`:''}<small>${p.artnr?'Nr. '+p.artnr:'eigener Artikel'}${p.imKorb?' · im Nachschub':''}</small></td>${pc?`<td>${a&&a.ort?`<span class="ortk">${esc(ortKurz(a.ort))}</span>`:'<span class="muted">–</span>'}</td>`:''}<td>${zust(p)}</td></tr>`}).join('')}</table>`;
  const fakten=`<div class="afakt"><div><span>Nr.</span><b>${esc(o.nr)}</b></div><div><span>Hauswart</span><b>${esc(o.besteller)}</b></div><div><span>Kostenstelle</span><b>${esc(o.ks)}</b></div><div><span>Art</span><b>${artIcon(o)}</b></div><div><span>Termin</span><b>${dwt(o.termin)}</b></div></div>`;
+ const kurz=`<div class="afk"><b>${esc(o.nr)}</b> · KS ${esc(o.ks)}<br>${artIcon(o)} · <b>${dwt(o.termin)}</b></div>`;
  const verlauf=`<div class="avl"><div class="h">Verlauf</div>${[...o.log].reverse().map(l=>`<div><i></i><span>${esc(l.x)} <small>· ${esc(l.w)} · ${datZeit(l.t)}</small></span></div>`).join('')}</div>`;
  const menue=`<details class="amenu"><summary aria-label="Weitere Aktionen">⋯</summary><div><div class="gh">Dateien</div>${dateiKnoepfe('order:'+o.id)}<button class="btn2 warn2" data-del1="order:${o.id}">🗑 Auftrag löschen</button></div></details>`;
- const senden=!pc&&(o.status==='gerichtet'||o.status==='warten')?`<div class="asticky"><button class="btn" data-entsch="${entsch}">An Magaziner senden</button></div>`:'';
- return shell('Auftrag '+o.nr,o.objekt,'aauftraege',`<div class="adet"><div class="apan"><div class="ahd"><h1>${esc(o.objekt)} ${oChip(o)}</h1><span class="muted">${o.erfasst==='admin'?'🛠 Admin-Auftrag von '+esc(o.von||'Admin')+' für '+esc(o.besteller||'Objekt ohne Hauswart'):'Bestellung von '+esc(o.besteller)}</span>${menue}</div>${fakten}${aufSchritte(o)}${pos}${verlauf}</div>
- <div>${rechts}<p class="muted" style="text-align:center;font-size:12px">Dateien und «Auftrag löschen» unter ⋯ oben rechts</p></div></div>${senden}`);
+ // Einspaltig (Handy, Tablet): was zu tun ist, steht über den Artikeln. Beim Prüfen zuerst die Artikel.
+ const oben=modus()!=='pc'&&o.status!=='hwneu';
+ return shell('Auftrag '+o.nr,o.objekt,'aauftraege',`<div class="adet"><div class="apan"><div class="ahd"><h1>${esc(o.objekt)} ${oChip(o)}</h1><span class="muted">${o.erfasst==='admin'?'🛠 Admin-Auftrag von '+esc(o.von||'Admin')+' für '+esc(o.besteller||'Objekt ohne Hauswart'):'Bestellung von '+esc(o.besteller)}</span>${menue}</div>${pc?fakten:kurz}${aufSchritte(o)}${oben?`<div class="aoben">${rechts}</div>`:''}${pos}${verlauf}</div>
+ ${oben?'':`<div>${rechts}</div>`}</div>`);
 }
 const dateiKnoepfe=ref=>`<div><button class="att" data-file="pdf" data-ref="${ref}">📄 PDF</button><button class="att" data-file="xlsx" data-ref="${ref}">📊 Excel</button><button class="att" data-file="csv" data-ref="${ref}">⬇ CSV</button></div>`;
 function vANb(){
@@ -2912,9 +2941,9 @@ document.addEventListener('click',async e=>{
   const an=empf();if(an)o.an=an;log(o,'PDF hochgeladen, an '+(an?S.users.find(u=>u.id===an)?.name:'Magazin')+' gesendet');S.orders.unshift(o);pdfErg=null;melden('mag','Neue Bestellung',o.nr+' · '+o.objekt+' · '+o.pos.length+' Positionen',['order',o.id],false,an);go('aeingang');return}
  if(d.ent){entsch=d.ent;render();return}
  if(d.entsch){const o=S.orders.find(x=>x.id===V.id);o.restOffen=d.entsch!=='warten'&&fehlPos(o).length>0;o.status=d.entsch;o.adminText=$('#atext').value;
-  const t={ausliefern:'Bitte liefern',abholung:'Hauswart holt ab',warten:'Warten auf Nachschub'}[d.entsch];const an=empf();if(an)o.an=an;else delete o.an;log(o,t);melden('mag',t,o.nr+' · '+o.objekt+' · '+o.adminText,['order',o.id],false,an);entsch=null;go('aeingang');return}
+  const t={ausliefern:'Bitte liefern',abholung:'Hauswart holt ab',warten:'Warten auf Nachschub'}[d.entsch];const an=empf();if(an)o.an=an;else delete o.an;log(o,t);melden('mag',t,o.nr+' · '+o.objekt+' · '+o.adminText,['order',o.id],false,an);entsch=null;zurueck();return}
  if(d.adminausg!==undefined){const o=S.orders.find(x=>x.id===V.id);o.pos.forEach(p=>p.geliefert=p.ger||0);if(o.restOffen&&fehlPos(o).length){o.status='warten';log(o,'Teil ausgeliefert (vom Admin bestätigt), Rest offen')}else{o.status='ausgeliefert';log(o,'ausgeliefert (vom Admin bestätigt)')}save();render();return}
- if(d.abschluss!==undefined){const o=S.orders.find(x=>x.id===V.id);o.status='abgeschlossen';o.inAccess=true;log(o,'in Access übernommen, abgeschlossen');save();go('aeingang');return}
+ if(d.abschluss!==undefined){const o=S.orders.find(x=>x.id===V.id);o.status='abgeschlossen';o.inAccess=true;log(o,'in Access übernommen, abgeschlossen');save();zurueck();return}
  if(d.nbbestellt){const n=S.nbs.find(x=>x.id===d.nbbestellt);const f=$('#nbbest').files[0];
   if(f){b.disabled=true;const pfad='nb/'+n.id+'/'+f.name.replace(/[^\w.\-]+/g,'_');const {error}=await sb.storage.from('dateien').upload(pfad,f,{upsert:true});if(error){b.disabled=false;toast('⚠️ Datei konnte nicht hochgeladen werden: '+error.message);return}n.bestaetigung=f.name;n.bestPfad=pfad}
   n.status='bestellt';n.liefertermin=$('#nblt').value;n.nachricht=$('#nbmsg').value;
@@ -2950,7 +2979,7 @@ document.addEventListener('click',async e=>{
  if(d.hwweiter!==undefined&&isAdm()){const o=S.orders.find(x=>x.id===V.id),an=empf(),t=$('#hwtext').value.trim();if(!o||o.status!=='hwneu')return;
   o.gestrichen=o.pos.filter(p=>!p.menge);if(!o.gestrichen.length)delete o.gestrichen;o.status='neu';if(an)o.an=an;
   log(o,'geprüft'+(o.pos.some(p=>p.best)?' und angepasst':'')+', ans Magazin weitergeleitet'+(t?': '+t:''));if(t)o.hinweis=t;
-  o.pos=o.pos.filter(p=>p.menge>0);melden('mag','Neue Bestellung',o.nr+' · '+o.objekt+' · '+o.pos.length+' Positionen'+(t?' · '+t:''),['order',o.id],false,an);go('aeingang');return}
+  o.pos=o.pos.filter(p=>p.menge>0);melden('mag','Neue Bestellung',o.nr+' · '+o.objekt+' · '+o.pos.length+' Positionen'+(t?' · '+t:''),['order',o.id],false,an);zurueck();return}
  if(d.hwablehnen!==undefined&&isAdm()){const o=S.orders.find(x=>x.id===V.id),g=$('#hwgrund').value.trim();if(!o||o.status!=='hwneu')return;if(!g){toast('Bitte einen Grund eingeben');return}
   o.status='abgelehnt';o.absage=g;log(o,'abgelehnt: '+g);save();toast('Abgelehnt. Der Hauswart bekommt eine Meldung.');go('aeingang');return}
  if(d.hwein){const a=art(d.enr),L=hwEinh(a);if(!hwEinhSetzen(a,L.includes(d.hwein)?L.filter(e=>e!==d.hwein):[...L,d.hwein]))toast('Mindestens eine Einheit muss bleiben');save();render();return}
