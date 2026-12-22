@@ -569,6 +569,16 @@ h2.dh:first-child{margin-top:4px}
 .m-tablet .adk{gap:10px}.m-tablet .adk button{padding:10px 12px;gap:8px;min-height:60px}.m-tablet .adk .e{font-size:18px}.m-tablet .adk .x{font-size:13.5px}.m-tablet .adk .x small{display:none}.m-tablet .adk .nz{font-size:24px}
 @media (max-width:800px){.m-tablet .adk{grid-template-columns:1fr 1fr}}
 .m-handy .adk{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.m-handy .adk button{padding:10px 12px;min-height:58px;gap:8px}.m-handy .adk .e{font-size:18px}.m-handy .adk .x{font-size:13.5px}.m-handy .adk .x small{display:none}.m-handy .adk .nz{font-size:24px}
+.eg{margin-bottom:18px}.egh{display:flex;align-items:center;gap:8px;margin:0 4px 7px;min-height:36px}.egh h2{margin:0;font-size:16px;color:var(--k);white-space:nowrap;text-transform:none;letter-spacing:0}
+.egh .n{background:var(--rot);color:#fff;border-radius:10px;font-size:12px;font-weight:bold;padding:1px 8px}.egh .r{margin-left:auto;display:flex;gap:8px}
+.egh .r button{background:#fff;border:1.5px solid #bbb;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:bold;min-height:36px;color:#000;white-space:nowrap}.egh .r .k{background:var(--k);color:#fff;border-color:var(--k)}
+.egb{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);overflow:hidden}.egb .dz{padding:10px 14px}.egb .dz:last-child{border-bottom:0}.egb .dz:hover{background:#FFFBE0}
+.egb .dz .dr{flex-direction:row;align-items:center;gap:12px}.egb .dr em{white-space:nowrap}
+.egm{display:block;width:100%;background:none;border:0;padding:12px;color:var(--pe);font-weight:bold;font-size:14px;min-height:44px}
+.tg{font-size:12px;font-weight:bold;border-radius:6px;padding:3px 8px;background:#EDEDED;white-space:nowrap}.tg.h{background:var(--y)}.tg.u{background:var(--rot);color:#fff}
+.ealle{padding-top:0}
+@media (max-width:360px){.egh{flex-wrap:wrap}}
+.m-handy .eg{margin-bottom:14px}.m-handy .egh .r button{padding:6px 9px;font-size:12.5px}.m-handy .egb .dz .dr{gap:8px}.m-handy .egh .r{gap:6px}
 .hlink{display:block;background:none;border:0;color:var(--pe);font-weight:bold;font-size:14px;padding:14px 2px;min-height:44px;text-align:left}
 .hjahr{border:1px solid var(--line);border-radius:12px;background:#fff;min-height:44px;padding:0 10px;font-size:14px;width:auto;flex:none}
 .pan>h3 .ico{color:var(--k)}
@@ -783,7 +793,7 @@ const plusTage=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 
 /* ===== Datenstand ===== */
 // Gemeinsame Daten kommen aus dem Online-Speicher; nur Geräte-Einstellungen und Warenkörbe bleiben lokal.
-const LOKAL=['zu','zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','ausId','ausT','ausOffen','aufKopf','aufBem','aufBez','aufTermin','shop','seq','test'];
+const LOKAL=['accCsv','zu','zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','ausId','ausT','ausOffen','aufKopf','aufBem','aufBez','aufTermin','shop','seq','test'];
 function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},pdfZuo:{},cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
 let S=leerStand();
 try{const L=JSON.parse(localStorage.getItem(KEY)||'{}');LOKAL.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]})}catch(e){}
@@ -1271,7 +1281,7 @@ function tabelleFuer(ref){
   const L=id==='hw'?S.hw.filter(w).map(x=>[x.name,x.funktion||'',hwObj(x).join(', '),x.objekt||'',akt(x),st(x)]):id==='obj'?S.objekte.filter(w).map(x=>[x.name,x.kurz||'',x.nr??'',x.ks,x.direkt?'ja':'nein',akt(x),st(x)]):S.ks.filter(w).map(x=>[x.nr,x.name,x.gueltigBis||'',akt(x),st(x)]);
   return {titel:'Neue und geänderte Vorlagen',kopf:[],cols:id==='hw'?['Name','Funktion','Objekte','Standard','Aktiv','Status']:id==='obj'?['Name','Kurz','Nr','KS','OhneHW','Aktiv','Status']:['Nr','Bezeichnung','GueltigBis','Aktiv','Status'],rows:L,datei:'Vorlagen_'+id}}
  if(typ==='artikel')return {titel:'Artikel',kopf:[],cols:['ArtikelNr','Bezeichnung','Gruppe','Lieferant','Raum','Regal','Fach','ImShop'],rows:S.articles.map(a=>[a.nr,a.name,a.gruppe,a.lieferant,...[0,1,2].map(i=>ortTeile(a.ort)[i]||''),a.shop?1:0]),datei:'Artikel_Lagerorte'};
- const rows=[],nur=r=>typ!=='auswahl'||ESEL.has(r);S.orders.filter(o=>!['hwneu','abgelehnt'].includes(o.status)&&nur('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,o.erfasst==='admin'?'Admin-Auftrag':'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit,o.besteller||'',gerichtetVon(o)])));S.ausg.filter(a=>nur('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,artX(p.artnr).name,ausMg(p).m,ausMg(p).e,a.hw||'',vonPlain(a)])));
+ const rows=[],acc=typ==='access'?new Set(accOffen().map(x=>x.ref)):null,nur=r=>acc?acc.has(r):typ!=='auswahl'||ESEL.has(r);S.orders.filter(o=>!['hwneu','abgelehnt'].includes(o.status)&&nur('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,o.erfasst==='admin'?'Admin-Auftrag':'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit,o.besteller||'',gerichtetVon(o)])));S.ausg.filter(a=>nur('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,artX(p.artnr).name,ausMg(p).m,ausMg(p).e,a.hw||'',vonPlain(a)])));
  return {titel:'Export',kopf:[],cols:['Nr','Art','Datum','Objekt','KS','ArtikelNr','Bezeichnung','Menge','Einheit','Hauswart','ErfasstVon'],rows,datei:'Export_Magazin'};
 }
 const csv=t=>[t.cols,...t.rows].map(r=>r.map(c=>{c=String(c??'');return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\r\n');
@@ -1817,10 +1827,11 @@ function vMeld(){
 /* ===== Admin: Eingang «Zu erledigen» ===== */
 // Alles, was der Admin noch tun muss. k = Art (für Filter im Eingang und die Kacheln im Dashboard)
 const TODO_ART=[['pruefen','🛒','Prüfen','neue Bestellungen'],['ent','⚖️','Entscheiden','vom Magazin gerichtet'],['nb','📦','Nachschub','bestellen, abschliessen'],['access','💾','In Access','noch zu übernehmen']];
+// d = Termin (für das Schild im Eingang), kurz = Text ohne Termin
 function todoAdmin(){
  const T=[],nachTermin=(a,b)=>a.termin<b.termin?-1:1;
- S.orders.filter(o=>o.status==='hwneu').forEach(o=>T.push({k:'pruefen',ic:'🛒',bg:'#FBE3E5',t:o.objekt,s:o.nr+' · '+o.besteller+' · '+o.pos.length+' Artikel · '+wann(o.log[0].t),chip:['Prüfen','c-rot'],go:['aauftrag',o.id]}));
- S.orders.filter(o=>o.status==='gerichtet').sort(nachTermin).forEach(o=>{const f=fehlPos(o).length;T.push({k:'ent',ic:f?'⚠️':'✅',bg:'#FBE3E5',t:o.objekt,s:o.nr+' · '+kurzTag(o.termin)+' · '+(f?f+(f===1?' Position fehlt':' Positionen fehlen'):'vollständig'),chip:['Entscheiden','c-rot'],go:['aauftrag',o.id]})});
+ S.orders.filter(o=>o.status==='hwneu').forEach(o=>T.push({k:'pruefen',ic:'🛒',bg:'#FBE3E5',t:o.objekt,d:o.termin,s:o.nr+' · '+o.besteller+' · '+o.pos.length+' Artikel · '+wann(o.log[0].t),chip:['Prüfen','c-rot'],go:['aauftrag',o.id]}));
+ S.orders.filter(o=>o.status==='gerichtet').sort(nachTermin).forEach(o=>{const f=fehlPos(o).length,voll=f?f+(f===1?' Position fehlt':' Positionen fehlen'):'vollständig';T.push({k:'ent',ic:f?'⚠️':'✅',bg:'#FBE3E5',t:o.objekt,d:o.termin,kurz:o.nr+' · '+voll,s:o.nr+' · '+kurzTag(o.termin)+' · '+voll,chip:['Entscheiden','c-rot'],go:['aauftrag',o.id]})});
  S.nbs.filter(n=>n.status==='gesendet').forEach(n=>T.push({k:'nb',ic:'📦',bg:'#E0EEF4',t:'Nachschub '+n.nr,s:n.pos.length+' Artikel · '+wann(n.gesendet),chip:['Bestellen','c-best'],go:['anbdet',n.id]}));
  S.nbs.filter(n=>n.status==='erhalten').forEach(n=>T.push({k:'nb',ic:'📦',bg:'#F4F1CC',t:'Nachschub '+n.nr,s:'vollständig geliefert',chip:['Abschliessen','c-aus'],go:['anbdet',n.id]}));
  S.orders.filter(o=>o.status==='ausgeliefert').sort(nachTermin).forEach(o=>T.push({k:'access',ic:'✅',bg:'#F4F1CC',t:o.objekt,s:o.nr+' · ausgeliefert',chip:['In Access','c-aus'],go:['aauftrag',o.id]}));
@@ -1979,14 +1990,38 @@ function vDash(){
   `<h2 class="dh">${ico('layout-dashboard',16)} Arbeiten</h2><div class="dks">${K.join('')}</div>
   <h2 class="dh">${ico('bell',16)} Meldungen und Termine</h2><div class="dash2"><div>${glocke}</div><div>${rechts}</div></div>`);
 }
+// Termin-Schild: rot = überfällig, gelb = heute
+function terminTag(t){if(!t)return '';const d=new Date(t),h0=new Date(new Date().setHours(0,0,0,0));return d<h0?`<span class="tg u" title="${dwt(d)}">überfällig</span>`:heute(d)?'<span class="tg h">heute</span>':`<span class="tg">${kurzTag(d)}</span>`}
+/* Eingang: die offene Arbeit in Gruppen, pro Gruppe höchstens 5 Zeilen (Handy 3).
+   Mit V.tab (Kachel im Dashboard oder «Alle anzeigen») nur diese Gruppe, dafür ganz. */
 function vAEingang(){
- const A=todoAdmin(),f=TODO_ART.some(x=>x[0]===V.tab)?V.tab:'alle',T=f==='alle'?A:A.filter(x=>x.k===f);
- const mag=f==='alle'?S.orders.filter(o=>['neu','nachrichten','ausliefern','abholung','warten'].includes(o.status)):[];
- const chips=[['alle','','Alle'],...TODO_ART].map(([k,ic,t])=>{const n=k==='alle'?A.length:A.filter(x=>x.k===k).length;return `<button class="${f===k?'on':''} ${n&&k!=='alle'?'rd':''}" data-go="aeingang" data-tab="${k}">${ic} ${t}<b>${n}</b></button>`}).join('');
- return shell('Eingang','Offene Arbeit',null,`<div class="tb"><h2 class="h">Zu erledigen</h2><button class="btn2 sm" data-go="aexport">⬇ Exporte</button><button class="btn sm" data-go="apdf">＋ PDF-Bestellung hochladen</button></div>
- <div class="achips">${chips}</div>
- ${T.length?`<div class="list tight">${T.map(x=>`<button class="it" data-go="${x.go[0]}" data-id="${x.go[1]}"><span class="ic" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="chip ${x.chip[1]}">${x.chip[0]}</span><span class="go">Öffnen ›</span></button>`).join('')}</div>`:'<div class="hint">Nichts zu erledigen. 👍</div>'}
- ${mag.length?`<h2>Im Magazin</h2><div class="list tight">${mag.map(o=>`<button class="it" data-go="aauftrag" data-id="${o.id}"><span class="ic">✅</span><span class="tx"><b>${esc(o.objekt)}</b><small>${esc(o.nr)} · ${o.status==='neu'?'wird gerichtet · '+o.pos.filter(p=>p.ger!==null).length+' von '+o.pos.length:OSTAT[o.status][0]} · ${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${kurzTag(o.termin)}</small></span>${oChip(o)}</button>`).join('')}</div>`:''}${histLink()}`);
+ const A=todoAdmin(),nur=TODO_ART.some(x=>x[0]===V.tab)?V.tab:'',h=modus()==='handy',max=nur?Infinity:h?3:5;
+ const gruppe=([k,ic,t])=>{const L=A.filter(x=>x.k===k).sort((a,b)=>(a.d||'')<(b.d||'')?-1:(a.d||'')>(b.d||'')?1:0);if(!L.length)return '';
+  const kn=k==='access'?`<span class="r"><button data-file="csv" data-ref="access:0">⬇ CSV</button><button class="k" data-accalle>✓ Alle übernommen</button></span>`:'';
+  return `<section class="eg"><div class="egh"><h2>${ic} ${t}</h2><span class="n">${L.length}</span>${kn}</div><div class="egb">${L.slice(0,max).map(x=>`<button class="dz" data-go="${x.go[0]}" data-id="${x.go[1]}"><span class="dmi" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.kurz||x.s)}</small></span><span class="dr">${terminTag(x.d)}<em>${h&&k!=='nb'?'':x.chip[0]+' '}›</em></span></button>`).join('')}${L.length>max?`<button class="egm" data-go="aeingang" data-tab="${k}">Alle ${L.length} anzeigen ›</button>`:''}</div></section>`};
+ const inhalt=TODO_ART.filter(x=>!nur||x[0]===nur).map(gruppe).join('');
+ return shell('Eingang',A.length?A.length+' offen':'Nichts offen',null,`${nur?'<button class="hlink ealle" data-go="aeingang">‹ Alle Gruppen</button>':''}${inhalt||'<div class="hint">Nichts zu erledigen. 👍</div>'}${histLink()}`);
+}
+/* «In Access»: alle offenen Einträge zusammen. Die CSV merkt sich, was drin war (S.accCsv, pro Gerät),
+   damit später Dazugekommenes nicht aus Versehen als übernommen gilt. */
+const accOffen=()=>[...S.orders.filter(o=>o.status==='ausgeliefert').map(o=>({ref:'order:'+o.id,t:'Auftrag '+o.nr+' · '+o.objekt})),...S.ausg.filter(a=>!a.inAccess).map(a=>({ref:'aus:'+a.id,t:'Ausgabe '+a.nr+' · '+a.objekt}))];
+function accAlleFragen(){
+ if(!isAdm())return;
+ const A=accOffen();if(!A.length){toast('Nichts offen');return}
+ const csv=new Set(S.accCsv||[]),drin=A.filter(x=>csv.has(x.ref)),L=drin.length?drin:A,neu=A.length-L.length;
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div><div class="ti">💾 ${L.length===1?'1 Eintrag':L.length+' Einträge'} als «in Access» abhaken?</div>
+ <ul class="dlist">${L.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul>
+ ${drin.length?'':'<div class="dwarn">⚠️ Auf diesem Gerät hast du die CSV für diese Einträge noch nicht geholt.</div>'}
+ ${neu?`<div class="dwarn">${neu===1?'1 Eintrag ist':neu+' Einträge sind'} nicht in deiner CSV und ${neu===1?'bleibt':'bleiben'} offen.</div>`:''}
+ <p>Bestätige nur, wenn die Daten in Access wirklich eingelesen sind. Die Einträge stehen danach in der Historie.</p>
+ <button class="btn" id="accok">Ja, in Access übernommen</button><button class="btn2" data-x>Abbrechen</button></div>`;
+ document.body.append(m);
+ m.querySelector('#accok').onclick=()=>{m.remove();let n=0;
+  L.forEach(({ref})=>{const [k,...x]=ref.split(':'),id=x.join(':');
+   if(k==='order'){const o=S.orders.find(y=>y.id===id);if(o&&o.status==='ausgeliefert'){o.status='abgeschlossen';o.inAccess=true;log(o,'in Access übernommen, abgeschlossen');n++}}
+   else{const a=S.ausg.find(y=>y.id===id);if(a&&!a.inAccess){a.inAccess=true;n++}}});
+  S.accCsv=[];save();render();toast('✓ '+(n===1?'1 Eintrag':n+' Einträge')+' in Access übernommen')};
 }
 let pdfErg=null;
 function vAPdf(){
@@ -2937,7 +2972,9 @@ document.addEventListener('click',async e=>{
  if(d.ansicht){S.ansicht=d.ansicht;save();render();return}
  if(d.als!==undefined&&echterAdm()){S.als=d.als||null;VERLAUF=[];SHQ='';SHALLE=false;V={v:startSeite()};save();render();if(alsHwIch())ichFavLaden();scrollTo(0,0);toast(alsHwIch()?'Dein Besteller-Profil':alsHw()?'Shop von '+alsHw():S.als?'Magaziner-Ansicht als '+wer():'Admin-Ansicht');return}
  if(d.einst){S.einst[d.einst]=!S.einst[d.einst];save();render();return}
- if(d.file){datei(d.file,d.ref==='alle:0'&&ESEL.size?'auswahl:0':d.ref);return}
+ if(d.accalle!==undefined){accAlleFragen();return}
+ if(d.file){if(d.ref==='access:0'&&isAdm()){S.accCsv=accOffen().map(x=>x.ref);save()}
+  datei(d.file,d.ref==='alle:0'&&ESEL.size?'auswahl:0':d.ref);return}
 });
 function neuerArtikel(){
  const m=document.createElement('div');m.className='modal';
