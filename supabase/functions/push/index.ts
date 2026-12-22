@@ -22,7 +22,7 @@ async function schluessel() {
   const { data, error } = await admin.rpc("push_cfg");
   if (error || !data) throw new Error("Push-Schlüssel fehlen");
   cfg = data;
-  webpush.setVapidDetails("https://knackebrot85.github.io/magazin-hba/", cfg!.pub, cfg!.priv);
+  webpush.setVapidDetails("https://stadtschaffhausen-hba.github.io/magazin-hba/", cfg!.pub, cfg!.priv);
   return cfg!;
 }
 
@@ -39,7 +39,7 @@ const ARTEN: [RegExp, string][] = [
   [/^Bitte liefern/, "05"], [/^Hauswart holt ab/, "06"], [/^(Ausgeliefert|Abgeholt)/, "07"], [/^Warten/, "08"],
   [/^Materialausgabe/, "09"], [/^Nachschub bestellt/, "11"], [/erhalten/, "12"], [/^Nachschub/, "10"],
 ];
-const SEITE = "https://knackebrot85.github.io/magazin-hba/";
+const SEITE = "https://stadtschaffhausen-hba.github.io/magazin-hba/";
 // Bilder für die Nachricht: Push-Icon der Art (vom Admin gewählt) und App-Icon
 async function bilder(titel: string) {
   const { data } = await admin.from("docs").select("doc").eq("kind", "cfg").eq("id", "einst").maybeSingle();
