@@ -28,6 +28,7 @@ async function schluessel() {
 
 // Emoji vorne im Titel je nach Art der Meldung (iPhone zeigt immer das App-Icon)
 const EMOJI: [RegExp, string][] = [
+  [/^Deine Bestellung wurde abgelehnt/, "❌"], [/^Deine Bestellung wird geliefert/, "🚚"], [/^Deine Bestellung/, "📦"],
   [/^Neue Bestellung/, "📋"], [/^Gerichtet · vollständig/, "✅"], [/es fehlt|Rest offen/, "⚠️"],
   [/^Nachlieferung/, "🔁"], [/^Bitte liefern/, "🚚"], [/^Hauswart holt ab/, "🙋"],
   [/^(Ausgeliefert|Abgeholt)/, "✔️"], [/^Warten/, "⏳"], [/^Materialausgabe/, "🧰"],
@@ -79,7 +80,8 @@ Deno.serve(async (req) => {
     if (body.aktion === "meldung") {
       if (req.headers.get("x-push-geheim") !== k.geheim) return antwort({ fehler: "nicht erlaubt" }, 403);
       const m = body.msg || {};
-      if (!["admin", "mag"].includes(m.to)) return antwort({ gesendet: 0 });
+      // Hauswart: immer nur an die eine Person, nie an alle
+      if (!["admin", "mag", "hw"].includes(m.to) || (m.to === "hw" && !m.an)) return antwort({ gesendet: 0 });
       // an = bestimmter Magaziner (vom Admin gewählt), sonst alle der Rolle
       let q = admin.from("profiles").select("id").eq("rolle", m.to).not("gesperrt", "is", true);
       if (m.an) q = q.eq("id", m.an);
