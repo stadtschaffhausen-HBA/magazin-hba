@@ -54,12 +54,13 @@ insert into public.zaehler values ('hw',0) on conflict do nothing;
 create index if not exists docs_hwuid_idx on public.docs((doc->>'hwUid')) where kind='order';
 
 -- 5. Hilfsfunktionen (nur intern)
--- Name des Hauswarts zum angemeldeten Login; bricht ab, wenn es kein aktives Hauswart-Login ist
+-- Name des Hauswarts zum angemeldeten Login; bricht ab, wenn es kein aktives Hauswart-Login ist.
+-- Auch ein Admin kann ein eigenes Besteller-Profil haben (profiles.hw gesetzt).
 create or replace function public.hw_ich() returns text
 language plpgsql stable security definer set search_path='' as $$
 declare n text;
 begin
-  select p.hw into n from public.profiles p where p.id=auth.uid() and p.rolle='hw' and not p.gesperrt;
+  select p.hw into n from public.profiles p where p.id=auth.uid() and p.rolle in ('hw','admin') and not p.gesperrt;
   if n is null then raise exception 'kein Zugriff'; end if;
   return n;
 end $$;
