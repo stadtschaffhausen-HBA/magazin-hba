@@ -5,7 +5,7 @@
 // aktion "pin_setzen": Admin für alle, sonst nur für sich selbst. 6 Ziffern, gespeichert nur als Hash.
 // aktion "pin_login": ohne Anmeldung. Name + PIN → Anmelde-Code (token_hash) für verifyOtp. Sperre nach Fehlversuchen.
 // aktion "pin_pruefen": angemeldet. Prüft den eigenen PIN (Entsperren der App statt Face ID).
-// aktion "pin_reset": nur Admin. Setzt den PIN auf 123456 (24 Std. gültig); danach muss die Person einen eigenen wählen.
+// aktion "pin_reset": nur Admin. Setzt den PIN auf 123456 oder einen vom Admin gewählten (24 Std. gültig); danach muss die Person einen eigenen wählen.
 // aktion "entsperren" / "loeschen": nur Admin, nie das eigene Konto.
 // aktion "reg_info" / "registrieren" / "reg_status": ohne Anmeldung, über den Link einer Nutzergruppe.
 // aktion "reg_freigeben" / "reg_ablehnen": nur Admin. Erst die Freigabe legt ein Konto an.
@@ -32,7 +32,7 @@ async function pinHash(pin: string, salzHex?: string) {
 }
 const pinOk = (p: unknown) => typeof p === "string" && /^\d{6}$/.test(p);
 const pinEinfach = (p: string) => /^(\d)\1{5}$/.test(p) || ["123456", "654321", "012345", "123123", "000000"].includes(p);
-const START_PIN = "123456"; // nur nach dem Zurücksetzen durch den Admin
+const START_PIN = "123456"; // Standard beim Zurücksetzen durch den Admin
 const text = (x: unknown, n: number) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 const muster = (x: string) => x.replace(/[%_*\\]/g, "\\$&"); // für ilike: Sonderzeichen wörtlich nehmen
 const warte = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -232,11 +232,13 @@ Deno.serve(async (req) => {
     const { data: p } = await admin.from("profiles").select("id").eq("id", ziel).maybeSingle();
     if (!p) return antwort({ fehler: "Dieses Login gibt es nicht mehr." }, 400);
     if (body.aktion === "pin_reset") {
+      const neu = body.pin === undefined ? START_PIN : body.pin;
+      if (!pinOk(neu)) return antwort({ fehler: "Der PIN muss genau 6 Ziffern haben." }, 400);
       // Zuerst die Pflicht für einen neuen PIN setzen, erst dann den bekannten PIN erlauben
       const { error } = await admin.from("profiles").update({ pin: true, pin_gesperrt: false, pin_neu: true }).eq("id", ziel);
       if (error) return antwort({ fehler: error.message }, 400);
       const bis = new Date(Date.now() + 24 * 3600e3).toISOString();
-      const { error: e2 } = await admin.from("pins").upsert({ user_id: ziel, pin_hash: await pinHash(START_PIN), fehl: 0, gesperrt_bis: null, start_bis: bis, geaendert: new Date().toISOString() });
+      const { error: e2 } = await admin.from("pins").upsert({ user_id: ziel, pin_hash: await pinHash(neu), fehl: 0, gesperrt_bis: null, start_bis: bis, geaendert: new Date().toISOString() });
       if (e2) return antwort({ fehler: e2.message }, 400);
       return antwort({ ok: true, gueltig_bis: bis });
     }
