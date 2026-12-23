@@ -34,6 +34,7 @@ header.top img{height:36px;margin-left:auto}
 .bell i,.badge{font-style:normal;background:var(--rot);color:#fff;font-size:11px;font-weight:bold;border-radius:9px;padding:1px 6px}
 .bell i{position:absolute;top:-2px;right:-6px}
 .wrap{display:flex;min-height:calc(100vh - 100px)}
+.m-pc .wrap,.m-tablet .wrap{min-height:calc(100vh - 66px)}
 .side{display:none}
 main{flex:1;padding:14px 14px 96px;max-width:1240px;margin:0 auto;width:100%}
 .mag main{max-width:560px}
@@ -372,7 +373,6 @@ tr.wsel td{background:#FBE3E5}
 .wbar button{margin:0;width:auto;padding:10px 14px}
 .wbar .del{background:var(--rot);color:#fff;border:0;border-radius:10px;font-weight:700}
 .wbar .del:disabled{opacity:.4}
-.wbar.zbar{border-color:var(--k)}
 .it.wsel{background:#FBE3E5}
 .it .wk{display:flex;align-items:center}
 .dlist{margin:8px 0 12px;padding:0;list-style:none;max-height:40vh;overflow:auto}
@@ -606,6 +606,8 @@ h2.dh:first-child{margin-top:4px}
 .awz{display:flex;gap:14px;align-items:center;margin:0 0 8px;font-size:14px;min-height:32px}.awz label{display:flex;gap:9px;align-items:center;font-weight:bold;cursor:pointer;padding:4px 14px 4px 0}.awz input{width:20px;height:20px}.awz .awl{margin:0;width:auto}.awz>:first-child{flex:1}
 .m-pc .ar.at{grid-template-columns:26px 42px minmax(0,1.5fr) minmax(0,1.1fr) 110px 190px 12px}.m-tablet .ar.at{grid-template-columns:26px 40px minmax(0,1.4fr) minmax(0,1fr) 84px 130px 10px}.m-handy .ar.at{grid-template-columns:42px minmax(0,1fr) auto 10px}.m-handy .ar.at.mw{grid-template-columns:30px 42px minmax(0,1fr) auto 10px}
 .ar.at{box-sizing:border-box}.ar.at .em{width:40px;height:40px;font-size:22px}.ar.at .ck{display:grid;place-items:center;margin:-9px -8px;align-self:stretch;cursor:pointer}.ar.at .ck input{width:20px;height:20px}.ar .nb{border:0;background:none;padding:0;font-size:14.5px;font-weight:bold;color:var(--k);text-align:left;cursor:pointer;overflow-wrap:anywhere}.ar small.f{color:var(--rot);font-weight:bold}
+.m-pc .ar.bh{grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 180px 110px 12px}.m-pc .ar.bo{grid-template-columns:26px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 170px 12px}.m-tablet .ar.bh{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 140px 92px 10px}.m-tablet .ar.bo{grid-template-columns:26px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 104px 10px}.m-pc .ar.bk,.m-tablet .ar.bk{grid-template-columns:minmax(0,1fr) 130px 12px}.m-handy .ar.bh,.m-handy .ar.bk{grid-template-columns:minmax(0,1fr) auto 10px}.m-handy .ar.bo{grid-template-columns:minmax(0,1fr) 10px}.m-handy .ar.bo.mw{grid-template-columns:30px minmax(0,1fr) 10px}
+.ar.bz{box-sizing:border-box;overflow-wrap:anywhere}.ar.bz .ck{display:grid;place-items:center;margin:-9px -8px;align-self:stretch;cursor:pointer}.ar.bz .ck input{width:20px;height:20px}.ar.bz .awl{margin:0;width:auto}.ar.bkopf,.ar.bkopf:hover{background:none;border:0;padding:0 14px 6px;font-size:12px;font-weight:bold;color:var(--g);cursor:default}
 .lkb{background:none;border:0;padding:6px 0;color:var(--pe);text-decoration:underline;font-size:14px;text-align:left;cursor:pointer}.lkb.kl{display:block;font-size:13px;padding:3px 0}
 .gg{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-top:10px}.gg .g{display:grid;grid-template-columns:minmax(0,1.2fr) 300px minmax(0,190px) 52px;gap:16px;align-items:center;padding:11px 16px;border-bottom:1px solid #EEE;font-size:15px}.gg .g:last-child{border:0}.gg .g.h{background:var(--k);color:#fff;font-size:13px;font-weight:bold;border-radius:12px 12px 0 0}
 .m-tablet .gg .g{grid-template-columns:minmax(0,1fr) 250px 130px 50px;gap:12px}.m-handy .gg .g.h{display:none}.m-handy .gg .g{grid-template-columns:minmax(0,1fr) 52px;gap:6px 8px;padding:11px 12px}.m-handy .gg .ue{grid-column:1/-1;grid-row:2}.m-handy .gg .g>.lkb{grid-column:1/-1}.m-handy .gg .amenu{grid-row:1;grid-column:2}
@@ -2292,55 +2294,42 @@ function rechteDialog(){const A=S.articles.filter(a=>SEL.has(a.nr));if(!A.length
   // Die Daten können inzwischen live geändert worden sein, darum die Artikel frisch holen
   A.forEach(x=>{const a=art(x.nr);if(!a)return;T.forEach(g=>grSetzen(a,g.id,W[g.id].s===1,W[g.id].L));if(an)a.shop=true});
   m.remove();SEL.clear();AWAHL=false;save();render();toast('✓ Bestellrechte für '+A.length+' Artikel gespeichert')})}
-/* Filter für «Bezüger & Objekte»: Suche, Status (aktiv/inaktiv), Kostenstelle, Herkunft bzw. Hauswart; seitenweise */
-let BZ={q:'',st:'alle',ks:'alle',her:'alle',hw:'alle'};
+/* «Bezüger & Objekte»: Suche und Schnellfilter; die Suche unter «Aktiv» findet auch Inaktive */
+const BZ0={q:'',f:'akt'};let BZ={...BZ0};
 // Mehrfachzuweisung: angekreuzte Objekte (Namen) in «Bezüger & Objekte» › Objekte
-let OSEL=new Set(),OREFS=[];
+let OSEL=new Set(),OREFS=[],OWAHL=false;
+const bzNeu=x=>!!(x.neu||x.geaendert),ohneKs=o=>!String(o.ks??'').trim();
+const hwFehlt=h=>[!hwObj(h).length&&'Objekt fehlt',!grp(h.grp)&&'Gruppe fehlt'].filter(Boolean);
+const objHws=o=>S.hw.filter(h=>!h.inaktiv&&hwObj(h).includes(o.name)).map(h=>h.name);
+const BZ_F={hw:[['akt','Aktiv',h=>!h.inaktiv],['fehlt','Angaben fehlen',h=>!h.inaktiv&&hwFehlt(h).length>0],['acc','Für Access',bzNeu],['in','Inaktiv',h=>!!h.inaktiv]],
+ obj:[['akt','Aktiv',o=>!o.inaktiv],['fehlt','Kostenstelle fehlt',o=>!o.inaktiv&&ohneKs(o)],['ohne','Ohne Besteller',o=>!o.inaktiv&&!objHws(o).length],['acc','Für Access',bzNeu],['in','Inaktiv',o=>!!o.inaktiv]],
+ ks:[['akt','Aktiv',k=>k.aktiv!==false],['acc','Für Access',bzNeu],['in','Inaktiv',k=>k.aktiv===false]]};
+const BZ_T={hw:['Besteller','Neuer Besteller','Name, Funktion, Gruppe oder Objekt suchen …','Wer bestellen und beziehen darf'],obj:['Objekte','Neues Objekt','Objekt, Kostenstelle oder Besteller suchen …','Wohin das Material geht'],ks:['Kostenstellen','Neue Kostenstelle','Nummer oder Bezeichnung suchen …','Worauf gebucht wird']};
 function vABezueger(){
- const t=V.tab||'hw';if(t!=='obj'&&BZ.ks==='ohne')BZ.ks='alle';
- if(t!=='obj')OSEL.clear();OSEL.forEach(n=>{if(!S.objekte.some(o=>o.name===n))OSEL.delete(n)});
- const tabs=seg(t,[['hw','Hauswarte · '+S.hw.length],['obj','Objekte · '+S.objekte.length],['ks','Kostenstellen · '+S.ks.length]],'abezueger');
- const her=x=>x.neu?'<span class="chip c-ger">neu in App</span>':x.geaendert?'<span class="chip">geändert</span>':'Access';
- const st=(inaktiv,attr)=>`<button class="chip ${inaktiv?'c-rot':'c-ger'}" style="border:0" ${attr}>${inaktiv?'inaktiv':'aktiv'}</button>`;
- const zeile=(id,such,inaktiv,zellen)=>`<tr class="click ${t==='obj'&&OSEL.has(id)?'wsel':''}" data-m="${t}" data-id="${esc(id)}" data-such="${esc(such.toLowerCase())}" style="${inaktiv?'opacity:.55':''}" title="Anklicken zum Bearbeiten">${zellen}<td class="pfeil">›</td></tr>`;
- let tab='',hinweis='';
- const herK=x=>x.neu?'neu':x.geaendert?'geaendert':'access';
- const hwKs=h=>hwObj(h).map(n=>S.objekte.find(o=>o.name===n)?.ks).filter(Boolean).map(String);
- const ksL=[...new Set(S.ks.map(k=>String(k.nr)))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
- const qq=BZ.q.toLowerCase().trim(),stOk=ina=>BZ.st==='alle'||(BZ.st==='inaktiv')===!!ina;
- const sel=(k,lbl,opts)=>`<label class="f hf"><span>${lbl}</span><select data-bz="${k}">${opts.map(([v,x])=>`<option value="${esc(v)}" ${BZ[k]===v?'selected':''}>${x}</option>`).join('')}</select></label>`;
- const stSel=(L,ina)=>sel('st','Status',[['alle','Alle ('+L.length+')'],['aktiv','✅ Nur aktive ('+L.filter(x=>!ina(x)).length+')'],['inaktiv','⛔ Nur inaktive ('+L.filter(ina).length+')']]);
- const ksSel=ohne=>sel('ks','Kostenstelle',[['alle','Alle'],...(ohne?[['ohne','⚠️ Ohne Kostenstelle ('+ohne+')']]:[]),...ksL.map(k=>[k,'KS '+esc(k)+(S.ks.find(x=>String(x.nr)===k)?.name?' · '+esc(S.ks.find(x=>String(x.nr)===k).name):'')])]);
- const herSel=()=>sel('her','Herkunft',[['alle','Alle'],['access','Aus Access'],['neu','Neu in App'],['geaendert','Geändert']]);
- let L=[],gesamt=0,filter='',kopfz='',zeileF;
- if(t==='hw'){gesamt=S.hw.length;filter=stSel(S.hw,h=>h.inaktiv)+ksSel()+herSel();
-  L=S.hw.filter(h=>stOk(h.inaktiv)&&(BZ.ks==='alle'||hwKs(h).includes(BZ.ks))&&(BZ.her==='alle'||herK(h)===BZ.her)&&(!qq||(h.name+' '+(h.funktion||'')+' '+hwObj(h).join(' ')).toLowerCase().includes(qq))).sort((a,b)=>a.name.localeCompare(b.name,'de'));
-  kopfz='<tr><th>Name</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>';
-  zeileF=h=>{const O=hwObj(h);return zeile(h.name,'',h.inaktiv,`<td><b>${esc(h.name)}</b>${h.funktion?`<br><small class="muted">${esc(h.funktion)}</small>`:''}</td><td>${esc(O[0]||'–')}${O.length>1?` <span class="chip">+${O.length-1}</span>`:''}</td><td>${st(h.inaktiv,`data-hwtog="${esc(h.name)}"`)}</td><td>${her(h)}</td>`)};
-  hinweis='Der Magaziner sieht bei der Ausgabe nur aktive Hauswarte.'}
- if(t==='obj'){gesamt=S.objekte.length;filter=stSel(S.objekte,o=>o.inaktiv)+ksSel(S.objekte.filter(o=>!String(o.ks??'').trim()).length)+sel('hw','Hauswart',[['alle','Alle'],['mit','Mit Hauswart'],['ohne','Ohne Hauswart'],['direkt','Ohne HW wählbar (Ausgabe)']]);
-  const hwsVon=o=>S.hw.filter(h=>hwObj(h).includes(o.name)).map(h=>h.name);
-  L=S.objekte.filter(o=>{const hws=hwsVon(o);return stOk(o.inaktiv)&&(BZ.ks==='alle'||(BZ.ks==='ohne'?!String(o.ks??'').trim():String(o.ks)===BZ.ks))&&(BZ.hw==='alle'||(BZ.hw==='mit'?hws.length>0:BZ.hw==='ohne'?!hws.length:(!!o.direkt||!objHatHw(o.name))))&&(!qq||(o.name+' '+(o.kurz||'')+' '+o.ks+' '+hws.join(' ')).toLowerCase().includes(qq))}).sort((a,b)=>a.name.localeCompare(b.name,'de'));
-  kopfz=`<tr><th class="wk"><input type="checkbox" data-oselalle ${L.length&&L.every(o=>OSEL.has(o.name))?'checked':''} aria-label="Alle gefilterten Objekte wählen" title="Alle gefilterten wählen"></th><th>Objekt</th><th>KS</th><th>Hauswart</th><th>Ohne HW wählbar</th><th>Status</th><th></th></tr>`;OREFS=L.map(o=>o.name);
-  zeileF=o=>{const hws=hwsVon(o),fix=objHatHw(o.name);
-   return zeile(o.name,'',o.inaktiv,`<td class="wk"><input type="checkbox" data-osel="${esc(o.name)}" ${OSEL.has(o.name)?'checked':''} aria-label="Objekt wählen"></td><td><b>${esc(o.name)}</b>${o.kurz?`<br><small class="muted">${esc(o.kurz)}</small>`:''}</td><td>${esc(o.ks||'–')}</td><td>${hws.length?esc(hws[0])+(hws.length>1?` <span class="chip">+${hws.length-1}</span>`:''):'<span class="muted">–</span>'}</td><td>${!fix?'<span class="chip c-ger" title="Kein aktiver Hauswart: automatisch wählbar">ja · auto</span>':`<button class="chip ${o.direkt?'c-ger':''}" style="border:0" data-objdir="${esc(o.name)}" title="Hat Hauswart: zusätzlich direkt wählbar?">${o.direkt?'ja':'nein'}</button>`}</td><td>${st(o.inaktiv,`data-objtog="${esc(o.name)}"`)}</td>`)};
-  hinweis='«Ohne HW wählbar»: Objekte ohne aktiven Hauswart kann der Magaziner bei der Ausgabe immer direkt wählen (auto). Bei Objekten mit Hauswart nur, wenn hier «ja» steht.'}
- if(t==='ks'){gesamt=S.ks.length;filter=stSel(S.ks,k=>k.aktiv===false)+herSel();
-  L=S.ks.filter(k=>stOk(k.aktiv===false)&&(BZ.her==='alle'||herK(k)===BZ.her)&&(!qq||(k.nr+' '+k.name).toLowerCase().includes(qq))).sort((a,b)=>String(a.nr).localeCompare(String(b.nr),'de',{numeric:true}));
-  kopfz='<tr><th>Nr.</th><th>Bezeichnung</th><th>Objekte</th><th>Status</th><th>Herkunft</th><th></th></tr>';
-  zeileF=k=>zeile(k.nr,'',k.aktiv===false,`<td><b>${esc(k.nr)}</b></td><td>${esc(k.name)}</td><td>${S.objekte.filter(o=>String(o.ks)===String(k.nr)).length}</td><td>${st(k.aktiv===false,`data-kstog="${esc(k.nr)}"`)}</td><td>${her(k)}</td>`)}
- const P=seite('bz'+t,L,t+JSON.stringify(BZ));
- const aktivF=BZ.q||BZ.st!=='alle'||(t!=='ks'&&BZ.ks!=='alle')||(t!=='obj'&&BZ.her!=='alle')||(t==='obj'&&BZ.hw!=='alle');
- tab=kopfz+P.teil.map(zeileF).join('');
- const nm={hw:'Hauswart',obj:'Objekt',ks:'Kostenstelle'}[t];
- return shell('Bezüger & Objekte','Hauswarte, Objekte, Kostenstellen',null,`${tabs}
- <div class="row" style="align-items:center"><div class="search" style="flex:1;margin:0"><span>🔍</span><input id="bzq" placeholder="${nm} suchen …" value="${esc(BZ.q)}" aria-label="Suchen">${BZ.q?'<button class="qx" data-bzqx aria-label="Suche löschen">✕</button>':''}</div><button class="btn" data-mneu="${t}" style="flex:none;width:auto;margin:0;padding:12px 18px">＋ ${nm}</button></div>
- <p class="muted" style="margin:8px 0">Zeile anklicken → alle Angaben ansehen und ändern. ${hinweis}</p>
- <div class="hfbar" style="margin-top:8px">${filter}</div>
- <div class="muted" style="margin:6px 0 4px">${L.length} von ${gesamt}${aktivF?' · <button data-bzreset style="border:0;background:none;color:var(--pe);font-weight:bold;font-size:13px;padding:0;cursor:pointer">Filter zurücksetzen</button>':''}</div>
- ${P.navOben}<div class="scroll"><table class="mtab">${tab}</table></div>${L.length?'':'<p class="muted" style="padding:10px 2px">Nichts gefunden. Filter anpassen oder zurücksetzen.</p>'}${P.nav}
- ${t==='obj'&&OSEL.size?`<div class="wbar zbar"><b>${OSEL.size} Objekt${OSEL.size===1?'':'e'} gewählt</b><button class="btn2" data-ozu="ks">🧾 Kostenstelle</button><button class="btn2" data-ozu="hw">👤 Hauswart</button><button class="btn2" data-ozu="dir">🏫 Ohne HW wählbar</button><button class="btn2" data-oselweg>Aufheben</button></div>`:''}
- <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Aus Access laden (CSV)<input type="file" accept=".csv,text/csv" id="vcsv" hidden></label><button class="btn2" data-file="csv" data-ref="vorlagen:${t}">📤 Neue + geänderte an Access (CSV)</button></div>`);
+ const h=modus()==='handy',t=BZ_T[V.tab]?V.tab:'hw',F=BZ_F[t],f=F.find(x=>x[0]===BZ.f)||F[0],W=BZ.q.toLowerCase().split(/\s+/).filter(Boolean);
+ if(t!=='obj'){OSEL.clear();OWAHL=false}OSEL.forEach(n=>{if(!S.objekte.some(o=>o.name===n))OSEL.delete(n)});
+ const A={hw:S.hw,obj:S.objekte,ks:S.ks}[t],ksN=n=>S.ks.find(k=>String(k.nr)===String(n))?.name||'';
+ const txt={hw:x=>[x.name,x.funktion,grp(x.grp)?.name,...hwObj(x)],obj:o=>[o.name,o.kurz,ohneKs(o)?'':'KS '+o.ks,ksN(o.ks),...objHws(o)],ks:k=>['KS',k.nr,k.name]}[t];
+ const L=A.filter(x=>(f[2](x)||(W.length&&f[0]==='akt'))&&W.every(w=>txt(x).join(' ').toLowerCase().includes(w))).sort((a,b)=>t==='ks'?String(a.nr).localeCompare(String(b.nr),'de',{numeric:true}):a.name.localeCompare(b.name,'de'));
+ const P=seite('bz'+t,L,t+JSON.stringify(BZ)),wahl=t==='obj'&&(!h||OWAHL||OSEL.size>0);if(t==='obj')OREFS=L.map(o=>o.name);
+ const rot=x=>`<small class="f">${x}</small>`,ina=x=>x?' <span class="chip c-rot">inaktiv</span>':'';
+ const zeile=(id,kl,name,aus,klein,rest)=>`<div class="ar bz ${kl}" data-m="${t}" data-id="${esc(id)}">${rest[0]||''}<span><button class="nb" data-m="${t}" data-id="${esc(id)}">${esc(name)}</button>${ina(aus)}${klein}</span>${rest[1]}<span class="p">›</span></div>`;
+ const z={hw:x=>{const O=hwObj(x),fe=x.inaktiv?[]:hwFehlt(x),g=grp(x.grp)?.name,gc=g?`<span class="chip">${esc(g)}</span>`:'';
+   return h?zeile(x.name,'bh',x.name,x.inaktiv,(O.length?`<small>${esc(O[0])}${O.length>1?' +'+(O.length-1):''}</small>`:'')+fe.map(rot).join(''),['',`<span>${gc}</span>`])
+   :zeile(x.name,'bh',x.name,x.inaktiv,x.funktion?`<small>${esc(x.funktion)}</small>`:'',['',`<span>${O.length?esc(O.join(', ')):fe.length?rot('Objekt fehlt'):'–'}</span><span>${gc||(fe.length?rot('Gruppe fehlt'):'–')}</span><span>${S.users.some(u=>u.hw===x.name)?'<span class="chip c-ger">hat Login</span>':'<span class="muted">kein Login</span>'}</span>`])},
+  obj:o=>{const H=objHws(o),ck=wahl?`<label class="ck"><input type="checkbox" data-osel="${esc(o.name)}" ${OSEL.has(o.name)?'checked':''} aria-label="${esc(o.name)} wählen"></label>`:'',kl='bo '+(wahl?'mw ':'')+(OSEL.has(o.name)?'wsel':''),fe=ohneKs(o)?rot('Kostenstelle fehlt'):'',wer=H.length?esc(H[0])+(H.length>1?' +'+(H.length-1):''):'';
+   return h?zeile(o.name,kl,o.name,o.inaktiv,`<small>${fe?'':'KS '+esc(o.ks)+' · '}${wer||'kein Besteller'}</small>${fe}`,[ck,''])
+   :zeile(o.name,kl,o.name,o.inaktiv,o.kurz?`<small>${esc(o.kurz)}</small>`:'',[ck,`<span>${fe||'KS '+esc(o.ks)+`<small>${esc(ksN(o.ks))}</small>`}</span><span>${wer||'<span class="muted">–</span>'}</span><span>${o.inaktiv?'–':!H.length?'direkt':o.direkt?'direkt oder über Besteller':'über Besteller'}</span>`])},
+  ks:k=>{const n=S.objekte.filter(o=>String(o.ks)===String(k.nr)).length;return zeile(k.nr,'bk','KS '+k.nr,k.aktiv===false,`<small>${esc(k.name)}</small>`,['',`<span>${n?`<button class="awl" data-bzks="${esc(k.nr)}">${n} Objekt${n===1?'':'e'}</button>`:'<span class="muted">kein Objekt</span>'}</span>`])}}[t];
+ const kopf=h||t==='ks'||!L.length?'':t==='hw'?'<div class="ar bz bh bkopf"><span>Name</span><span>Objekte</span><span>Nutzergruppe</span><span>Shop</span><span></span></div>':'<div class="ar bz bo mw bkopf"><span></span><span>Objekt</span><span>Kostenstelle</span><span>Besteller</span><span>Ausgabe beim Magaziner</span><span></span></div>';
+ const mehr=`<details class="amenu"><summary aria-label="Weitere Aktionen">⋯</summary><div><label class="btn2" style="text-align:center;margin-top:0">📥 Aus Access laden (CSV)<input type="file" accept=".csv,text/csv" id="vcsv" hidden></label><button class="btn2" data-file="csv" data-ref="vorlagen:${t}">📤 Neue + geänderte an Access (CSV)</button></div></details>`;
+ const leiste=OSEL.size?`<div class="abk"><b>${OSEL.size} gewählt</b><button class="y" data-ozu="ks">🧾 Kostenstelle</button><details class="amenu"><summary>Mehr ▾</summary><div><button class="btn2" data-ozu="hw" style="margin-top:0">👤 Besteller zuweisen</button><button class="btn2" data-ozu="dir">🏫 Direkte Ausgabe</button></div></details><button data-oselweg aria-label="Auswahl aufheben">✕</button></div>`:'';
+ const zahl=L.length+' '+(L.length===1?{hw:'Besteller',obj:'Objekt',ks:'Kostenstelle'}[t]:BZ_T[t][0]);
+ return shell('Bezüger & Objekte',BZ_T[t][3],null,`<div class="atabs">${Object.entries(BZ_T).map(([k,x])=>`<button data-go="abezueger" data-tab="${k}" class="${t===k?'on':''}">${x[0]}</button>`).join('')}</div>
+ <div class="atb"><label class="asrch"><span>🔍</span><input id="bzq" value="${esc(BZ.q)}" placeholder="${h?'Suchen …':BZ_T[t][2]}" aria-label="${BZ_T[t][0]} suchen"></label><button class="btn sm" data-mneu="${t}">＋ ${h?'Neu':BZ_T[t][1]}</button>${mehr}</div>
+ <div class="achips">${F.map(([k,n,g])=>`<button data-bzf="${k}" class="${f[0]===k?'on':''}">${h&&k==='fehlt'?'Fehlt etwas':n}<b>${A.filter(g).length}</b></button>`).join('')}</div>
+ ${leiste}<div class="awz">${wahl&&L.length?`<label><input type="checkbox" data-oselalle ${L.every(o=>OSEL.has(o.name))?'checked':''}> Alle ${L.length} wählen</label>`:`<span class="muted">${zahl}</span>`}${BZ.q?'<button class="awl" data-bzqx>Suche löschen</button>':''}${h&&t==='obj'&&L.length?`<button class="awl" data-owahl>${wahl?'Fertig':'Mehrere wählen …'}</button>`:''}</div>
+ ${P.navOben}${L.length?`${kopf}<div class="ab3">${P.teil.map(z).join('')}</div>`:`<div class="card muted">${BZ.q?'Nichts gefunden.':f[0]==='fehlt'?'✓ Alle Angaben sind vollständig.':f[0]==='acc'?'✓ Nichts Neues für Access.':'Keine Einträge.'}</div>`}${P.nav}`);
 }
 const ZUGANG={};
 // PIN eines Benutzers: Status und neu setzen (Admin für alle, jeder für sich)
@@ -2803,7 +2792,7 @@ async function drucken(L,typ){
 /* ===== Admin: Bearbeiten-Maske für Artikel, Objekt, Hauswart, Kostenstelle =====
    Zeile anklicken → V.m={t,id} → Maske mit allen Angaben. Speichern, Abbrechen, Löschen (wirklich, mit Rückfrage). */
 let MBILD=null; // neues Bild in der Artikel-Maske: null = unverändert, '' = eigenes Bild entfernen
-const MNAME={art:'Artikel',obj:'Objekt',hw:'Hauswart',ks:'Kostenstelle'};
+const MNAME={art:'Artikel',obj:'Objekt',hw:'Besteller',ks:'Kostenstelle'};
 // Auswahl Aktiv / Inaktiv als zwei grosse Knöpfe
 const statusWahl=(inaktiv,hinweis)=>`<div class="stwahl" role="radiogroup" aria-label="Status"><label><input type="radio" name="m_status" value="aktiv" ${inaktiv?'':'checked'}><span>✓ Aktiv</span></label><label><input type="radio" name="m_status" value="inaktiv" ${inaktiv?'checked':''}><span>⏸ Inaktiv</span></label></div>${hinweis?`<p class="muted" style="margin:0 0 6px">${hinweis}</p>`:''}`;
 const mFeld=(id,label,val,extra='')=>`<label class="f"><span>${label}</span><input id="${id}" value="${esc(val??'')}" ${extra}></label>`;
@@ -2853,20 +2842,20 @@ function vMaske(){
   <label class="f"><span>Kostenstelle</span><select id="m_ks"><option value="">– keine –</option>${ksL.map(k=>`<option value="${esc(k.nr)}" ${String(k.nr)===String(o.ks)?'selected':''}>${esc(k.nr)} · ${esc(k.name)}</option>`).join('')}</select></label>
   ${m.neu?'':mFeld('m_her','Herkunft',mHer(o),'readonly')}
   <div class="msec">Status</div>${statusWahl(o.inaktiv,'Inaktive Objekte erscheinen bei der Ausgabe nicht mehr.')}
-  <label class="mchk"><input type="checkbox" id="m_direkt" ${o.direkt?'checked':''}> Auch direkt wählbar, wenn das Objekt einen Hauswart hat</label><p class="muted" style="margin:0 0 6px">Objekte ohne aktiven Hauswart kann der Magaziner bei der Ausgabe immer direkt wählen. Mit Häkchen auch dann, wenn ein Hauswart zugeteilt ist.</p>
-  <div class="msec">Hauswarte für dieses Objekt <span class="muted" id="m_hwn" style="text-transform:none">${hws.size} gewählt</span></div>
-  <div class="search"><span>🔍</span><input id="m_hwq" placeholder="Hauswart suchen …" aria-label="Hauswart suchen"></div>
+  <label class="mchk"><input type="checkbox" id="m_direkt" ${o.direkt?'checked':''}> Direkte Ausgabe auch dann, wenn das Objekt einen Besteller hat</label><p class="muted" style="margin:0 0 6px">Objekte ohne aktiven Besteller kann der Magaziner bei der Ausgabe immer direkt wählen.</p>
+  <div class="msec">Besteller für dieses Objekt <span class="muted" id="m_hwn" style="text-transform:none">${hws.size} gewählt</span></div>
+  <div class="search"><span>🔍</span><input id="m_hwq" placeholder="Besteller suchen …" aria-label="Besteller suchen"></div>
   <div class="objwahl">${[...S.hw].sort((a,b)=>(hws.has(b.name)-hws.has(a.name))||a.name.localeCompare(b.name,'de')).map(h=>`<label data-on="${esc(h.name.toLowerCase())}"><input type="checkbox" class="m_hwo" value="${esc(h.name)}" ${hws.has(h.name)?'checked':''}><span>${esc(h.name)}${h.inaktiv?' <small class="muted">inaktiv</small>':''}</span></label>`).join('')}</div>
-  ${m.neu?'':'<p class="muted">Name ändern: Alle Hauswarte mit diesem Objekt werden mit angepasst. Alte Belege bleiben, wie sie sind.</p>'}`}
+  ${m.neu?'':'<p class="muted">Name ändern: Alle Besteller mit diesem Objekt werden mit angepasst. Alte Belege bleiben, wie sie sind.</p>'}`}
  if(m.t==='hw'){const h=e||{name:'',funktion:'Hauswart'},gew=new Set(e?hwObj(e):[]),std=e?.objekt||'';
   const bez=e?S.ausg.filter(a=>a.hw===h.name).slice(0,5):[];
-  kopf=`<div class="mbild" style="font-size:26px;font-weight:bold">${esc(h.name?h.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'👤')}</div><div class="mt"><small>${m.neu?'Neuer Hauswart':'Hauswart · '+esc(mHer(h))}</small><b>${esc(h.name||'Neuer Hauswart')}</b></div>`;
+  kopf=`<div class="mbild" style="font-size:26px;font-weight:bold">${esc(h.name?h.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'👤')}</div><div class="mt"><small>${m.neu?'Neuer Besteller':'Besteller · '+esc(mHer(h))}</small><b>${esc(h.name||'Neuer Besteller')}</b></div>`;
   body=`${mFeld('m_name','Name',h.name)}${mFeld('m_funk','Funktion (optional)',h.funktion)}${mFeld('m_kz','Kürzel für Shop-Bestellungen'+(e?'':' (leer = Vorschlag)'),e?hwKz(h):'')}
   <label class="f"><span>Nutzergruppe für den Shop</span><select id="m_hwgr"><option value="">– keine –</option>${S.gruppen.map(g=>`<option value="${esc(g.id)}" ${h.grp===g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
-  <div class="msec">Status</div>${statusWahl(h.inaktiv,'Nur aktive Hauswarte sieht der Magaziner bei der Ausgabe.')}
+  <div class="msec">Status</div>${statusWahl(h.inaktiv,'Nur aktive Besteller können bestellen und sind bei der Ausgabe wählbar.')}
   <div class="msec">Objekte <span class="muted" id="objn" style="text-transform:none">${gew.size} gewählt</span></div><div class="search"><span>🔍</span><input id="hwobjq" placeholder="Objekt suchen …" aria-label="Objekt suchen"></div>
   <div class="objwahl">${[...S.objekte].sort((a,b)=>(gew.has(b.name)-gew.has(a.name))||a.name.localeCompare(b.name,'de')).map(o=>`<label data-on="${esc(o.name.toLowerCase())}"><input type="checkbox" class="hwo" value="${esc(o.name)}" ${gew.has(o.name)?'checked':''}><span>${esc(o.name)} <small class="muted">KS ${esc(o.ks||'–')}</small></span><span class="std"><input type="radio" name="hwstd" value="${esc(o.name)}" ${o.name===std?'checked':''}>Standard</span></label>`).join('')}</div>
-  <p class="muted">Ein oder mehrere Objekte ankreuzen. «Standard» wird bei der Ausgabe vorgeschlagen.</p>
+  <p class="muted">Normalerweise ein Objekt. Bei Ausnahmen mehrere ankreuzen: Im Shop stehen nur diese zur Wahl. «Standard» ist vorgewählt.</p>
   ${e?`<div class="msec">Letzte Bezüge</div>${bez.length?`<div class="list tight">${bez.map(a=>`<div class="li"><span>${esc(a.nr)} · ${dch(a.t)} · ${esc(a.objekt)}</span><b>${a.pos.length} Artikel</b></div>`).join('')}</div>`:'<p class="muted">Noch keine Ausgaben.</p>'}`:''}`}
  if(m.t==='ks'){const k=e||{nr:'',name:''};const n=e?S.objekte.filter(o=>String(o.ks)===String(k.nr)).length:0;
   kopf=`<div class="mbild">🧾</div><div class="mt"><small>${m.neu?'Neue Kostenstelle':'Kostenstelle · '+esc(mHer(k))}</small><b>${esc(k.nr?k.nr+' · '+k.name:'Neue Kostenstelle')}</b></div>`;
@@ -2927,7 +2916,7 @@ function mSpeichern(){const m=V.m,e=mDatensatz(m);
 // Maske: wirklich löschen (mit Rückfrage)
 function mLoeschen(){const m=V.m,e=mDatensatz(m);if(!e)return;
  const name=m.t==='art'?e.nr+' · '+e.name:m.t==='ks'?e.nr+' · '+e.name:e.name;
- const folge={art:'Er verschwindet aus allen Listen und Warenkörben. Alte Belege zeigen nur noch die Nummer.',obj:'Es wird auch bei allen Hauswarten entfernt. Alte Belege bleiben erhalten.',hw:'Bisherige Ausgaben bleiben erhalten.',ks:'Objekte mit dieser Kostenstelle behalten die Nummer.'}[m.t];
+ const folge={art:'Er verschwindet aus allen Listen und Warenkörben. Alte Belege zeigen nur noch die Nummer.',obj:'Es wird auch bei allen Bestellern entfernt. Alte Belege bleiben erhalten.',hw:'Bisherige Ausgaben bleiben erhalten.',ks:'Objekte mit dieser Kostenstelle behalten die Nummer.'}[m.t];
  const d=document.createElement('div');d.className='modal';d.style.zIndex=30;d.innerHTML=`<div><div class="ti">${MNAME[m.t]} wirklich löschen?</div><p><b>${esc(name)}</b> wird endgültig gelöscht. ${folge} Das kann nicht rückgängig gemacht werden.</p><p class="muted">Tipp: «Inaktiv» blendet nur aus.</p><button class="btn" id="mdelok" style="background:var(--rot);color:#fff">Endgültig löschen</button><button class="btn2" data-x>Abbrechen</button></div>`;document.body.append(d);
  d.querySelector('#mdelok').onclick=()=>{
   if(m.t==='art'){S.articles.splice(S.articles.indexOf(e),1);['nb','aus'].forEach(k=>S.cart[k]=(S.cart[k]||[]).filter(c=>c.artnr!=e.nr));SEL.delete(e.nr)}
@@ -2943,10 +2932,10 @@ function objMehrfach(art){
  const liste=`<p class="muted" style="margin:0 0 10px">${O.slice(0,4).map(o=>esc(o.name)).join(', ')}${n>4?' und '+(n-4)+' weitere':''}</p>`;
  let feld='';
  if(art==='ks')feld=`<label class="f"><span>Neue Kostenstelle</span><select id="oz_ks"><option value="">– keine –</option>${S.ks.filter(k=>k.aktiv!==false).sort((a,b)=>String(a.nr).localeCompare(String(b.nr),'de',{numeric:true})).map(k=>`<option value="${esc(k.nr)}">${esc(k.nr)} · ${esc(k.name)}</option>`).join('')}</select></label>`;
- if(art==='hw')feld=`<label class="f"><span>Hauswart</span><select id="oz_hw">${[...S.hw].sort((a,b)=>a.name.localeCompare(b.name,'de')).map(h=>`<option value="${esc(h.name)}">${esc(h.name)}${h.inaktiv?' (inaktiv)':''}</option>`).join('')}</select></label>
-  <label class="mchk"><input type="radio" name="oz_mod" value="add" checked> Objekte diesem Hauswart <b>hinzufügen</b></label><label class="mchk"><input type="radio" name="oz_mod" value="weg"> Objekte bei diesem Hauswart <b>entfernen</b></label>`;
- if(art==='dir')feld=`<label class="mchk"><input type="radio" name="oz_dir" value="1" checked> Ja, bei der Ausgabe direkt wählbar</label><label class="mchk"><input type="radio" name="oz_dir" value="0"> Nein (Objekte ohne Hauswart bleiben trotzdem wählbar)</label>`;
- const ti={ks:'Kostenstelle zuweisen',hw:'Hauswart zuweisen',dir:'Ohne Hauswart wählbar'}[art];
+ if(art==='hw')feld=`<label class="f"><span>Besteller</span><select id="oz_hw">${[...S.hw].sort((a,b)=>a.name.localeCompare(b.name,'de')).map(h=>`<option value="${esc(h.name)}">${esc(h.name)}${h.inaktiv?' (inaktiv)':''}</option>`).join('')}</select></label>
+  <label class="mchk"><input type="radio" name="oz_mod" value="add" checked> Objekte diesem Besteller <b>hinzufügen</b></label><label class="mchk"><input type="radio" name="oz_mod" value="weg"> Objekte bei diesem Besteller <b>entfernen</b></label>`;
+ if(art==='dir')feld=`<label class="mchk"><input type="radio" name="oz_dir" value="1" checked> Ja, bei der Ausgabe direkt wählbar</label><label class="mchk"><input type="radio" name="oz_dir" value="0"> Nein (Objekte ohne Besteller bleiben trotzdem wählbar)</label>`;
+ const ti={ks:'Kostenstelle zuweisen',hw:'Besteller zuweisen',dir:'Direkte Ausgabe'}[art];
  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><div class="ti">${ti} · ${wort}</div>${liste}${feld}<button class="btn" id="ozok">Für ${wort} übernehmen</button><button class="btn2" data-x>Abbrechen</button></div>`;document.body.append(m);
  m.querySelector('#ozok').onclick=()=>{
   const mark=x=>{if(!x.neu)x.geaendert=true};let txt='';
@@ -2957,7 +2946,7 @@ function objMehrfach(art){
    h.objekte=L;if(!L.includes(h.objekt))h.objekt=L[0]||'';if(JSON.stringify([h.objekt,h.objekte])!==vorher)mark(h);
    txt=(add?'zu ':'entfernt bei ')+h.name}
   if(art==='dir'){const ja=m.querySelector('input[name=oz_dir]:checked').value==='1';O.forEach(o=>{if(ja)o.direkt=true;else delete o.direkt});txt=ja?'direkt wählbar':'nicht mehr direkt wählbar'}
-  m.remove();OSEL.clear();save();toast('✓ '+wort+': '+txt);render()};
+  m.remove();OSEL.clear();OWAHL=false;save();toast('✓ '+wort+': '+txt);render()};
 }
 /* ===== Klicks ===== */
 // Ausgabe: Hauswart und Objekt übernehmen
@@ -2976,14 +2965,11 @@ document.addEventListener('click',async e=>{
  if(d.eandel){const [nr,...c]=d.eandel.split('|');const a=art(nr);if(a){a.ean=eanListe(a).filter(e=>e.c!==c.join('|'));save();toast('Strichcode entfernt')}render();return}
  // Bearbeiten-Maske (Admin)
  if(d.m&&b.tagName==='BUTTON'&&d.id&&!b.closest('tr')&&isAdm()){V.m={t:d.m,id:d.id};MBILD=null;render();return}
- if(d.m&&(b.tagName==='TR'||b.classList.contains('at'))){if(e.target.closest('input,select,label'))return;V.m={t:d.m,id:d.id};MBILD=null;render();return}
+ if(d.m&&(b.tagName==='TR'||b.classList.contains('at')||b.classList.contains('bz'))){if(e.target.closest('input,select,label'))return;V.m={t:d.m,id:d.id};MBILD=null;render();return}
  if(d.mneu){if(d.mneu==='art'){neuerArtikel();return}V.m={t:d.mneu,neu:true};MBILD=null;render();return}
  if(d.msave!==undefined){mSpeichern();return}
  if(d.mdel!==undefined){mLoeschen();return}
  if(d.mbildweg!==undefined){MBILD='';const a=mDatensatz();$('#m_bildvor').innerHTML=a?.bild?`<img src="bilder/${encodeURIComponent(a.bild)}" alt="">`:(a?.emo||'📦');b.remove();return}
- if(d.objdir){const o=S.objekte.find(x=>x.name===d.objdir);o.direkt=!o.direkt;if(!o.direkt)delete o.direkt;save();toast(o.name+(o.direkt?': beim Magaziner ohne Hauswart wählbar':': nicht mehr direkt wählbar'));render();return}
- if(d.objtog){const o=S.objekte.find(x=>x.name===d.objtog);o.inaktiv=!o.inaktiv;if(!o.inaktiv)delete o.inaktiv;save();toast(o.name+(o.inaktiv?' ist inaktiv':' ist aktiv'));render();return}
- if(d.kstog){const k=S.ks.find(x=>String(x.nr)===d.kstog);k.aktiv=k.aktiv===false;save();toast('KS '+k.nr+(k.aktiv?' ist aktiv':' ist inaktiv'));render();return}
  if(d.oselweg!==undefined){OSEL.clear();render();return}
  if(d.ozu){objMehrfach(d.ozu);return}
  // Ausgabe: Objekt ohne festen Hauswart
@@ -3017,7 +3003,7 @@ document.addEventListener('click',async e=>{
  if(d.face!==undefined){LOGIN.fehler='';try{faceNoetig()==='einrichten'?await faceEinrichten():await facePruefen();FACE_OK=true;render()}catch(x){LOGIN.fehler='Face ID hat nicht geklappt. Nochmals tippen.';LOGIN.faceFehler=true;render()}return}
  if(d.ohneface!==undefined){localStorage.setItem(FACEKEY,JSON.stringify({ohne:true,user:S.me}));FACE_OK=true;LOGIN.fehler='';render();return}
  if(istHw()&&await shopKlick(d,b))return;
- if(d.go){if(['mausgabe','mnachschub'].includes(d.go)&&V.v!==d.go){listQ='';listGrp=''}go(d.go,{id:d.id,nr:d.nr,tab:d.tab,step:d.step?+d.step:undefined,korb:d.korb});return}
+ if(d.go){if(d.go==='abezueger')BZ={...BZ0};if(['mausgabe','mnachschub'].includes(d.go)&&V.v!==d.go){listQ='';listGrp=''}go(d.go,{id:d.id,nr:d.nr,tab:d.tab,step:d.step?+d.step:undefined,korb:d.korb});return}
  if(d.openmsg){const m=S.msgs.find(x=>x.id===d.openmsg);m.read=true;save();const [t,id]=m.ref||[];
   if(isAdm())go(t==='order'?'aauftrag':t==='nb'?'anbdet':t==='aus'?'aausdet':'aeingang',{id});else go(t==='order'?'mauftrag':t==='nb'?'mnachschub':'mmeld',{id,tab:t==='nb'?'unterwegs':undefined});return}
  if(d.zu){S.zu=S.zu||{};S.zu[d.zu]=!S.zu[d.zu];save();render();return}
@@ -3056,7 +3042,9 @@ document.addEventListener('click',async e=>{
  if(d.favalle){const L=d.favalle.split(',').map(art).filter(Boolean);L.forEach(a=>a.fav=true);save();toast('⭐ '+L.length+' Favoriten gemerkt');render();return}
  if(d.pg){PG[d.pg].n=+d.pn;render();window.scrollTo({top:0,behavior:'smooth'});return}
  if(d.bzqx!==undefined){BZ.q='';render();return}
- if(d.bzreset!==undefined){BZ={q:'',st:'alle',ks:'alle',her:'alle',hw:'alle'};render();return}
+ if(d.bzf){BZ.f=d.bzf;render();return}
+ if(d.bzks){BZ={...BZ0,q:'KS '+d.bzks};go('abezueger',{tab:'obj'});return}
+ if(d.owahl!==undefined){OWAHL=!(OWAHL||OSEL.size);OSEL.clear();render();return}
  if(d.nachoben!==undefined){window.scrollTo({top:0,behavior:'smooth'});return}
  if(d.hwb!==undefined){hwB=d.hwb;render();return}
  if(d.hwqx!==undefined){hwQ='';render();return}
@@ -3139,7 +3127,6 @@ document.addEventListener('click',async e=>{
  // Hauswarte verwalten (Admin)
  if(d.hwedit){V.hwEdit=d.hwedit;render();$('#vn')?.scrollIntoView({block:'center'});return}
  if(d.hwab!==undefined){delete V.hwEdit;render();return}
- if(d.hwtog){const h=S.hw.find(x=>x.name===d.hwtog);h.inaktiv=!h.inaktiv;save();toast(h.name+(h.inaktiv?' ist inaktiv':' ist aktiv'));render();return}
  if(d.hwsave!==undefined){const n=$('#vn').value.trim();const L=[...document.querySelectorAll('.hwo:checked')].map(x=>x.value);
   if(!n){toast('Bitte Namen eingeben');return}if(!L.length){toast('Bitte mindestens ein Objekt ankreuzen');return}
   const alt=V.hwNeu?null:S.hw.find(x=>x.name===V.hwEdit);
@@ -3249,7 +3236,6 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.classList?.contains('hwo')){const n=$('#objn');if(n)n.textContent=document.querySelectorAll('.hwo:checked').length+' gewählt';return}
  if(t.name==='hwstd'){const c=t.closest('label').querySelector('.hwo');if(c&&!c.checked){c.checked=true;const n=$('#objn');if(n)n.textContent=document.querySelectorAll('.hwo:checked').length+' gewählt'}return}
  if(t.id==='histj'){HI.jahr=t.value;render();return}
- if(t.dataset.bz){BZ[t.dataset.bz]=t.value;render();return}
  if(t.dataset.osel!==undefined){t.checked?OSEL.add(t.dataset.osel):OSEL.delete(t.dataset.osel);render();return}
  if(t.dataset.oselalle!==undefined){OREFS.forEach(n=>t.checked?OSEL.add(n):OSEL.delete(n));render();return}
  if(t.dataset.grund){const o=S.orders.find(x=>x.id===V.id);o.pos[+t.dataset.grund].grund=t.value;save();return}
