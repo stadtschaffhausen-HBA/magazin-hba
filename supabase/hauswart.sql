@@ -85,6 +85,22 @@ language sql immutable set search_path='' as $$
   select coalesce(d->>'shop','')='true' and coalesce(d->>'aktiv','true')<>'false'
 $$;
 
+-- Bestellrechte pro Nutzergruppe (23.12.2026). Welche Einheiten darf Hauswart n beim Artikel d bestellen? Leer = gar nicht.
+-- docs cfg/gruppen = [{id,name,einh}], Hauswart grp = Gruppe, Artikel gr = {Gruppe: true (wie Gruppe) | ["VPE"] (Ausnahme)}.
+-- Ohne Nutzergruppe gilt wie bisher hwEinh. Gleiche Regel in der App: einhFuer und hwDarf in index.html.
+create or replace function public.hw_einheiten_fuer(d jsonb, n text) returns jsonb
+language sql stable security definer set search_path='' as $$
+  select case when not public.hw_bestellbar(d) then '[]'::jsonb
+    when coalesce(h.g,'')='' then public.hw_einheiten(d)
+    else coalesce((select jsonb_agg(e.v) from jsonb_array_elements_text(
+        case when jsonb_typeof(d->'gr'->h.g)='array' then d->'gr'->h.g
+          when d->'gr'->h.g='true'::jsonb then coalesce((select x->'einh' from public.docs c cross join lateral jsonb_array_elements(c.doc) x where c.kind='cfg' and c.id='gruppen' and x->>'id'=h.g limit 1),'[]')
+          else '[]'::jsonb end) e(v)
+      where exists(select 1 from public.docs c cross join lateral jsonb_array_elements(c.doc) x where c.kind='cfg' and c.id='gruppen' and x->>'id'=h.g)
+        and (e.v in ('Stk.','VPE') or (e.v='Palette' and (coalesce(d->>'palVpe','') ~ '[1-9]' or btrim(coalesce(d->>'palText',''))<>'')))),'[]') end
+  from (select (select doc->>'grp' from public.docs where kind='hw' and id=n) g) h
+$$;
+
 -- 6. Alles, was der Hauswart sieht (ohne Preis, Lieferant und Lagerort)
 create or replace function public.hw_laden(p_artikel boolean default true) returns jsonb
 language plpgsql stable security definer set search_path='' as $$
@@ -102,17 +118,17 @@ begin
       from public.docs d where d.kind='order' and d.doc->>'hwUid'=u::text order by 1 desc limit 100) x),
     'artikel', case when p_artikel then (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('nr',a.doc->'nr','name',a.doc->'name','gruppe',a.doc->'gruppe',
         'bild',a.doc->'bild','bildEigen',a.doc->'bildEigen','emo',a.doc->'emo','info',a.doc->'info','einheit',a.doc->'einheit','vpe',a.doc->'vpe',
-        'stkText',a.doc->'stkText','vpeText',a.doc->'vpeText','palText',a.doc->'palText','palVpe',a.doc->'palVpe','einh',public.hw_einheiten(a.doc)))),'[]')
-      from public.docs a where a.kind='art' and public.hw_bestellbar(a.doc)) end);
+        'stkText',a.doc->'stkText','vpeText',a.doc->'vpeText','palText',a.doc->'palText','palVpe',a.doc->'palVpe','einh',a.e))),'[]')
+      from (select x.doc, public.hw_einheiten_fuer(x.doc,n) e from public.docs x where x.kind='art' and public.hw_bestellbar(x.doc) offset 0) a where jsonb_array_length(a.e)>0) end);
 end $$;
 
 -- 7. Favorit merken oder entfernen (nur eigene)
 create or replace function public.hw_fav(p_artnr text, p_an boolean) returns void
 language plpgsql security definer set search_path='' as $$
+declare n text := public.hw_ich();
 begin
-  perform public.hw_ich();
   if p_an then
-    if not exists(select 1 from public.docs where kind='art' and id=p_artnr and public.hw_bestellbar(doc)) then raise exception 'Artikel nicht im Sortiment'; end if;
+    if not exists(select 1 from public.docs where kind='art' and id=p_artnr and jsonb_array_length(public.hw_einheiten_fuer(doc,n))>0) then raise exception 'Artikel nicht im Sortiment'; end if;
     insert into public.hw_favs values (auth.uid(),p_artnr) on conflict do nothing;
   else delete from public.hw_favs where user_id=auth.uid() and artnr=p_artnr; end if;
 end $$;
@@ -137,9 +153,9 @@ begin
   if t < (now() at time zone 'Europe/Zurich')::date or t > current_date+366 then raise exception 'Bitte einen Termin ab heute wählen'; end if;
   if jsonb_typeof(p->'pos') is distinct from 'array' or jsonb_array_length(p->'pos') not between 1 and 100 then raise exception 'Der Warenkorb ist leer oder zu gross'; end if;
   for z in select x from jsonb_array_elements(p->'pos') x loop
-    select doc into a from public.docs where kind='art' and id=z.x->>'artnr' and public.hw_bestellbar(doc);
+    select doc into a from public.docs where kind='art' and id=z.x->>'artnr' and jsonb_array_length(public.hw_einheiten_fuer(doc,n))>0;
     if not found then raise exception 'Artikel % ist nicht mehr im Sortiment', left(coalesce(z.x->>'artnr','?'),20); end if;
-    if not coalesce(public.hw_einheiten(a) ? (z.x->>'einheit'),false) then raise exception '% kann nicht in dieser Einheit bestellt werden', a->>'name'; end if;
+    if not coalesce(public.hw_einheiten_fuer(a,n) ? (z.x->>'einheit'),false) then raise exception '% kann nicht in dieser Einheit bestellt werden', a->>'name'; end if;
     if coalesce(z.x->>'menge','') !~ '^\d{1,3}$' or (z.x->>'menge')::int < 1 then raise exception 'Menge bei % ungültig', a->>'name'; end if;
     m := (z.x->>'menge')::int;
     v_pos := v_pos || jsonb_build_object('artnr',a->'nr','name',a->'name','menge',m,'einheit',z.x->>'einheit','bem','','ger',null,'grund','');
@@ -187,6 +203,6 @@ create trigger hw_nach_stand after update on public.docs for each row
   when (new.kind='order' and new.doc->>'hwUid' is not null) execute function public.hw_stand_melden();
 
 -- 11. Ausführen: nur angemeldete Logins; interne Hilfen gar nicht direkt
-revoke all on function public.hw_ich(), public.hw_objekte(text), public.hw_einheiten(jsonb), public.hw_bestellbar(jsonb), public.hw_stand_melden() from public, anon, authenticated;
+revoke all on function public.hw_ich(), public.hw_objekte(text), public.hw_einheiten(jsonb), public.hw_einheiten_fuer(jsonb,text), public.hw_bestellbar(jsonb), public.hw_stand_melden() from public, anon, authenticated;
 revoke all on function public.hw_laden(boolean), public.hw_fav(text,boolean), public.hw_bestellen(jsonb), public.hw_gelesen() from public, anon;
 grant execute on function public.hw_laden(boolean), public.hw_fav(text,boolean), public.hw_bestellen(jsonb), public.hw_gelesen() to authenticated;
