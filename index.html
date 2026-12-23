@@ -172,10 +172,6 @@ tr.click{cursor:pointer}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
 .kpi div{background:#fff;border-radius:12px;padding:12px;border-top:4px solid var(--y);font-size:13px;color:var(--g)}
 .kpi b{display:block;font-size:28px;color:#000}
-.bulk{background:var(--k);color:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.bulk b{color:var(--y)}
-.bulk button,.bulk select{border:0;border-radius:14px;padding:6px 11px;font-size:13px;font-weight:bold;background:#EDEDED;color:#000}
-.bulk button.y{background:var(--y)}
 .cols{display:grid;gap:14px}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 .drop{display:block;cursor:pointer;border:2px dashed var(--k);border-radius:14px;background:#fff;padding:26px 16px;text-align:center}
@@ -577,7 +573,7 @@ h2.dh:first-child{margin-top:4px}
 .egm{display:block;width:100%;background:none;border:0;padding:12px;color:var(--pe);font-weight:bold;font-size:14px;min-height:44px}
 .tg{font-size:12px;font-weight:bold;border-radius:6px;padding:3px 8px;background:#EDEDED;white-space:nowrap}.tg.h{background:var(--y)}.tg.u{background:var(--rot);color:#fff}
 .ealle{padding-top:0}
-@media (max-width:360px){.egh{flex-wrap:wrap}.m-handy .acb button{padding:0 6px;font-size:13px}.m-handy .lp .kq{flex-direction:column}}
+@media (max-width:360px){.egh{flex-wrap:wrap}.ean{flex-wrap:wrap}.mqr{flex-wrap:wrap}.m-handy .acb button{padding:0 6px;font-size:13px}.m-handy .lp .kq{flex-direction:column}}
 .m-handy .eg{margin-bottom:14px}.m-handy .egh .r button{padding:6px 9px;font-size:12.5px}.m-handy .egb .dz .dr{gap:8px}.m-handy .egh .r{gap:6px}
 .hlink{display:block;background:none;border:0;color:var(--pe);font-weight:bold;font-size:14px;padding:14px 2px;min-height:44px;text-align:left}
 .hjahr{border:1px solid var(--line);border-radius:12px;background:#fff;min-height:44px;padding:0 10px;font-size:14px;width:auto;flex:none}
@@ -601,6 +597,26 @@ h2.dh:first-child{margin-top:4px}
 .zuk{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-weight:bold;color:inherit;cursor:pointer;text-align:left}
 .zuk .pf{width:16px;color:var(--g);font-size:14px}.zinfo{font-weight:normal;font-size:13px;color:var(--g);margin-left:6px}
 /* ===== Aufträge: Liste und Detail (Admin und Magaziner) ===== */
+/* Artikel & Sortiment, Nutzergruppen */
+.atabs{display:flex;border-bottom:2px solid #DDD;margin-bottom:12px}.atabs button{background:none;border:0;padding:10px 16px;min-height:44px;font-size:15px;font-weight:bold;color:var(--g);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}.atabs .on{color:var(--k);border-color:var(--y)}
+.atb .amenu,.abk .amenu,.gg .amenu{position:relative;right:auto;top:auto}.atb .amenu summary{background:#fff;border:1.5px solid var(--k);border-radius:10px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.afl{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.afl select{flex:1 1 150px;max-width:260px;min-height:42px;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--k);padding:0 8px;font-size:14px}.afl select.an{border:2px solid var(--k);font-weight:bold}.m-handy .afl{display:grid;grid-template-columns:1fr 1fr}.m-handy .afl select{max-width:none;font-size:13.5px;width:100%}
+.abk{position:sticky;top:76px;z-index:8;display:flex;gap:8px;align-items:center;background:var(--k);color:#fff;border-radius:12px;padding:9px 12px;margin-bottom:8px}.abk>b{color:var(--y);flex:1}.abk>b small{display:block;color:#CCC;font-weight:normal}.abk>button,.abk .amenu summary{border:0;border-radius:9px;min-height:44px;box-sizing:border-box;padding:0 14px;font-size:14px;font-weight:bold;background:#fff;color:#000;cursor:pointer;display:flex;align-items:center;white-space:nowrap}.abk .y{background:var(--y)}.abk .amenu select{width:100%;min-height:44px;margin-top:10px;border:1.5px solid var(--k);border-radius:10px;background:#fff;padding:0 10px;font-size:15px}
+.m-handy .abk{flex-wrap:wrap}.m-handy .abk>b{flex:1 0 100%}.m-handy .abk>.y{flex:1;justify-content:center}
+.awz{display:flex;gap:14px;align-items:center;margin:0 0 8px;font-size:14px;min-height:32px}.awz label{display:flex;gap:9px;align-items:center;font-weight:bold;cursor:pointer;padding:4px 14px 4px 0}.awz input{width:20px;height:20px}.awz .awl{margin:0;width:auto}.awz>:first-child{flex:1}
+.m-pc .ar.at{grid-template-columns:26px 42px minmax(0,1.5fr) minmax(0,1.1fr) 110px 190px 12px}.m-tablet .ar.at{grid-template-columns:26px 40px minmax(0,1.4fr) minmax(0,1fr) 84px 130px 10px}.m-handy .ar.at{grid-template-columns:42px minmax(0,1fr) auto 10px}.m-handy .ar.at.mw{grid-template-columns:30px 42px minmax(0,1fr) auto 10px}
+.ar.at{box-sizing:border-box}.ar.at .em{width:40px;height:40px;font-size:22px}.ar.at .ck{display:grid;place-items:center;margin:-9px -8px;align-self:stretch;cursor:pointer}.ar.at .ck input{width:20px;height:20px}.ar .nb{border:0;background:none;padding:0;font-size:14.5px;font-weight:bold;color:var(--k);text-align:left;cursor:pointer;overflow-wrap:anywhere}.ar small.f{color:var(--rot);font-weight:bold}
+.lkb{background:none;border:0;padding:6px 0;color:var(--pe);text-decoration:underline;font-size:14px;text-align:left;cursor:pointer}.lkb.kl{display:block;font-size:13px;padding:3px 0}
+.gg{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-top:10px}.gg .g{display:grid;grid-template-columns:minmax(0,1.2fr) 300px minmax(0,190px) 52px;gap:16px;align-items:center;padding:11px 16px;border-bottom:1px solid #EEE;font-size:15px}.gg .g:last-child{border:0}.gg .g.h{background:var(--k);color:#fff;font-size:13px;font-weight:bold;border-radius:12px 12px 0 0}
+.m-tablet .gg .g{grid-template-columns:minmax(0,1fr) 250px 130px 50px;gap:12px}.m-handy .gg .g.h{display:none}.m-handy .gg .g{grid-template-columns:minmax(0,1fr) 52px;gap:6px 8px;padding:11px 12px}.m-handy .gg .ue{grid-column:1/-1;grid-row:2}.m-handy .gg .g>.lkb{grid-column:1/-1}.m-handy .gg .amenu{grid-row:1;grid-column:2}
+.ue{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ue button,.ue label span{display:grid;place-items:center;box-sizing:border-box;width:100%;min-height:44px;border-radius:9px;border:1.5px solid #BBB;background:#fff;font-size:14px;color:#444;cursor:pointer;padding:0 4px}.ue .on,.ue input:checked+span{background:var(--y);border-color:#C9B000;color:#000;font-weight:bold}.ue label{position:relative}.ue input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.ue input:checked+span:before{content:none}.ue button:disabled,.ue input:disabled+span{background:repeating-linear-gradient(135deg,#F4F4F4 0 6px,#EAEAEA 6px 12px);color:#777;border-style:dashed;cursor:default}.ue input:focus-visible+span,.swt input:focus-visible+i{outline:3px solid var(--pe);outline-offset:2px}
+.gt{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 10px}.gt .g{display:grid;grid-template-columns:minmax(0,1fr) 80px 300px;gap:14px;align-items:center;padding:8px 14px;border-bottom:1px solid #EEE;font-size:15px}.gt .g:last-child{border-bottom:0}.gt .g.h{background:#F4F4F4;font-size:12.5px;color:var(--g);font-weight:bold;border-radius:12px 12px 0 0}.gt small{display:block;color:var(--g);font-size:12.5px;font-weight:normal}
+.swt{position:relative;display:inline-block;width:50px;height:44px;cursor:pointer}.swt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.swt i{position:absolute;top:8px;left:0;width:50px;height:28px;border-radius:14px;background:#999;transition:background .15s;pointer-events:none}.swt i:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.swt input:checked+i{background:#2E7D32}.swt input:checked+i:after{left:25px}
+.gt .g.off .ue,.gt .g:has(.m_gr:not(:checked)) .ue{visibility:hidden}
+.gt.rd .g{grid-template-columns:minmax(0,1fr) 250px 230px}.s3{display:grid;grid-template-columns:1.4fr 1fr 1fr;border:1.5px solid #BBB;border-radius:9px;overflow:hidden}.s3 button{border:0;border-right:1px solid #DDD;background:#fff;min-height:42px;font-size:13px;color:#444;padding:0 3px;cursor:pointer}.s3 button:last-child{border-right:0}.s3 .on{background:var(--k);color:#fff;font-weight:bold}
+.modal>div.breit{width:min(820px,100%)}.ohg{margin:0 0 8px}.ohg summary{cursor:pointer;color:var(--g);font-size:14px;padding:8px 0}
+@media (max-width:760px){.gt .g.h{display:none}.gt .g,.gt.rd .g{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 12px}.gt .ue,.gt .s3{grid-column:1/-1}.gt.rd .g>span:first-child{grid-column:1/-1}.gt .g.off .ue,.gt .g:has(.m_gr:not(:checked)) .ue{display:none}}
+
 .atb{display:flex;gap:10px;align-items:center;margin-bottom:10px}.atb .btn.sm{width:auto;margin:0;white-space:nowrap;min-height:44px}
 .asrch{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
 .asrch input{flex:1;border:0;outline:0;font-size:15px;background:none;min-width:0;padding:10px 0}
@@ -812,7 +828,9 @@ const plusTage=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 /* ===== Datenstand ===== */
 // Gemeinsame Daten kommen aus dem Online-Speicher; nur Geräte-Einstellungen und Warenkörbe bleiben lokal.
 const LOKAL=['accCsv','zu','zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','ausId','ausT','ausOffen','aufKopf','aufBem','aufBez','aufTermin','shop','seq','test'];
-function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},pdfZuo:{},cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
+// Nutzergruppen der Besteller: {id, name, einh:[erlaubte Einheiten]}. Diese vier sind der Anfang, der Admin legt weitere an.
+const GR_START=()=>[['g1','Grün SH'],['g2','KJB'],['g3','Hauswarte Verwaltung'],['g4','Hauswarte Schulen']].map(([id,name])=>({id,name,einh:['Stk.']}));
+function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},pdfZuo:{},gruppen:GR_START(),cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
 let S=leerStand();
 try{const L=JSON.parse(localStorage.getItem(KEY)||'{}');LOKAL.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]})}catch(e){}
 S.cart=S.cart||{nb:[],aus:[]};S.cart.auf=S.cart.auf||[];S.pdfZuo=S.pdfZuo||{};
@@ -825,7 +843,7 @@ const save=()=>{try{const L={};LOKAL.forEach(k=>L[k]=S[k]);localStorage.setItem(
 /* Welche Liste im Speicher zu welcher Dokument-Art gehört (Art, Liste, Schlüssel-Feld) */
 const ARTEN=[['order','orders','id'],['nb','nbs','id'],['aus','ausg','id'],['msg','msgs','id'],['art','articles','nr'],['hw','hw','name'],['obj','objekte','name'],['ks','ks','nr']];
 const CACHE={};let geladen=false,syncLaeuft=false,syncNochmal=false,offlineGemeldet=false;
-function cfgDocs(){return [['lagerorte',S.lagerorte],['einst',S.einst],['pdfzuo',S.pdfZuo]]}
+function cfgDocs(){return [['lagerorte',S.lagerorte],['einst',S.einst],['pdfzuo',S.pdfZuo],['gruppen',S.gruppen]]}
 async function sync(){
  if(!geladen||!S.me||echtHw())return;// Hauswart: schreibt nur über hw_bestellen und hw_fav
  if(syncLaeuft){syncNochmal=true;return}syncLaeuft=true;
@@ -845,7 +863,7 @@ async function sync(){
 const SORT={orders:(a,b)=>(b.log?.[0]?.t||0)-(a.log?.[0]?.t||0),nbs:(a,b)=>(b.gesendet||0)-(a.gesendet||0),ausg:(a,b)=>(b.t||0)-(a.t||0),msgs:(a,b)=>(b.t||0)-(a.t||0),articles:(a,b)=>a.nr-b.nr};
 // Ein Dokument (von der Datenbank oder Live-Änderung) in den Speicher übernehmen
 function docUebernehmen(k,id,doc,loeschen){
- if(k==='cfg'){if(!loeschen&&doc){if(id==='lagerorte')S.lagerorte=doc;if(id==='einst'){S.einst=doc;if(doc.icon)iconAnwenden(doc.icon)}if(id==='pdfzuo')S.pdfZuo=doc;CACHE['cfg|'+id]=JSON.stringify(doc)}return}
+ if(k==='cfg'){if(!loeschen&&doc){if(id==='lagerorte')S.lagerorte=doc;if(id==='einst'){S.einst=doc;if(doc.icon)iconAnwenden(doc.icon)}if(id==='pdfzuo')S.pdfZuo=doc;if(id==='gruppen')S.gruppen=doc;CACHE['cfg|'+id]=JSON.stringify(doc)}return}
  const a=ARTEN.find(x=>x[0]===k);if(!a)return;const [,l,f]=a;const L=S[l];const i=L.findIndex(x=>String(x[f])===String(id));
  if(loeschen){if(i>=0)L.splice(i,1);delete CACHE[k+'|'+id];return}
  CACHE[k+'|'+id]=JSON.stringify(doc);
@@ -2134,7 +2152,7 @@ function vANb(){
  return shell('Nachschub',q?'Suche in allem Nachschub':n('mein')?n('mein')+' für dich':'Nichts für dich',null,`<div class="atb"><label class="asrch"><span>🔍</span><input id="nbq" value="${esc(NBQ)}" placeholder="${h?'Suchen …':'Nr., Artikel oder Lieferant suchen …'}" aria-label="Nachschub suchen"></label></div><div class="achips">${chips}</div>${wahlAn()?wahlKnopf():''}${alle.length?inhalt:leer}${alle.length&&!wahlAn()?'<button class="awl" data-lwahl="1">Mehrere löschen …</button>':''}${wahlLeiste(WREFS=refs)}`);
 }
 // Bestelltext für einen Lieferanten (zum Einfügen in Mail oder Webshop)
-const nbText=(n,l)=>`Bestellung ${n.nr}\n\n`+n.pos.filter(p=>(artX(p.artnr).lieferant||'Ohne Lieferant')===l).map(p=>{const a=artX(p.artnr);return `${nbMenge(p)}  ${a.name}${a.vpe?' ('+a.vpe+')':''}, unsere Nr. ${a.nr}`}).join('\n');
+const nbText=(n,l)=>`Bestellung ${n.nr}\n\n`+n.pos.filter(p=>(artX(p.artnr).lieferant||'Ohne Lieferant')===l).map(p=>{const a=artX(p.artnr);return `${nbMenge(p)}  ${a.name}${a.vpe?' ('+a.vpe+')':''}, ${a.liefArtNr?'Ihre Nr. '+a.liefArtNr+', ':''}unsere Nr. ${a.nr}`}).join('\n');
 function vANbDet(){
  const n=S.nbs.find(x=>x.id===V.id);if(!n)return vANb();
  const spaet=nbSpaet(n),emp=empfWahl(S.users.find(u=>u.rolle==='mag'&&u.name===n.von)?.id||'');
@@ -2198,23 +2216,82 @@ function ausKorrigieren(id){
 }
 
 /* ===== Admin: Stammdaten ===== */
-let AF={q:'',gruppe:'Alle',lief:'Alle',shop:'Alle'},SEL=new Set();
-const artFilter=()=>S.articles.filter(a=>(!AF.q||(a.name+' '+a.nr).toLowerCase().includes(AF.q.toLowerCase()))&&(AF.gruppe==='Alle'||a.gruppe===AF.gruppe)&&(AF.lief==='Alle'||a.lieferant===AF.lief)&&(AF.shop==='Alle'||(AF.shop==='ja')===a.shop));
+const AF0={q:'',f:'alle',gruppe:'Alle',lief:'Alle',grp:'',was:'',sort:''};
+let AF={...AF0},SEL=new Set(),AWAHL=false;
+const ohneOrt=a=>!ortTeile(a.ort).length,ohneLief=a=>!a.lieferant||a.lieferant==='–',ohneEan=a=>!eanListe(a).length;
+const FEHLT={ort:['Lagerort',ohneOrt],lief:['Lieferant',ohneLief],ean:['Strichcode',ohneEan]};
+const artFehlt=a=>Object.keys(FEHLT).filter(k=>FEHLT[k][1](a));
+const sortCodes=a=>String(a.sortimente||'').split(/[,;\/\s]+/).filter(Boolean);
+const AF_F=[['alle','Alle',a=>a.aktiv!==false],['fehlt','Angaben fehlen',a=>a.aktiv!==false&&artFehlt(a).length>0],['shop','Im Shop',a=>a.aktiv!==false&&a.shop],['inaktiv','Inaktiv',a=>a.aktiv===false]];
+// Suche bei «Alle» findet auch inaktive Artikel, damit nichts unauffindbar ist
+function artFilter(){const w=AF.q.toLowerCase().split(/\s+/).filter(Boolean),f=AF_F.find(x=>x[0]===AF.f)||AF_F[0];
+ return S.articles.filter(a=>{if(!(f[2](a)||(w.length&&f[0]==='alle')))return false;
+  if(AF.gruppe!=='Alle'&&a.gruppe!==AF.gruppe||AF.lief!=='Alle'&&a.lieferant!==AF.lief)return false;
+  if(AF.sort&&!sortCodes(a).includes(AF.sort))return false;
+  if(AF.f==='fehlt'&&AF.was&&!FEHLT[AF.was][1](a))return false;
+  if(AF.grp==='-'?grNamen(a).length:AF.grp&&!einhFuer(a,AF.grp).length)return false;
+  const t=[a.name,a.nr,a.gruppe,a.lieferant,a.liefArtNr,...eanListe(a).map(x=>x.c)].join(' ').toLowerCase();return w.every(x=>t.includes(x))})}
+const einhBtn=(L,attr,nix)=>`<span class="ue">${EINHEITEN.map(e=>`<button ${attr(e)} class="${L.includes(e)?'on':''}" aria-pressed="${L.includes(e)}" ${nix&&nix(e)?'disabled':''}>${L.includes(e)?'✓ ':''}${e}</button>`).join('')}</span>`;
 function vAArtikel(){
- const gr=['Alle',...new Set(S.articles.map(a=>a.gruppe))],li=['Alle',...new Set(S.articles.map(a=>a.lieferant))];
- const list=artFilter(),allSel=list.length&&list.every(a=>SEL.has(a.nr));const P=seite('adm',list,JSON.stringify(AF));
- const opt=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
- return shell('Artikel & Sortiment',S.articles.length+' Artikel · '+S.articles.filter(a=>a.shop).length+' im Sortiment',null,`
- <div class="row"><label class="f" style="flex:2"><span>Suche</span><input id="afq" value="${esc(AF.q)}"></label><label class="f"><span>Produktgruppe</span><select id="afg">${opt(gr,AF.gruppe)}</select></label><label class="f"><span>Lieferant</span><select id="afl">${opt(li,AF.lief)}</select></label><label class="f"><span>Im Sortiment</span><select id="afs">${opt(['Alle','ja','nein'],AF.shop)}</select></label></div>
- <div class="bulk"><b>${SEL.size} gewählt</b><button class="y" data-druck="liste">🖨 QR-Liste</button><button class="y" data-druck="etik">🏷 QR-Etiketten</button><button class="y" data-bulk="shopja">✓ Ins Sortiment</button><button data-bulk="shopnein">Aus Sortiment</button>
- <select id="bl" aria-label="Lieferant zuweisen"><option value="">Lieferant ▾</option>${li.slice(1).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
- <select id="bg" aria-label="Gruppe zuweisen"><option value="">Gruppe ▾</option>${gr.slice(1).map(x=>`<option>${esc(x)}</option>`).join('')}</select>
- <select id="bo" aria-label="Raum zuweisen"><option value="">Lagerort ▾</option>${Object.keys(S.lagerorte).map(x=>`<option>${esc(x)}</option>`).join('')}</select><select id="bu" aria-label="Einheiten für Hauswart festlegen"><option value="">Hauswart-Einheiten ▾</option>${['Stk.','VPE','Palette','Stk.+VPE','VPE+Palette','Stk.+VPE+Palette'].map(x=>`<option value="${x}">${x.replaceAll('+',' / ')}</option>`).join('')}</select>${SEL.size?'<button data-bulk="none">Auswahl leeren</button>':''}</div>
- ${P.navOben}<div class="scroll"><table><tr><th><input type="checkbox" id="selall" ${allSel?'checked':''} aria-label="Alle gefilterten wählen"></th><th>Bild</th><th>Nr.</th><th>Artikel</th><th>Gruppe</th><th>Lieferant</th><th>Lagerort</th><th>Strichcode</th><th>Sortiment</th><th>Hauswart bestellt in</th></tr>
- ${P.teil.map(a=>`<tr class="click ${SEL.has(a.nr)?'sel':''}" data-m="art" data-id="${a.nr}" title="Anklicken zum Bearbeiten" style="${a.aktiv===false?'opacity:.55':''}"><td><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="wählen"></td><td style="font-size:20px"><span class="em" style="width:34px;height:34px">${artBild(a)}</span></td><td>${a.nr}</td><td><b>${esc(a.name)}</b>${a.aktiv===false?' <span class="chip c-rot">inaktiv</span>':''}</td><td>${esc(a.gruppe)}</td><td>${esc(a.lieferant)}</td><td>${ortKurz(a.ort)}</td><td>${eanListe(a).length?'✓ '+eanListe(a).length:'–'}</td><td><button class="chip ${a.shop?'c-ger':''}" data-shoptog="${a.nr}" style="border:0">${a.shop?'ja':'nein'}</button></td><td>${a.shop?`<span class="eseg" role="group" aria-label="Hauswart bestellt in">${EINHEITEN.map(e=>`<button data-hwein="${e}" data-enr="${a.nr}" class="${hwEinh(a).includes(e)?'a':''}" aria-pressed="${hwEinh(a).includes(e)}">${e}</button>`).join('')}</span>`:'<span class="muted">–</span>'}</td></tr>`).join('')}</table></div>${P.nav}${list.length>proSeite()?`<p class="muted">«Alle wählen» in der Kopfzeile nimmt alle ${list.length} gefilterten Artikel, nicht nur diese Seite.</p>`:''}
- <div class="row" style="margin-top:10px"><label class="btn2" style="text-align:center">📥 Artikelstamm aus Access (Excel/CSV)<input type="file" accept=".xlsx,.xls,.csv,text/csv" id="artcsv" hidden></label><button class="btn2" data-neuart>＋ Neuer Artikel</button></div>
- <p class="muted">Zeile anklicken → alle Angaben ansehen und ändern. Häkchen in der Kopfzeile wählt alle gefilterten Artikel.</p>`);
+ const h=modus()==='handy',grT=V.tab==='gr',tabs=`<div class="atabs"><button data-go="aartikel" data-tab="art" class="${grT?'':'on'}">Artikel</button><button data-go="aartikel" data-tab="gr" class="${grT?'on':''}">Nutzergruppen</button></div>`;
+ if(grT)return shell('Artikel & Sortiment','Nutzergruppen',null,tabs+vAGruppen(h));
+ S.articles.length&&SEL.forEach(n=>{if(!art(n))SEL.delete(n)});
+ const wahl=!h||AWAHL||SEL.size>0,akt=S.articles.filter(a=>a.aktiv!==false),un=f=>[...new Set(S.articles.map(f).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+ const list=artFilter(),P=seite('adm',list,JSON.stringify(AF)),codes=[...new Set(S.articles.flatMap(sortCodes))].sort(),alle=list.length>0&&list.every(a=>SEL.has(a.nr)),weg=[...SEL].filter(n=>!list.some(a=>a.nr===n)).length;
+ const sel=(k,lbl,L)=>`<select data-af="${k}" aria-label="${lbl}" class="${AF[k]!==AF0[k]?'an':''}">${L.map(([v,t])=>`<option value="${esc(v)}" ${AF[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+ const gefiltert=['gruppe','lief','grp','was','sort'].some(k=>AF[k]!==AF0[k])||AF.q;
+ const zeile=a=>{const f=artFehlt(a).filter(k=>k!=='ean'||AF.f==='fehlt').map(k=>FEHLT[k][0]),ft=f.length?`<small class="f">${f.join(', ')} fehlt</small>`:'',N=grNamen(a);
+  const recht=a.aktiv===false?'<span class="chip c-rot">inaktiv</span>':!a.shop?'<span class="muted">nur Magazin</span>':`<span class="chip c-ger">Shop</span>${h?'':`<small>${AF.grp&&AF.grp!=='-'?einhFuer(a,AF.grp).join(', '):N.length?esc(N.slice(0,2).join(', '))+(N.length>2?' +'+(N.length-2):''):'keine Nutzergruppe'}</small>`}`;
+  return `<div class="ar at ${wahl?'mw':''} ${SEL.has(a.nr)?'wsel':''}" data-m="art" data-id="${a.nr}">${wahl?`<label class="ck"><input type="checkbox" data-sel="${a.nr}" ${SEL.has(a.nr)?'checked':''} aria-label="${esc(a.name)} wählen"></label>`:''}<span class="em">${artBild(a)}</span><span><button class="nb" data-m="art" data-id="${a.nr}">${esc(a.name)}</button><small>Nr. ${a.nr} · ${h&&!ohneOrt(a)?esc(ortKurz(a.ort)):esc(a.gruppe||'')}</small>${h?ft:''}</span>${h?'':`<span>${esc(ohneLief(a)?'–':a.lieferant)}${ft}</span><span>${esc(ortKurz(a.ort))}</span>`}<span>${recht}</span><span class="p">›</span></div>`};
+ const mehr=`<details class="amenu"><summary aria-label="Weitere Aktionen">⋯</summary><div><label class="btn2" style="text-align:center;margin-top:0">📥 Artikel aus Access laden<input type="file" accept=".xlsx,.xls,.csv,text/csv" id="artcsv" hidden></label><button class="btn2" data-druck="liste">🖨 QR-Liste drucken</button><button class="btn2" data-druck="etik">🏷 QR-Etiketten drucken</button></div></details>`;
+ const opt=(id,lbl,L)=>`<select id="${id}" aria-label="${lbl}"><option value="">${lbl} ▾</option>${L.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`;
+ const leiste=SEL.size?`<div class="abk"><b>${SEL.size} gewählt${weg?`<small>davon ${weg} nicht in dieser Ansicht</small>`:''}</b><button class="y" data-rechte>👥 Bestellrechte</button><details class="amenu"><summary>Mehr ▾</summary><div><button class="btn2" data-bulk="shopja" style="margin-top:0">✓ Ins Sortiment</button><button class="btn2" data-bulk="shopnein">Aus dem Sortiment</button>${opt('bl','Lieferant',un(a=>a.lieferant).filter(x=>x!=='–'))}${opt('bg','Produktgruppe',un(a=>a.gruppe))}${opt('bo','Lagerort',Object.keys(S.lagerorte))}<button class="btn2" data-druck="liste">🖨 QR-Liste</button><button class="btn2" data-druck="etik">🏷 QR-Etiketten</button></div></details><button data-bulk="none" aria-label="Auswahl aufheben">✕</button></div>`:'';
+ return shell('Artikel & Sortiment',akt.length+' aktive Artikel',null,tabs+`<div class="atb"><label class="asrch"><span>🔍</span><input id="afq" value="${esc(AF.q)}" placeholder="${h?'Suchen …':'Name, Nummer, Lieferant oder Strichcode suchen …'}" aria-label="Artikel suchen"></label><button class="btn sm" data-neuart>＋ ${h?'Neu':'Neuer Artikel'}</button>${mehr}</div>
+ <div class="achips">${AF_F.map(([k,t,f])=>`<button data-aff="${k}" class="${AF.f===k?'on':''} ${k==='fehlt'?'rd':''}">${h&&k==='fehlt'?'Fehlt etwas':t}<b>${S.articles.filter(f).length}</b></button>`).join('')}</div>
+ <div class="afl">${AF.f==='fehlt'?sel('was','Was fehlt',[['','Alles, was fehlt'],...Object.entries(FEHLT).map(([k,x])=>[k,x[0]+' fehlt'])]):''}${sel('gruppe','Produktgruppe',[['Alle','Alle Produktgruppen'],...un(a=>a.gruppe).map(x=>[x,x])])}${sel('lief','Lieferant',[['Alle','Alle Lieferanten'],...un(a=>a.lieferant).map(x=>[x,x])])}${sel('grp','Nutzergruppe',[['','Alle Nutzergruppen'],...S.gruppen.map(g=>[g.id,g.name]),['-','Ohne Nutzergruppe']])}${codes.length?sel('sort','Sortiment aus Access',[['','Alle Sortimente (Access)'],...codes.map(x=>[x,'Sortiment '+x])]):''}</div>
+ ${leiste}<div class="awz">${wahl&&list.length?`<label><input type="checkbox" id="selall" ${alle?'checked':''}> Alle ${list.length} wählen</label>`:`<span class="muted">${list.length} Artikel</span>`}${gefiltert?'<button class="awl" data-afweg>Filter zurücksetzen</button>':''}${h&&list.length?`<button class="awl" data-awahl>${wahl?'Fertig':'Mehrere wählen …'}</button>`:''}</div>
+ ${P.navOben}${list.length?`<div class="ab3">${P.teil.map(zeile).join('')}</div>`:`<div class="card muted">${gefiltert?'Nichts gefunden. Filter anpassen oder zurücksetzen.':AF.f==='fehlt'?'✓ Alle Artikel sind vollständig.':'Keine Artikel.'}</div>`}${P.nav}`);
 }
+/* Nutzergruppen verwalten */
+const grLeute=gid=>S.hw.filter(x=>x.grp===gid&&!x.inaktiv);
+// Besteller mit Login, aber ohne Nutzergruppe
+const grOhne=()=>S.hw.filter(x=>!x.inaktiv&&!grp(x.grp)&&S.users.some(u=>u.hw===x.name));
+function vAGruppen(h){const alle=S.articles.filter(a=>a.shop&&a.aktiv!==false).length,O=grOhne();
+ return `<div class="atb"><span class="muted" style="flex:1">${h?'Gilt für alle Artikel der Gruppe.':'Was hier angetippt ist, gilt für alle Artikel der Gruppe. «Palette» wirkt nur bei Artikeln, die es als Palette gibt.'}</span><button class="btn sm" data-grneu>＋ ${h?'Gruppe':'Neue Nutzergruppe'}</button></div>
+ ${O.length?`<div class="warn">⚠️ ${O.length} Besteller ohne Nutzergruppe: ${esc(O.slice(0,3).map(x=>x.name).join(', '))}${O.length>3?' …':''}. Für sie gilt noch die alte Einstellung am Artikel. <button class="lkb" data-grleute="">Jetzt zuteilen ›</button></div>`:''}
+ <div class="gg"><div class="g h"><span>Nutzergruppe</span><span>Darf bestellen in</span><span>Artikel</span><span></span></div>${S.gruppen.map(g=>{const n=S.articles.filter(a=>a.shop&&a.aktiv!==false&&einhFuer(a,g.id).length).length,l=grLeute(g.id).length;
+  return `<div class="g"><span><b>${esc(g.name)}</b><button class="lkb kl" data-grleute="${esc(g.id)}">${l?l+' Besteller':'Besteller zuteilen'} ›</button></span>${einhBtn(g.einh,e=>`data-gre="${e}" data-gid="${esc(g.id)}"`)}<button class="lkb" data-grart="${esc(g.id)}">${n?n+' von '+alle+' Artikeln':'Artikel zuweisen'} ›</button><details class="amenu"><summary aria-label="${esc(g.name)}: weitere Aktionen">⋯</summary><div><button class="btn2" data-grname="${esc(g.id)}" style="margin-top:0">✏️ Umbenennen</button><button class="btn2 warn2" data-grweg="${esc(g.id)}">🗑 Löschen</button></div></details></div>`}).join('')}</div>`}
+const kleinDialog=(html)=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div role="dialog" aria-modal="true">${html}<button class="btn2" data-x>Abbrechen</button></div>`;document.body.append(m);return m};
+function grName(id){const g=grp(id),m=kleinDialog(`<div class="ti">${g?'Nutzergruppe umbenennen':'＋ Neue Nutzergruppe'}</div><label class="f"><span>Name</span><input id="grn" maxlength="40" value="${esc(g?.name||'')}"></label><button class="btn" data-ok>${g?'Speichern':'Anlegen'}</button>`);
+ const ok=()=>{const n=m.querySelector('#grn').value.trim();if(!n){toast('Bitte einen Namen eingeben');return}if(S.gruppen.some(x=>x!==g&&x.name.toLowerCase()===n.toLowerCase())){toast('Diese Gruppe gibt es schon');return}
+  if(g)g.name=n;else S.gruppen.push({id:'g'+Date.now().toString(36),name:n,einh:['Stk.']});m.remove();save();render();toast(g?'Umbenannt':'✓ '+n+' angelegt. Jetzt Einheiten und Artikel festlegen')};
+ m.querySelector('[data-ok]').onclick=ok;const i=m.querySelector('#grn');i.onkeydown=e=>{if(e.key==='Enter')ok()};i.focus()}
+function grLoeschen(id){const g=grp(id),l=S.hw.filter(x=>x.grp===id).length;if(!g)return;
+ if(l){toast('Zuerst die '+l+' Besteller in eine andere Gruppe umteilen');return}
+ const m=kleinDialog(`<div class="ti">Nutzergruppe löschen?</div><p><b>${esc(g.name)}</b> und ihre Bestellrechte bei allen Artikeln werden gelöscht. Bestellungen bleiben erhalten.</p><button class="btn" data-ok style="background:var(--rot);color:#fff">Löschen</button>`);
+ m.querySelector('[data-ok]').onclick=()=>{S.gruppen=S.gruppen.filter(x=>x!==g);S.articles.forEach(a=>{if(a.gr&&id in a.gr)grSetzen(a,id,false)});if(AF.grp===id)AF.grp='';m.remove();save();render();toast('Gelöscht')}}
+// Besteller zuteilen: für eine Gruppe ankreuzen, oder alle ohne Gruppe verteilen
+function grBesteller(id){const g=grp(id),L=(g?S.hw.filter(x=>!x.inaktiv):grOhne()).slice().sort((a,b)=>((b.grp===id)-(a.grp===id))*(g?1:0)||a.name.localeCompare(b.name,'de'));
+ const m=kleinDialog(`<div class="ti">${g?'Besteller: '+esc(g.name):'Besteller ohne Nutzergruppe'}</div>${g&&!S.articles.some(a=>a.shop&&einhFuer(a,id).length)?'<div class="warn">Diese Gruppe hat noch keine Artikel. Wer jetzt zugeteilt wird, sieht einen leeren Shop.</div>':''}<div class="search"><span>🔍</span><input id="grq" placeholder="Name suchen …" aria-label="Name suchen"></div>
+ <div class="objwahl">${L.map((x,i)=>`<label data-on="${esc(x.name.toLowerCase())}">${g?`<input type="checkbox" data-i="${i}" ${x.grp===id?'checked':''}>`:''}<span>${esc(x.name)}${g&&x.grp!==id&&grp(x.grp)?` <small class="muted">jetzt ${esc(grp(x.grp).name)}</small>`:''}</span>${g?'':`<select data-i="${i}" aria-label="Nutzergruppe für ${esc(x.name)}"><option value="">– wählen –</option>${S.gruppen.map(y=>`<option value="${esc(y.id)}">${esc(y.name)}</option>`).join('')}</select>`}</label>`).join('')||'<p class="muted" style="padding:10px">Alle Besteller haben eine Nutzergruppe.</p>'}</div><button class="btn" data-ok>Speichern</button>`);
+ m.querySelector('#grq').oninput=e=>m.querySelectorAll('.objwahl label').forEach(l=>l.style.display=l.dataset.on.includes(e.target.value.toLowerCase())?'':'none');
+ m.querySelector('[data-ok]').onclick=()=>{let n=0;m.querySelectorAll('[data-i]').forEach(x=>{const alt=L[+x.dataset.i],hw=S.hw.find(y=>y.name===alt.name);if(!hw)return;const neu=g?(x.checked?id:hw.grp===id?'':hw.grp||''):x.value||hw.grp||'';if(neu===(hw.grp||''))return;n++;if(neu)hw.grp=neu;else delete hw.grp});
+  m.remove();save();render();toast(n?n+' Besteller geändert':'Nichts geändert')}}
+// Bestellrechte für alle gewählten Artikel: pro Gruppe unverändert, aktiv oder aus
+function rechteDialog(){const A=S.articles.filter(a=>SEL.has(a.nr));if(!A.length)return;const pal=A.filter(hatPalette).length,neu=A.filter(a=>!a.shop).length,W={};S.gruppen.forEach(g=>W[g.id]={s:0,L:[...g.einh]});
+ const m=kleinDialog(`<div class="ti">Bestellrechte für ${A.length} Artikel</div><div class="gt rd"></div><p class="muted" style="margin:0 0 10px">${pal===A.length?'Alle gewählten Artikel gibt es als Palette.':pal?`Palette gibt es bei ${pal} von ${A.length} Artikeln. Bei den anderen wird sie nicht angeboten.`:'Keiner der gewählten Artikel hat eine Palette.'}${neu?` ${neu} Artikel ${neu===1?'ist':'sind'} noch nicht im Sortiment. Mit «aktiv» ${neu===1?'kommt er':'kommen sie'} dazu.`:''}</p><button class="btn" data-ok>Für ${A.length} Artikel speichern</button>`);
+ m.firstElementChild.classList.add('breit');const box=m.querySelector('.gt');
+ const mal=()=>{box.innerHTML=S.gruppen.map(g=>{const w=W[g.id],n=A.filter(a=>einhFuer(a,g.id).length).length;return `<div class="g ${w.s===1?'':'off'}"><span><b>${esc(g.name)}</b><small>jetzt bei ${n} von ${A.length} aktiv</small></span><span class="s3">${['unverändert','aktiv','aus'].map((t,i)=>`<button data-g="${esc(g.id)}" data-s="${i}" class="${i===w.s?'on':''}" aria-pressed="${i===w.s}">${t}</button>`).join('')}</span>${einhBtn(w.L,e=>`data-g="${esc(g.id)}" data-e="${e}"`,e=>e==='Palette'&&!pal)}</div>`}).join('')};mal();
+ m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=W[b.dataset.g];
+  if(b.dataset.s){w.s=+b.dataset.s;mal();return}
+  if(b.dataset.e){const x=b.dataset.e;w.L=w.L.includes(x)?w.L.filter(y=>y!==x):[...w.L,x];mal();return}
+  if(b.dataset.ok===undefined)return;
+  const T=S.gruppen.filter(g=>W[g.id]?.s);if(!T.length){toast('Bitte bei mindestens einer Gruppe «aktiv» oder «aus» wählen');return}
+  const leer=T.find(g=>W[g.id].s===1&&!W[g.id].L.length);if(leer){toast(leer.name+': bitte mindestens eine Einheit antippen');return}
+  const an=T.some(g=>W[g.id].s===1);
+  // Die Daten können inzwischen live geändert worden sein, darum die Artikel frisch holen
+  A.forEach(x=>{const a=art(x.nr);if(!a)return;T.forEach(g=>grSetzen(a,g.id,W[g.id].s===1,W[g.id].L));if(an)a.shop=true});
+  m.remove();SEL.clear();AWAHL=false;save();render();toast('✓ Bestellrechte für '+A.length+' Artikel gespeichert')})}
 /* Filter für «Bezüger & Objekte»: Suche, Status (aktiv/inaktiv), Kostenstelle, Herkunft bzw. Hauswart; seitenweise */
 let BZ={q:'',st:'alle',ks:'alle',her:'alle',hw:'alle'};
 // Mehrfachzuweisung: angekreuzte Objekte (Namen) in «Bezüger & Objekte» › Objekte
@@ -2376,7 +2453,7 @@ function shVorschau(n){
  const namen=h&&!h.inaktiv?hwObj(h):[],std=h?.objekt;
  return {name:n,favs:[],neu:[],objekte:[...namen].sort((a,b)=>(b===std)-(a===std)).map(x=>S.objekte.find(o=>o.name===x)).filter(o=>o&&!o.inaktiv).map(o=>({name:o.name,ks:o.ks||''})),
   orders:uid?S.orders.filter(o=>o.hwUid===uid).map(o=>({...o,pos:[...o.pos,...(o.gestrichen||[])]})).sort((a,b)=>(b.log?.[0]?.t||0)-(a.log?.[0]?.t||0)):[],
-  artikel:S.articles.filter(a=>a.shop&&a.aktiv!==false).map(a=>({...a,einh:hwEinh(a)})).sort((a,b)=>a.gruppe===b.gruppe?a.name.localeCompare(b.name,'de'):(a.gruppe||'').localeCompare(b.gruppe||'','de'))};
+  artikel:S.articles.map(a=>({...a,einh:hwDarf(a,h)})).filter(a=>a.einh.length).sort((a,b)=>a.gruppe===b.gruppe?a.name.localeCompare(b.name,'de'):(a.gruppe||'').localeCompare(b.gruppe||'','de'))};
 }
 // Stand auffrischen: jede Minute, solange die App sichtbar ist
 function hwTakt(){clearInterval(SHT);SHT=setInterval(async()=>{if(!echtHw()||document.visibilityState!=='visible')return;try{const alt=JSON.stringify([SH.orders,SH.neu,SH.objekte]);await hwLaden(false);if(alt!==JSON.stringify([SH.orders,SH.neu,SH.objekte]))liveRender()}catch(e){}},60e3)}
@@ -2492,6 +2569,17 @@ async function shopKlick(d,b){
 }
 /* Admin: In welchen Einheiten darf der Hauswart einen Artikel bestellen? (a.hwEinh; leer = Standard-Einheit aus Access) */
 const hwEinh=a=>a.hwEinh?.length?a.hwEinh:[EINHEITEN.includes(a.einheit)?a.einheit:'Stk.'];
+/* Bestellrechte pro Nutzergruppe. Artikel: a.gr={Gruppe:true} = Einheiten der Gruppe, {Gruppe:['VPE']} = Ausnahme, fehlt = aus.
+   Der Server prüft gleich (hw_einheiten_fuer in supabase/hauswart.sql). Änderungen immer an beiden Orten machen. */
+const grp=id=>S.gruppen.find(g=>g.id===id);
+const hatPalette=a=>!!(+a.palVpe||String(a.palText||'').trim());
+const einhFuer=(a,gid)=>{const g=grp(gid),x=a.gr?.[gid];return g&&x?(Array.isArray(x)?x:g.einh).filter(e=>e!=='Palette'||hatPalette(a)):[]};
+// Was darf dieser Hauswart bestellen? Ohne Nutzergruppe gilt die Einstellung am Artikel für alle.
+const hwDarf=(a,h)=>!a.shop||a.aktiv===false?[]:h?.grp?einhFuer(a,h.grp):hwEinh(a);
+const grNamen=a=>S.gruppen.filter(g=>einhFuer(a,g.id).length).map(g=>g.name);
+// Recht setzen: gleich wie die Gruppe → erbt weiter von der Gruppe, sonst Ausnahme
+function grSetzen(a,gid,an,L){a.gr={...(a.gr||{})};if(!an){delete a.gr[gid];if(!Object.keys(a.gr).length)delete a.gr;return}
+ const g=grp(gid);a.gr[gid]=!L||EINHEITEN.every(e=>L.includes(e)===g.einh.includes(e)||(e==='Palette'&&!hatPalette(a)))?true:EINHEITEN.filter(e=>L.includes(e))}
 function hwEinhSetzen(a,L){L=EINHEITEN.filter(e=>L.includes(e));if(!L.length)return false;a.hwEinh=L;return true}
 // Auftrag, der noch beim Admin liegt: Mengen und Einheiten anpassen. p.best merkt sich, was bestellt war
 function hwPosAendern(o,i,neu){const p=o.pos[i],alt=p.menge+' '+p.einheit;if(!p.best)p.best=alt;Object.assign(p,neu);if(p.best===p.menge+' '+p.einheit)delete p.best;save();render()}
@@ -2618,7 +2706,7 @@ function trefferBlatt(a,ctx){
   if(d.se){einh=d.se;draw();return}
   if(d.nach){ziel=d.nach;draw();return}
   if(d.weiter!==undefined){m.remove();scanStart(ctx);return}
-  if(d.ansehen!==undefined){m.remove();if(isAdm()){AF.q=String(a.nr);go('aartikel')}else go('martikel',{nr:a.nr});return}
+  if(d.ansehen!==undefined){m.remove();if(isAdm()){AF={...AF0,q:String(a.nr)};go('aartikel')}else go('martikel',{nr:a.nr});return}
   if(d.rein){if(!v&&!pal){toast('Bitte eine Menge wählen');return}
    if(ziel==='aus'){if(!v){toast('Bitte eine Menge wählen');return}const c=ausKorb();let x=c.find(y=>y.artnr==a.nr&&y.einh===einh);if(!x){x={artnr:a.nr,menge:0,einh};c.push(x)}x.menge+=v;save()}
    else{const c=S.cart[ziel];let x=c.find(y=>y.artnr==a.nr);if(!x){x={artnr:a.nr,vpe:0,pal:0};c.push(x)}x.vpe=(x.vpe||0)+v;x.pal=(x.pal||0)+pal;save()}
@@ -2729,6 +2817,12 @@ function mDatensatz(m=V.m){if(!m||m.neu)return null;
  if(m.t==='art')return art(m.id);if(m.t==='obj')return S.objekte.find(o=>o.name===m.id);
  if(m.t==='hw')return S.hw.find(h=>h.name===m.id);return S.ks.find(k=>String(k.nr)===String(m.id))}
 function regalOptionen(raum,akt){return Object.keys(S.lagerorte[raum]||{}).map(g=>`<option ${g===akt?'selected':''}>${esc(g)}</option>`).join('')}
+// Artikel-Maske: Wer darf diesen Artikel bestellen?
+function mRechte(a){const p=hatPalette(a);
+ return `<div class="msec">Wer darf diesen Artikel bestellen?</div><label class="mchk"><input type="checkbox" id="m_shop" ${a.shop?'checked':''}> Im Sortiment (Shop)</label>${p?'':'<p class="muted" style="margin:0 0 6px">Von diesem Artikel gibt es keine Palette. Gibt es doch eine, unten bei «Menge» das Feld «Palette à (VPE)» ausfüllen.</p>'}
+ <div class="gt"><div class="g h"><span>Nutzergruppe</span><span>Bestellen</span><span>Erlaubte Einheiten</span></div>${S.gruppen.map(g=>{const x=a.gr?.[g.id],L=x?einhFuer(a,g.id):g.einh;
+ return `<div class="g" data-gr="${esc(g.id)}"><span><b>${esc(g.name)}</b>${Array.isArray(x)?'<small>Ausnahme bei diesem Artikel</small>':''}</span><label class="swt"><input type="checkbox" class="m_gr" ${x?'checked':''} aria-label="${esc(g.name)} darf bestellen"><i></i></label><span class="ue">${EINHEITEN.map(e=>`<label><input type="checkbox" class="m_ge" value="${e}" ${L.includes(e)&&(e!=='Palette'||p)?'checked':''} ${e==='Palette'&&!p?'disabled':''}><span>${e}</span></label>`).join('')}</span></div>`}).join('')}</div>
+ <details class="ohg"><summary>Besteller ohne Nutzergruppe</summary><div class="hwein">${EINHEITEN.map(x=>`<label class="mchk"><input type="checkbox" class="m_hwein" value="${x}" ${hwEinh(a).includes(x)?'checked':''}> ${x}</label>`).join('')}</div></details>`}
 function vMaske(){
  const m=V.m,e=mDatensatz(m);if(!m.neu&&!e){delete V.m;return ''}
  let kopf='',body='';
@@ -2737,6 +2831,7 @@ function vMaske(){
   kopf=`<div class="mbild" id="m_bildvor">${bild}</div><div class="mt"><small>Artikel Nr. ${a.nr} · ${esc(mHer(a))}</small><b>${esc(a.name)}</b>
    <span class="mbk"><label class="att">📷 Bild ändern<input type="file" accept="image/*" id="m_bild" hidden></label>${a.bildEigen||MBILD?'<button class="att" data-mbildweg>Eigenes Bild entfernen</button>':''}</span></div>`;
   body=`<div class="row"><label class="f" style="flex:2"><span>Bezeichnung</span><input id="m_name" value="${esc(a.name)}"></label>${mFeld('m_info','Info / Zusatz',a.info)}</div>
+  ${mRechte(a)}
   <div class="mcols"><div><div class="msec">Einkauf</div>${mFeld('m_lief','Lieferant',a.lieferant,'list="dl_lief"')}
    <div class="row">${mFeld('m_lnr','Art.-Nr. Lieferant',a.liefArtNr)}${mFeld('m_preis','Preis CHF',a.preis,'inputmode="decimal"')}</div>
    <div class="msec">Menge</div><div class="row">${mFeld('m_einh','Einheit',a.einheit,'list="dl_einh"')}${mFeld('m_vpe','VPE-Text',a.vpe)}</div>
@@ -2749,8 +2844,7 @@ function vMaske(){
    ${eanListe(a).length?eanListe(a).map(x=>`<span class="ean">${esc(x.c)}<small>${esc(x.von||'')}${x.t?' · '+dch(x.t):''}</small><button class="att" data-eandel="${a.nr}|${esc(x.c)}" aria-label="Strichcode entfernen">✕</button></span>`).join(''):'<span class="muted">Noch kein Strichcode zugeordnet.</span>'}
    <button class="att" data-lern="${a.nr}">🏷 Strichcode scannen</button></div></div></div></div>
   <div class="msec">Status</div>${statusWahl(a.aktiv===false,'Inaktive Artikel sieht der Magaziner nicht mehr.')}
-  <label class="mchk"><input type="checkbox" id="m_shop" ${a.shop?'checked':''}> Im Sortiment (Shop)</label><label class="mchk"><input type="checkbox" id="m_fav" ${a.fav?'checked':''}> ⭐ Favorit (Magazin)</label>
-  <div class="msec">Hauswart darf bestellen in</div><div class="hwein">${EINHEITEN.map(x=>`<label class="mchk"><input type="checkbox" class="m_hwein" value="${x}" ${hwEinh(a).includes(x)?'checked':''}> ${x}</label>`).join('')}</div><p class="muted" style="margin:0 0 6px">Mehrere angekreuzt: Der Hauswart wählt im Shop selbst. Gilt nur für Artikel im Sortiment.</p>
+  <label class="mchk"><input type="checkbox" id="m_fav" ${a.fav?'checked':''}> ⭐ Favorit (Magazin)</label>
   ${mListe('dl_lief',S.articles.map(x=>x.lieferant))}${mListe('dl_einh',S.articles.map(x=>x.einheit))}${mListe('dl_grp',S.articles.map(x=>x.gruppe))}`}
  if(m.t==='obj'){const o=e||{name:'',ks:'',kurz:'',nr:null};const hws=new Set(S.hw.filter(h=>o.name&&hwObj(h).includes(o.name)).map(h=>h.name));
   const ksL=S.ks.some(k=>String(k.nr)===String(o.ks))||!o.ks?S.ks:[{nr:o.ks,name:'(nicht in der Liste)'},...S.ks];
@@ -2768,6 +2862,7 @@ function vMaske(){
   const bez=e?S.ausg.filter(a=>a.hw===h.name).slice(0,5):[];
   kopf=`<div class="mbild" style="font-size:26px;font-weight:bold">${esc(h.name?h.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'👤')}</div><div class="mt"><small>${m.neu?'Neuer Hauswart':'Hauswart · '+esc(mHer(h))}</small><b>${esc(h.name||'Neuer Hauswart')}</b></div>`;
   body=`${mFeld('m_name','Name',h.name)}${mFeld('m_funk','Funktion (optional)',h.funktion)}${mFeld('m_kz','Kürzel für Shop-Bestellungen'+(e?'':' (leer = Vorschlag)'),e?hwKz(h):'')}
+  <label class="f"><span>Nutzergruppe für den Shop</span><select id="m_hwgr"><option value="">– keine –</option>${S.gruppen.map(g=>`<option value="${esc(g.id)}" ${h.grp===g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
   <div class="msec">Status</div>${statusWahl(h.inaktiv,'Nur aktive Hauswarte sieht der Magaziner bei der Ausgabe.')}
   <div class="msec">Objekte <span class="muted" id="objn" style="text-transform:none">${gew.size} gewählt</span></div><div class="search"><span>🔍</span><input id="hwobjq" placeholder="Objekt suchen …" aria-label="Objekt suchen"></div>
   <div class="objwahl">${[...S.objekte].sort((a,b)=>(gew.has(b.name)-gew.has(a.name))||a.name.localeCompare(b.name,'de')).map(o=>`<label data-on="${esc(o.name.toLowerCase())}"><input type="checkbox" class="hwo" value="${esc(o.name)}" ${gew.has(o.name)?'checked':''}><span>${esc(o.name)} <small class="muted">KS ${esc(o.ks||'–')}</small></span><span class="std"><input type="radio" name="hwstd" value="${esc(o.name)}" ${o.name===std?'checked':''}>Standard</span></label>`).join('')}</div>
@@ -2787,11 +2882,16 @@ const mInaktiv=()=>document.querySelector('input[name=m_status]:checked')?.value
 function mSpeichern(){const m=V.m,e=mDatensatz(m);
  if(m.t==='art'){const a=e;const name=mWert('m_name');if(!name){toast('Bitte Bezeichnung eingeben');return}
   const he=[...document.querySelectorAll('.m_hwein:checked')].map(x=>x.value);if(!he.length){toast('Bitte mindestens eine Einheit für den Hauswart ankreuzen');return}
+  const re=[...document.querySelectorAll('.maske .gt [data-gr]')].map(z=>({g:grp(z.dataset.gr),an:z.querySelector('.m_gr').checked,L:[...z.querySelectorAll('.m_ge:checked')].map(x=>x.value)})).filter(x=>x.g);
+  // Palette war gesperrt: Entspricht der Rest der Gruppe, erbt der Artikel auch eine neu erfasste Palette
+  if(!hatPalette(a))re.forEach(x=>{if(x.g.einh.includes('Palette')&&['Stk.','VPE'].every(e=>x.L.includes(e)===x.g.einh.includes(e)))x.L.push('Palette')});
+  const leer=re.find(x=>x.an&&!x.L.length&&x.g.einh.some(e=>e!=='Palette'||hatPalette(a)));if(leer){toast(leer.g.name+': bitte mindestens eine Einheit antippen oder ausschalten');return}
   if(JSON.stringify(he)!==JSON.stringify(hwEinh(a)))a.hwEinh=he;
   const raum=mWert('m_raum');
   Object.assign(a,{name,info:mWert('m_info'),lieferant:mWert('m_lief')||'–',liefArtNr:mWert('m_lnr'),preis:mWert('m_preis').replace(',','.'),einheit:mWert('m_einh'),vpe:mWert('m_vpe'),
    palVpe:+mWert('m_palvpe')||0,palText:mWert('m_paltext'),gruppe:mWert('m_grp')||'Sonstiges',emo:mWert('m_emo')||'📦',sortimente:mWert('m_sort'),
    ort:raum?[raum,mWert('m_regal'),mWert('m_fach')||'1'].join('|'):'',shop:$('#m_shop').checked,fav:$('#m_fav').checked,aktiv:!mInaktiv()});
+  re.forEach(x=>grSetzen(a,x.g.id,x.an,x.L.length?x.L:null));
   if(MBILD!==null){if(MBILD)a.bildEigen=MBILD;else delete a.bildEigen}
   if(!a.neu)a.geaendert=true}
  if(m.t==='obj'){const name=mWert('m_name');if(!name){toast('Bitte Objektname eingeben');return}
@@ -2813,6 +2913,7 @@ function mSpeichern(){const m=V.m,e=mDatensatz(m);
   let std=document.querySelector('input[name=hwstd]:checked')?.value;if(!L.includes(std))std=L[0];
   const neu={...(e||{neu:true}),name:n,funktion:mWert('m_funk'),objekt:std,objekte:[std,...L.filter(x=>x!==std)],inaktiv:mInaktiv()};
   if(kzFest)neu.kuerzel=kz;else delete neu.kuerzel;
+  if(mWert('m_hwgr'))neu.grp=mWert('m_hwgr');else delete neu.grp;
   if(e&&!e.neu)neu.geaendert=true;if(e)S.hw[S.hw.indexOf(e)]=neu;else S.hw.push(neu);
   // Hat dieser Hauswart ein Login, zieht der neue Name dort nach
   if(e&&e.name!==n&&S.users.some(u=>u.hw===e.name))// Beim Admin mit eigenem Besteller-Profil bleibt der Anmelde-Name, nur die Verknüpfung zieht nach
@@ -2864,7 +2965,7 @@ function hwWahl(h,obj){const o=S.objekte.find(x=>x.name===obj);const kopf={hw:h.
  if(AUF()){S.aufKopf=kopf;S.hwRecent=[h.name,...(S.hwRecent||[]).filter(n=>n!==h.name)].slice(0,8);hwQ='';listQ='';listGrp='';save();go('aauferf',{step:2});return}
  if(V.wechsel)S.ausKopf=kopf;else ausNeu(kopf);S.hwRecent=[h.name,...(S.hwRecent||[]).filter(n=>n!==h.name)].slice(0,8);hwQ='';listQ='';listGrp='';save();go('mausgabe',{step:2})}
 document.addEventListener('click',async e=>{
- const b=e.target.closest('button,[data-go],tr[data-go],tr[data-m],tr[data-wsel]');if(!b||b.closest('.modal:not(.maske)')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
+ const b=e.target.closest('button,[data-go],tr[data-go],tr[data-m],div[data-m],tr[data-wsel]');if(!b||b.closest('.modal:not(.maske)')&&!b.hasAttribute('data-x')&&!b.dataset.file&&!b.dataset.copy)return;const d=b.dataset;
  if(d.x!==undefined){if(b.closest('.maske')){delete V.m;MBILD=null;render()}else b.closest('.modal')?.remove();return}
  // Scannen, Strichcodes, Drucken, Schalter
  if(d.zurueck!==undefined){zurueck();return}
@@ -2875,7 +2976,7 @@ document.addEventListener('click',async e=>{
  if(d.eandel){const [nr,...c]=d.eandel.split('|');const a=art(nr);if(a){a.ean=eanListe(a).filter(e=>e.c!==c.join('|'));save();toast('Strichcode entfernt')}render();return}
  // Bearbeiten-Maske (Admin)
  if(d.m&&b.tagName==='BUTTON'&&d.id&&!b.closest('tr')&&isAdm()){V.m={t:d.m,id:d.id};MBILD=null;render();return}
- if(d.m&&b.tagName==='TR'){if(e.target.closest('input,select,label'))return;V.m={t:d.m,id:d.id};MBILD=null;render();return}
+ if(d.m&&(b.tagName==='TR'||b.classList.contains('at'))){if(e.target.closest('input,select,label'))return;V.m={t:d.m,id:d.id};MBILD=null;render();return}
  if(d.mneu){if(d.mneu==='art'){neuerArtikel();return}V.m={t:d.mneu,neu:true};MBILD=null;render();return}
  if(d.msave!==undefined){mSpeichern();return}
  if(d.mdel!==undefined){mLoeschen();return}
@@ -3022,8 +3123,18 @@ document.addEventListener('click',async e=>{
  if(d.ausacc){S.ausg.find(x=>x.id===d.ausacc).inAccess=true;save();zurueck();return}
  if(d.korr!==undefined&&isAdm()){V.korr=+d.korr;render();return}
  if(d.korrok){ausKorrigieren(d.korrok);return}
- if(d.bulk){if(d.bulk==='none')SEL.clear();else{if(!SEL.size){toast('Zuerst Artikel wählen');return}S.articles.forEach(a=>{if(SEL.has(a.nr))a.shop=d.bulk==='shopja'});toast(SEL.size+' Artikel '+(d.bulk==='shopja'?'ins Sortiment':'aus dem Sortiment'));save()}render();return}
- if(d.shoptog){const a=art(d.shoptog);a.shop=!a.shop;save();render();return}
+ if(d.bulk){if(d.bulk==='none'){SEL.clear();AWAHL=false}else{S.articles.forEach(a=>{if(SEL.has(a.nr))a.shop=d.bulk==='shopja'});toast(SEL.size+' Artikel '+(d.bulk==='shopja'?'ins Sortiment':'aus dem Sortiment'));save()}render();return}
+ // Artikel & Sortiment: Filter, Auswahl, Nutzergruppen
+ if(d.aff){AF.f=d.aff;AF.was='';render();return}
+ if(d.afweg!==undefined){AF={...AF0,f:AF.f};render();return}
+ if(d.awahl!==undefined){if(AWAHL||SEL.size){AWAHL=false;SEL.clear()}else AWAHL=true;render();return}
+ if(d.rechte!==undefined&&isAdm()){rechteDialog();return}
+ if(d.grneu!==undefined&&isAdm()){grName();return}
+ if(d.grname&&isAdm()){grName(d.grname);return}
+ if(d.grweg&&isAdm()){grLoeschen(d.grweg);return}
+ if(d.grleute!==undefined&&isAdm()){grBesteller(d.grleute);return}
+ if(d.grart&&isAdm()){const n=S.articles.some(a=>einhFuer(a,d.grart).length);AF={...AF0,grp:n?d.grart:''};if(!n){AWAHL=true;toast('Artikel ankreuzen, dann «Bestellrechte»')}go('aartikel',{tab:'art'});return}
+ if(d.gre&&isAdm()){const g=grp(d.gid),L=g.einh.includes(d.gre)?g.einh.filter(e=>e!==d.gre):EINHEITEN.filter(e=>g.einh.includes(e)||e===d.gre);if(!L.length){toast('Mindestens eine Einheit muss bleiben');return}g.einh=L;save();render();toast(g.name+' darf bestellen: '+L.join(', '));return}
  if(d.neuart!==undefined){neuerArtikel();return}
  // Hauswarte verwalten (Admin)
  if(d.hwedit){V.hwEdit=d.hwedit;render();$('#vn')?.scrollIntoView({block:'center'});return}
@@ -3054,7 +3165,7 @@ document.addEventListener('click',async e=>{
   o.pos=o.pos.filter(p=>p.menge>0);melden('mag','Neue Bestellung',o.nr+' · '+o.objekt+' · '+o.pos.length+' Positionen'+(t?' · '+t:''),['order',o.id],false,an);zurueck();return}
  if(d.hwablehnen!==undefined&&isAdm()){const o=S.orders.find(x=>x.id===V.id),g=$('#hwgrund').value.trim();if(!o||o.status!=='hwneu')return;if(!g){toast('Bitte einen Grund eingeben');return}
   o.status='abgelehnt';o.absage=g;log(o,'abgelehnt: '+g);save();toast('Abgelehnt. Der Hauswart bekommt eine Meldung.');go('aeingang');return}
- if(d.hwein){const a=art(d.enr),L=hwEinh(a);if(!hwEinhSetzen(a,L.includes(d.hwein)?L.filter(e=>e!==d.hwein):[...L,d.hwein]))toast('Mindestens eine Einheit muss bleiben');save();render();return}
+
  if(d.zugang){b.disabled=true;const r=await zugangFn({aktion:'erstellen',user_id:d.zugang});if(!r){b.disabled=false;return}ZUGANG[d.zugang]={link:zugangLink(r.token),bis:r.gueltig_bis};await benutzerLaden();go('abenutzer',{id:d.zugang});return}
  if(d.sperr){if(!confirm('Alle Geräte dieser Person sperren? Danach braucht sie einen neuen Zugang.'))return;const r=await zugangFn({aktion:'sperren',user_id:d.sperr});if(!r)return;delete ZUGANG[d.sperr];await benutzerLaden();toast('Geräte gesperrt, neuer Zugang nötig');render();return}
  if(d.permail){const z=ZUGANG[d.permail],u=S.users.find(x=>x.id===d.permail);if(!z)return;location.href='mailto:?subject='+encodeURIComponent('Zugang Magazin HBA')+'&body='+encodeURIComponent('Hallo '+(u?.name||'')+'\n\nMit diesem Link richtest du dein Handy für die App «Magazin HBA» ein. Er ist einmal verwendbar und gültig bis '+dch(z.bis)+' '+zeit(z.bis)+'.\n\n'+z.link+'\n\nTipp: Danach in Safari «Teilen › Zum Home-Bildschirm» wählen.\n');return}
@@ -3097,7 +3208,7 @@ async function artikelImport(file){
  const ki=zeilen.findIndex(r=>r.some(c=>/^(Art\.?-?Nr\.?|ArtikelNr|Nr)$/i.test(String(c).trim())));
  if(ki<0){toast('Keine Spalte «Art.-Nr.» gefunden');return}
  const K=zeilen[ki].map(c=>String(c).trim());const sp=(...n)=>K.findIndex(k=>n.includes(k));
- const c={nr:sp('Art.-Nr.','ArtikelNr','Nr'),name:sp('Bezeichnung'),gruppe:sp('Gruppe'),lief:sp('Lieferant'),einheit:sp('Standard-einheit','Einheit'),stk:sp('Stk.-Text'),vpe:sp('VPE-Text'),pal:sp('Paletten-Text'),info:sp('Info / Masse'),inhalt:sp('Inhalt'),lan:sp('Lief.-Art.-Nr.'),sort:sp('Sortimente'),ortmv:sp('Lagerort MV'),best:sp('Bestellbar'),aktiv:sp('Aktiv'),bild:sp('Bilddatei')};// hwEinh (Einheiten für Hauswarte) bleibt beim Import erhalten
+ const c={nr:sp('Art.-Nr.','ArtikelNr','Nr'),name:sp('Bezeichnung'),gruppe:sp('Gruppe'),lief:sp('Lieferant'),einheit:sp('Standard-einheit','Einheit'),stk:sp('Stk.-Text'),vpe:sp('VPE-Text'),pal:sp('Paletten-Text'),info:sp('Info / Masse'),inhalt:sp('Inhalt'),lan:sp('Lief.-Art.-Nr.'),sort:sp('Sortimente'),ortmv:sp('Lagerort MV'),best:sp('Bestellbar'),aktiv:sp('Aktiv'),bild:sp('Bilddatei')};// hwEinh und gr (Bestellrechte) bleiben beim Import erhalten
  const w=(r,k)=>c[k]>=0?String(r[c[k]]??'').trim():'';
  let neu=0,akt=0;
  zeilen.slice(ki+1).forEach(r=>{const nr=parseInt(w(r,'nr'));const name=w(r,'name');if(!nr||!name)return;
@@ -3150,13 +3261,14 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='listgrp'){listGrp=t.value;listQ='';render();window.scrollTo(0,0);return}
  if(t.id==='or'){const a=art(V.nr);a.ort=[t.value,Object.keys(S.lagerorte[t.value])[0],'1'].join('|');render()}
  if(t.id==='og'){const a=art(V.nr);a.ort=[$('#or').value,t.value,'1'].join('|');render()}
- if(t.id==='afg'){AF.gruppe=t.value;render()}if(t.id==='afl'){AF.lief=t.value;render()}if(t.id==='afs'){AF.shop=t.value;render()}
+ if(t.dataset.af){AF[t.dataset.af]=t.value;render();return}
+ if(t.classList.contains('m_gr')&&t.checked&&$('#m_shop'))$('#m_shop').checked=true;
  if(t.id==='efz'){EF.zeit=t.value;render()}if(t.id==='efa'){EF.art=t.value;render()}if(t.id==='efc'){EF.acc=t.value;render()}
  if(t.dataset.esel){t.checked?ESEL.add(t.dataset.esel):ESEL.delete(t.dataset.esel);render()}
  if(t.dataset.sel){const n=+t.dataset.sel;t.checked?SEL.add(n):SEL.delete(n);render()}
  if(t.id==='selall'){artFilter().forEach(a=>t.checked?SEL.add(a.nr):SEL.delete(a.nr));render()}
- if(['bl','bg','bo','bu'].includes(t.id)&&t.value){if(!SEL.size){toast('Zuerst Artikel wählen');t.value='';return}
-  S.articles.forEach(a=>{if(!SEL.has(a.nr))return;if(t.id==='bl')a.lieferant=t.value;if(t.id==='bg')a.gruppe=t.value;if(t.id==='bu')hwEinhSetzen(a,t.value.split('+'));if(t.id==='bo'){const r=Object.keys(S.lagerorte[t.value])[0];a.ort=[t.value,r,'1'].join('|')}});
+ if(['bl','bg','bo'].includes(t.id)&&t.value){if(!SEL.size){toast('Zuerst Artikel wählen');t.value='';return}
+  S.articles.forEach(a=>{if(!SEL.has(a.nr))return;if(t.id==='bl')a.lieferant=t.value;if(t.id==='bg')a.gruppe=t.value;if(t.id==='bo'){const r=Object.keys(S.lagerorte[t.value])[0];a.ort=[t.value,r,'1'].join('|')}});
   toast(SEL.size+' Artikel geändert');save();render()}
  if(t.id==='pdfin'&&t.files[0])pdfVerarbeiten(t.files[0]);
  if(t.id==='fotoin'&&t.files[0])bildLaden(t.files[0],u=>{fotoNeu=u;$('#fotoprev').innerHTML=`<img src="${u}" alt="">`});
