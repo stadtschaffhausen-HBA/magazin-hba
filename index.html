@@ -188,6 +188,13 @@ tr.click{cursor:pointer}
 .login{max-width:420px;margin:30px auto;text-align:center}
 .login img{width:230px;margin-bottom:18px}
 .face{width:96px;height:96px;border-radius:24px;border:3px solid var(--k);display:flex;align-items:center;justify-content:center;font-size:48px;margin:18px auto;background:#fff}
+.rfehl{color:var(--rot);font-weight:bold}.rfehl:empty{display:none}#rfehl,#nfehl{margin:4px 0 10px}
+.regb{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid var(--k);border-radius:12px;padding:12px 14px;margin:0 0 14px;text-align:left;font-size:15px}.regb b{flex:1}
+.regk{border:2px solid var(--k);border-radius:12px;background:#fff;padding:14px;margin-bottom:14px}.regt{font-weight:bold}.regz{padding:12px 0;border-bottom:1px solid #EEE}.regz:last-child{border:0;padding-bottom:0}.regn small{display:block;color:var(--g);overflow-wrap:anywhere}.regf,.regb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.regf .f{margin:0;min-width:0}.regf select{width:100%;min-width:0}.regb2 .btn,.regb2 .btn2{margin:0}.regh{margin:8px 0 0}
+.ub2{display:grid;gap:16px;align-items:start}.m-pc .ub2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.ubr{display:grid;gap:14px}
+@media(max-width:360px){.regf{grid-template-columns:1fr}}@media(max-width:480px){.login{padding-left:14px!important;padding-right:14px!important}}
+main .ar.us{width:100%;text-align:left;grid-template-columns:minmax(0,1fr) auto 12px}.ar.us .st{font-size:13px;color:var(--g);text-align:right}.ar.us .st.rfehl{color:var(--rot)}.m-handy .ar.us .st{max-width:104px}.ar.us.hier{background:#FFF7B0}
+.uz{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:16px}.uz h3{margin:0;font-size:18px;overflow-wrap:anywhere}.uz .l{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EEE;font-size:14.5px;align-items:center}.uz .l>span:first-child{color:var(--g)}.uz .l b{text-align:right;overflow-wrap:anywhere;min-width:0}.uz .l b.gn{flex:1;text-align:left}.uz .l .att{margin:0;white-space:nowrap}.uz .g{font-size:12px;font-weight:bold;color:var(--pe);letter-spacing:.05em;margin:16px 0 2px}.uz .btn,.uz .btn2{margin-top:10px}.uz .k2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.uz .k2 .btn2{padding-left:6px;padding-right:6px}.uzd{margin-top:14px}.uzd summary{color:var(--g);cursor:pointer;padding:6px 0}.uzl{margin-top:12px}
 .qrbox{display:flex;justify-content:center;padding:10px;background:#fff;border-radius:10px}
 .muted{color:var(--g);font-size:13px}
 textarea.code{width:100%;height:180px;font:12px/1.4 monospace;border:1px solid #ccc;border-radius:8px;padding:8px}
@@ -878,16 +885,16 @@ async function allesLaden(){
  Object.entries(SORT).forEach(([l,f])=>S[l].sort(f));
  await benutzerLaden();geladen=true;
 }
-async function benutzerLaden(){const {data}=await sb.from('profiles').select('*').order('created_at');S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}))}
+async function benutzerLaden(){const {data,error}=await sb.from('profiles').select('*').order('created_at');if(error)return false;S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}));return true}
 // Live-Änderungen von anderen Geräten
 let liveKanal=null,renderWartet=false;
-function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq)$/.test(a.id)}
+function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq|benq)$/.test(a.id)}
 function liveRender(){if(tipptGerade()||document.querySelector('.modal')){renderWartet=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(renderWartet&&!tipptGerade()&&!document.querySelector('.modal')){renderWartet=false;render()}},50));
 function liveStarten(){
  if(liveKanal)return;
- liveKanal=sb.channel('magazin').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.kind)return;docUebernehmen(r.kind,r.id,r.doc,p.eventType==='DELETE');liveRender()})
-  .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},async()=>{await benutzerLaden();liveRender()}).subscribe();
+ liveKanal=sb.channel('magazin').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.kind)return;docUebernehmen(r.kind,r.id,r.doc,p.eventType==='DELETE');if(r.kind==='msg'&&p.eventType==='INSERT'&&r.doc?.ref?.[0]==='reg'&&echterAdm())regLaden().then(liveRender);liveRender()})
+  .on('postgres_changes',{event:'*',schema:'public',table:'profiles'},async()=>{await benutzerLaden();if(await zugangWeg())return;liveRender()}).subscribe();
 }
 /* Wer ist gerade online? (Supabase Realtime «Presence»: jedes offene Gerät meldet sich,
    beim Schliessen verschwindet es automatisch; es wird nichts in der Datenbank gespeichert) */
@@ -1368,7 +1375,8 @@ let VERLAUF=[];// zuletzt besuchte Seiten (für «Zurück»)
 const startSeite=()=>istHw()?'shome':isAdm()?'adash':'mstart';
 function go(v,p={}){if(WAHL.liste&&WAHL.liste!==v)WAHL={liste:null,sel:new Set()};
  const alt={...V};delete alt.m;
- if(alt.v&&alt.v!==v&&!['login','face'].includes(alt.v)){VERLAUF.push(alt);if(VERLAUF.length>30)VERLAUF.shift()}
+ const auf=x=>!!(x.id||x.nr||x.d),tiefer=v==='abenutzer'&&alt.v===v&&modus()!=='pc'&&auf(p)&&!auf(alt);// Person am Handy: eigene Seite
+ if(alt.v&&(alt.v!==v||tiefer)&&!['login','face'].includes(alt.v)){VERLAUF.push(alt);if(VERLAUF.length>30)VERLAUF.shift()}
  if(v===startSeite())VERLAUF=[];
  V={v,...p};render();window.scrollTo(0,0)}
 // Eine Seite zurück; ohne Verlauf zum Dashboard
@@ -1383,6 +1391,7 @@ function badge(k){
  if(k==='mnachschub')return S.cart.nb.length;
  if(k==='mausgabe')return ausOffenAlle().length;
  if(k==='aeingang')return todoAdmin().length;
+ if(k==='abenutzer'||k==='amehr')return REGS.length;
  if(k==='aauftraege')return S.orders.filter(AUF_F.mein).length;
  if(k==='aaus')return S.ausg.filter(a=>!a.inAccess).length;
  if(k==='anb')return S.nbs.filter(NB_F.mein).length;
@@ -1458,42 +1467,92 @@ function vLogin(){
   <label class="f"><span>Notfall-Passwort (mind. 10 Zeichen, nur falls der PIN gesperrt ist)</span><input id="lpw" type="password" autocomplete="new-password"></label>
   <label class="f"><span>Notfall-Passwort wiederholen</span><input id="lpw2" type="password" autocomplete="new-password"></label>
   <button class="btn" data-einrichten>Konto einrichten</button></div></div>`;
- if(z==='gesperrt')return kopf+`<div class="warn">Dieses Gerät ist gesperrt oder der Zugang wurde entfernt. Bitte beim Admin einen neuen Zugang (Link oder QR-Code) verlangen.</div><button class="btn2" data-abmelden>Zurück zur Anmeldung</button></div>`;
+ if(z==='reg')return kopf+vReg()+'</div>';
+ if(z==='wartet')return kopf+vWartet()+'</div>';
+ if(z==='pinneu')return kopf+`<div class="warn">Dein PIN wurde zurückgesetzt. Bitte wähle jetzt einen eigenen.</div><div class="card" style="text-align:left"><div class="ti">Neuen PIN wählen</div>${pinFeld('npin','Neuer PIN (6 Ziffern)')}${pinFeld('npin2','PIN wiederholen')}<div class="rfehl" id="nfehl" role="alert"></div><button class="btn" data-pinneu>Speichern und weiter</button><p class="muted" style="margin:10px 0 0">123456 und andere einfache PINs gehen nicht.</p></div><button class="btn2" data-abmelden>Abmelden</button></div>`;
+ if(z==='gesperrt')return kopf+`<div class="warn">Dieser Zugang ist gesperrt oder wurde entfernt. Bitte beim Admin melden.</div><button class="btn2" data-abmelden>Zurück zur Anmeldung</button></div>`;
  return kopf+f+`<div class="card" style="text-align:left"><div class="ti">Anmelden</div>
-  <label class="f"><span>Name</span><input id="pname" autocomplete="username" autocapitalize="words" value="${esc(LOGIN.pname||'')}"></label>
+  <label class="f"><span>Name oder E-Mail</span><input id="pname" autocomplete="username" autocapitalize="words" value="${esc(LOGIN.pname||'')}"></label>
   <label class="f"><span>PIN (6 Ziffern)</span><input id="ppin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"></label>
   <button class="btn" data-pinlogin>Anmelden</button>
-  <p class="muted" style="margin:8px 0 0">Danach bleibt dieses Gerät angemeldet. Den PIN bekommst du vom Admin.</p></div>
-  <div class="card" style="text-align:left"><div class="nr">Oder</div><p class="muted" style="margin:0">Link oder QR-Code vom Admin öffnen: richtet das Gerät ohne PIN ein.</p></div>
+  <p class="muted" style="margin:8px 0 0">Danach bleibt dieses Gerät angemeldet. PIN vergessen? Der Admin kann ihn zurücksetzen.</p></div>
+  <div class="card" style="text-align:left"><div class="nr">Oder</div><p class="muted" style="margin:0">Noch kein Login? Öffne den Link oder QR-Code, den du vom Admin bekommen hast.</p></div>
   <details class="card" style="text-align:left"><summary class="muted">Notfall: Admin mit Mail und Passwort</summary>
   <label class="f"><span>Mail</span><input id="lmail" type="email" autocomplete="username" inputmode="email"></label>
   <label class="f"><span>Passwort</span><input id="lpw" type="password" autocomplete="current-password"></label>
   <button class="btn2" data-anmelden>Mit Passwort anmelden</button></details></div>`;
 }
+/* Registrieren über den Link einer Nutzergruppe (#reg=…). Das Konto entsteht erst, wenn der Admin freigibt.
+   Bis dahin merkt sich das Gerät nur ein Geheimnis und fragt damit nach. */
+const REGKEY='magazin-hba-reg';let REGT=null;
+const regMerk=()=>{try{return JSON.parse(localStorage.getItem(REGKEY)||'null')}catch(e){return null}};
+const pinFeld=(id,t)=>`<label class="f"><span>${t}</span><input id="${id}" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>`;
+const pinEinfach=p=>/^(\d)\1{5}$/.test(p)||['123456','654321','012345','123123'].includes(p);
+const pinFehler=(p,p2)=>!/^\d{6}$/.test(p)?'Der PIN muss genau 6 Ziffern haben.':pinEinfach(p)?'Dieser PIN ist zu einfach. Bitte einen anderen wählen.':p!==p2?'Die beiden PINs sind nicht gleich.':'';
+function vReg(){const g=LOGIN.reg;
+ if(!g.gruppe)return `<div class="warn">${esc(g.fehler||'Dieser Link gilt nicht mehr.')}</div><button class="btn2" data-regzu>Zur Anmeldung</button>`;
+ return `<form class="card" style="text-align:left" onsubmit="return false"><div class="ti">Registrieren</div><p class="muted" style="margin:0 0 10px">Gruppe: <b style="color:var(--k)">${esc(g.gruppe)}</b></p>
+ <label class="f"><span>Vorname</span><input id="rvor" autocomplete="given-name" autocapitalize="words" maxlength="30"></label><label class="f"><span>Name</span><input id="rnach" autocomplete="family-name" autocapitalize="words" maxlength="30"></label>
+ <label class="f"><span>Kürzel (Vorschlag, änderbar)</span><input id="rkz" autocapitalize="off" autocorrect="off" autocomplete="off" maxlength="8"></label><label class="f"><span>E-Mail</span><input id="rmail" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
+ ${pinFeld('rpin','PIN wählen (6 Ziffern)')}${pinFeld('rpin2','PIN wiederholen')}<div class="rfehl" id="rfehl" role="alert"></div><button class="btn" data-regsenden>Registrieren</button><p class="muted" style="margin:10px 0 0">Schon registriert? <button type="button" class="lkb" data-regzu>Anmelden</button></p></form>`}
+function vWartet(){const m=regMerk()||{};
+ if(LOGIN.wartet==='nein')return `<div class="warn">Deine Registrierung wurde nicht freigegeben. Bitte beim Admin melden.</div><button class="btn2" data-regweg>Zur Anmeldung</button>`;
+ const f=!faceMoeglich()?'':`<div class="card"><div class="ti">Schneller öffnen</div>${m.face!==undefined?`<p class="muted" style="margin:0">${m.face?'🙂 Face ID ist für dieses Gerät eingerichtet.':'Ohne Face ID. Du kannst es später unter «Mein Konto» einschalten.'}</p>`:`<p class="muted">Freiwillig: die App mit Gesicht oder Fingerabdruck schützen.</p><button class="btn" data-regface="1">🙂 Face ID verwenden</button><button class="btn2" data-regface="0">Ohne Face ID</button>`}</div>`;
+ return `<div class="card"><div style="font-size:44px">✓</div><div class="ti">Du bist registriert${m.vor?', '+esc(m.vor):''}</div><p>Der Admin schaltet dich frei und teilt dir dein Objekt zu. Danach öffnet sich hier der Shop.</p><button class="btn2" data-regfrag>Jetzt nachsehen</button><p class="muted" style="margin:10px 0 0">Dieses Gerät bleibt angemeldet. Den PIN brauchst du nur auf einem neuen Gerät.</p></div>${f}`}
+// Nachfragen, ob die Freigabe da ist. true = angemeldet
+async function regNachfragen(laut){const m=regMerk();if(!m||S.me)return false;
+ const r=await zugangRoh({aktion:'reg_status',geheim:m.geheim,geraet:geraetName()});if(regMerk()?.geheim!==m.geheim||S.me)return false;
+ if(r.token_hash){const {error}=await sb.auth.verifyOtp({token_hash:r.token_hash,type:'magiclink'});clearInterval(REGT);localStorage.removeItem(REGKEY);
+  if(error){LOGIN.zustand='anmelden';LOGIN.fehler='Du bist freigegeben. Bitte einmal mit Name und PIN anmelden.';render();return false}
+  const {data:{session}}=await sb.auth.getSession(),f=JSON.parse(localStorage.getItem(FACEKEY)||'null');if(session&&f?.user==='neu')localStorage.setItem(FACEKEY,JSON.stringify({...f,user:session.user.id}));
+  FACE_OK=true;LOGIN.fehler='';await sitzungStarten();return true}
+ if(r.status==='nein'){clearInterval(REGT);LOGIN.wartet='nein';render()}
+ else if(r.status==='weg'){clearInterval(REGT);localStorage.removeItem(REGKEY);LOGIN.zustand='anmelden';LOGIN.fehler='Bitte mit Name und PIN anmelden. Klappt das nicht, beim Admin melden.';render()}
+ else if(laut)toast(r.fehler?'⚠️ '+r.fehler:'Noch nicht freigegeben');
+ return false}
+function regWarten(){LOGIN.zustand='wartet';LOGIN.wartet='';render();clearInterval(REGT);REGT=setInterval(()=>{if(document.visibilityState==='visible')regNachfragen()},20e3)}
+async function regKlick(d,b){
+ if(d.regzu!==undefined||d.regweg!==undefined){clearInterval(REGT);if(d.regweg!==undefined)localStorage.removeItem(REGKEY);history.replaceState(null,'',location.pathname);LOGIN.zustand='anmelden';LOGIN.fehler='';render();return true}
+ if(d.regfrag!==undefined){b.disabled=true;if(!await regNachfragen(true)&&b.isConnected)b.disabled=false;return true}
+ if(d.regface!==undefined){const m=regMerk();if(!m)return true;if(d.regface==='1'){try{await faceEinrichten('neu',m.name);m.face=true}catch(x){toast('Face ID hat nicht geklappt. Nochmals tippen.');return true}}else m.face=false;
+  localStorage.setItem(REGKEY,JSON.stringify(m));render();return true}
+ if(d.regsenden!==undefined){const w=i=>$('#'+i).value.trim(),F=t=>{$('#rfehl').textContent=t;$('#rfehl').scrollIntoView({block:'nearest'})},pin=w('rpin'),kz=w('rkz').toLowerCase();
+  const f=!w('rvor')||!w('rnach')?'Bitte Vorname und Name eingeben.':!/^[a-z]{2,8}$/.test(kz)?'Kürzel: 2 bis 8 Buchstaben, ohne Umlaute.':!/^\S+@\S+\.\S+$/.test(w('rmail'))?'Bitte eine gültige E-Mail eingeben.':pinFehler(pin,w('rpin2'));
+  if(f){F(f);return true}F('');b.disabled=true;
+  const r=await zugangRoh({aktion:'registrieren',token:LOGIN.reg.token,vorname:w('rvor'),nachname:w('rnach'),kuerzel:kz,email:w('rmail'),pin});
+  if(!r.geheim){b.disabled=false;F(r.fehler||'Hat nicht geklappt. Bitte nochmals versuchen.');return true}
+  localStorage.setItem(REGKEY,JSON.stringify({geheim:r.geheim,vor:w('rvor'),name:w('rvor')+' '+w('rnach')}));history.replaceState(null,'',location.pathname);regWarten();scrollTo(0,0);return true}
+ if(d.pinneu!==undefined){const pin=$('#npin').value.trim(),f=pinFehler(pin,$('#npin2').value.trim());$('#nfehl').textContent=f;if(f)return true;b.disabled=true;
+  const r=await zugangRoh({aktion:'pin_setzen',pin});if(!r.ok){b.disabled=false;$('#nfehl').textContent=r.fehler||'Hat nicht geklappt.';return true}
+  FACE_OK=FACE_OK||true;await sitzungStarten();toast('✓ PIN gespeichert');return true}
+ return false}
 /* Face ID: Gerätesperre mit dem Gesichts- bzw. Fingerabdruck-Schutz des Geräts (WebAuthn).
    Am Handy bei jedem Öffnen, am PC nur beim ersten Mal (Einrichtung). */
 const FACEKEY='magazin-hba-face';
 const faceMoeglich=()=>!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext);
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function faceEinrichten(){
- const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Magazin HBA'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:me()?.name||'Admin',displayName:me()?.name||'Admin'},
+async function faceEinrichten(fuer,name){
+ const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Magazin HBA'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:name||me()?.name||'Admin',displayName:name||me()?.name||'Admin'},
   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
- localStorage.setItem(FACEKEY,JSON.stringify({id:b64(c.rawId),user:S.me}));
+ localStorage.setItem(FACEKEY,JSON.stringify({id:b64(c.rawId),user:fuer||S.me}));
 }
 async function facePruefen(){
  const f=JSON.parse(localStorage.getItem(FACEKEY)||'null');
  await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(f.id)}],userVerification:'required',timeout:60000}});
 }
 function faceNoetig(){
- if(!echterAdm()||!S.einst.face||!faceMoeglich())return false;
+ if(!faceMoeglich())return false;
  const f=JSON.parse(localStorage.getItem(FACEKEY)||'null');
+ // Besteller: freiwillig, nur auf Geräten, auf denen die Person es selbst eingeschaltet hat
+ if(echtHw())return f&&f.user===S.me&&f.id&&modus()==='handy'?'pruefen':false;
+ if(!echterAdm()||!S.einst.face)return false;
  if(f&&f.user===S.me&&f.ohne)return false;
  if(!f||f.user!==S.me)return 'einrichten';
  return modus()==='handy'?'pruefen':false;
 }
 function vFace(){
  const n=faceNoetig();
- return `<div class="login"><img src="${LOGO}" alt="Stadt Schaffhausen"><div class="ti">Admin-Bereich</div><div class="muted">${esc(me()?.name||'')}</div>
+ return `<div class="login"><img src="${LOGO}" alt="Stadt Schaffhausen"><div class="ti">${echtHw()?'Magazin HBA':'Admin-Bereich'}</div><div class="muted">${esc(me()?.name||'')}</div>
  <button class="face" data-face aria-label="Mit Face ID entsperren">🙂</button><b>${n==='einrichten'?'Face ID für dieses Gerät einrichten':'Mit Face ID entsperren'}</b>
  <p class="muted">${n==='einrichten'?'Einmal pro Gerät. Am Handy fragt die App danach bei jedem Öffnen, am PC nicht mehr.':'Am Handy bei jedem Öffnen.'}</p>
  ${n==='pruefen'&&me()?.pin?`<div class="card" style="text-align:left;margin-top:14px"><label class="f"><span>Oder mit PIN entsperren</span><input id="fpin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn2" data-pinentsperren>Entsperren</button></div>`:''}
@@ -1904,13 +1963,13 @@ function vADash(){
   const inhalt=tab==='todo'?(T.slice(0,5).map(todoZeile).join('')||nix)+(T.length>5?`<div class="dfuss"><button data-go="aeingang">Alle ${T.length} anzeigen ›</button></div>`:'')
    :tab==='termine'?(ter.slice(0,5).map(x=>{const d=x.d?new Date(x.d):null;return `<button class="dz" data-go="${x.go}" data-id="${x.id}"><span class="dd ${d&&heute(d)?'h':''}">${d?WT[d.getDay()]+'<b>'+d.getDate()+'</b>':'<b>?</b>'}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="dr">${x.c}</span></button>`}).join('')||'<div class="leer">Keine Termine.</div>')+'<div class="dfuss"><button data-go="aauftraege" data-tab="offen">Alle offenen Aufträge ›</button></div>'
    :`<div class="bd">${magZ(mag.slice(0,5))}</div><div class="dfuss"><button data-go="aauftraege" data-tab="mag">Alle im Magazin ›</button></div>`;
-  return shell('Dashboard',gruss()+', '+vor,null,`<div class="adh"><button class="y" data-go="apdf">📄 PDF hochladen</button><button data-go="aauferf" data-step="1">📝 Erfassen</button></div>${kacheln}<div class="dtabs">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='todo'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
+  return shell('Dashboard',gruss()+', '+vor,null,`<div class="adh"><button class="y" data-go="apdf">📄 PDF hochladen</button><button data-go="aauferf" data-step="1">📝 Erfassen</button></div>${regBanner()}${kacheln}<div class="dtabs">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" data-dtab="${t[0]}">${t[1]}${t[2]?` <b class="${t[0]==='todo'?'rd':''}">${t[2]}</b>`:''}</button>`).join('')}</div><div class="pan dzl">${inhalt}</div>`);
  }
  const hL=S.orders.filter(o=>aktiv.includes(o.status)&&heute(o.termin)),lie=hL.filter(o=>o.bezug!=='Abholen').length,abh=hL.length-lie;
  const satz=(T.length?T.length===1?'1 Aufgabe wartet auf dich':T.length+' Aufgaben warten auf dich':'Nichts wartet auf dich')+'. Heute fällig: '+(hL.length?[lie?lie+(lie===1?' Lieferung':' Lieferungen'):'',abh?abh+(abh===1?' Abholung':' Abholungen'):''].filter(Boolean).join(', '):'nichts')+'.';
  const liste=`<div class="pan"><h3>Zu erledigen ${T.length?`<span class="n" style="background:var(--rot)">${T.length}</span>`:''}<button class="lnk2" data-go="aeingang">Alle im Eingang ›</button></h3>${T.slice(0,8).map(x=>`<div class="dm"><span class="dmi" style="background:${x.bg}">${x.ic}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><button class="btn2 sm" data-go="${x.go[0]}" data-id="${x.go[1]}">${x.chip[0]}</button></div>`).join('')||nix}${T.length>8?`<button class="dmehr" data-go="aeingang">${T.length-8} weitere ›</button>`:''}</div>`;
  const on=onlineListe().filter(x=>x.on);
- return shell('Dashboard',dwt(new Date())+' · Magazin HBA',null,`<div class="adkopf"><h1>${gruss()}, ${esc(vor)}<small>${satz}</small></h1><button data-go="aauferf" data-step="1">📝 Auftrag erfassen</button><button class="y" data-go="apdf">📄 PDF-Bestellung hochladen</button></div>${kacheln}
+ return shell('Dashboard',dwt(new Date())+' · Magazin HBA',null,`<div class="adkopf"><h1>${gruss()}, ${esc(vor)}<small>${satz}</small></h1><button data-go="aauferf" data-step="1">📝 Auftrag erfassen</button><button class="y" data-go="apdf">📄 PDF-Bestellung hochladen</button></div>${regBanner()}${kacheln}
  <div class="dash2"><div>${liste}</div><div>${dashTermine('aauftrag',true)}<div class="pan"><h3>Im Magazin ${mag.length?`<span class="n">${mag.length}</span>`:''}<button class="lnk2" data-go="aauftraege" data-tab="mag">Alle ›</button></h3>${mag.length?`<div class="bd">${magZ(mag.slice(0,5))}</div>${mag.length>5?`<button class="dmehr" data-go="aauftraege" data-tab="mag">${mag.length-5} weitere ›</button>`:''}`:magZ([])}</div>
  <button class="adon" data-go="abenutzer"><span class="ddot ${on.length?'on':''}"></span>Online: ${on.length?on.map(x=>esc(x.u.name)).join(' · '):'niemand'}</button></div></div>`);
 }
@@ -2345,28 +2404,79 @@ const kzVorschlag=n=>{const w=String(n||'').toLowerCase().replace(/ä/g,'ae').re
 const hwKz=h=>h.kuerzel||kzVorschlag(h.name);
 // Prüft ein Kürzel; gibt den Fehlertext zurück oder '' wenn es passt
 const kzFehler=(k,h)=>!/^[a-z]{2,8}$/.test(k)?'Kürzel: 2 bis 8 Kleinbuchstaben, ohne Umlaute':S.hw.some(x=>x!==h&&hwKz(x)===k)?'Dieses Kürzel gehört schon einem anderen Hauswart':'';
-function vABenutzer(){
- const gew=S.users.find(x=>x.id===V.id),tab=gew?gew.rolle:V.tab||'mag';
- const alle=S.users.filter(x=>x.rolle===tab);
- // Hauswarte: alle aktiven aus «Bezüger & Objekte», mit oder ohne Login
- const HW=tab!=='hw'?[]:[...S.hw].filter(h=>!h.inaktiv||S.users.some(x=>x.hw===h.name)).sort((a,b)=>a.name.localeCompare(b.name,'de')).map(h=>({h,u:S.users.find(x=>x.hw===h.name)}));
- const ohne=tab==='hw'&&!gew?(HW.find(x=>x.h.name===V.nr&&!x.u)||(V.nr?null:HW.find(x=>!x.u))):null;
- const u=gew||(ohne?null:tab==='hw'?HW.find(x=>x.u?.rolle==='hw')?.u:alle.find(x=>x.id!==S.me)||alle[0]);const z=u&&ZUGANG[u.id];
- const reiter=`<div class="achips">${[['admin','Admin'],['mag','Magaziner'],['hw','Besteller']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-go="abenutzer" data-tab="${k}">${t}<b>${S.users.filter(x=>x.rolle===k).length}</b></button>`).join('')}</div>`;
- // Kopfdaten, mit denen der Hauswart bestellt: kommen aus den Stammdaten, der Hauswart kann sie nicht ändern
- const kopfd=h=>`<div class="kopfd" style="text-align:left"><b>🔒 Kopfdaten für die Bestellungen</b><div><span>Besteller</span><b>${esc(h.name)}</b></div>${S.users.some(x=>x.hw===h.name)?`<div><span>Kürzel</span><b>${esc(hwKz(h))}</b></div>`:''}${hwObj(h).map(n=>{const o=S.objekte.find(x=>x.name===n);return `<div><span>Objekt</span><b>${esc(n)} · KS ${esc(o?.ks||'–')}${o?.inaktiv?' (inaktiv)':''}</b></div>`}).join('')||'<div class="bad">Noch kein Objekt zugeteilt</div>'}${h.inaktiv?'<div class="bad">Hauswart ist inaktiv und kann nicht bestellen</div>':''}<button class="att" data-m="hw" data-id="${esc(h.name)}">✏️ Kopfdaten ändern</button></div>`;
- const uh=u?.rolle==='hw'?S.hw.find(h=>h.name===u.hw):null;
- return shell('Benutzer & Zugang','Logins anlegen und Geräte einrichten',null,`${reiter}<div class="cols"><div>${tab==='hw'?`<div class="list tight">${HW.map(({h,u:x})=>`<button class="al ${(u&&x===u)||ohne?.h===h?'hwsel':''}" data-go="abenutzer" data-tab="hw" ${x?.id===S.me?`data-als="hw:${esc(h.name)}"`:x?`data-id="${x.id}"`:`data-nr="${esc(h.name)}"`}><span class="em av">${esc(h.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span><span class="n"><b>${esc(h.name)}</b><small>${esc(hwObj(h).join(', ')||'kein Objekt')}</small></span><span class="chip ${!x?'c-ger':x.gesperrt?'c-rot':'c-aus'}">${!x?'＋ Login':x.id===S.me?'dein Profil':x.gesperrt?'gesperrt':x.aktiv?'aktiv':'eingeladen'}</span></button>`).join('')||'<p class="muted">Noch keine Hauswarte unter «Bezüger & Objekte».</p>'}</div>`:`<div class="scroll"><table><tr><th>Name</th><th>Rolle</th><th>Geräte</th><th>Zuletzt</th></tr>
- ${alle.map(x=>`<tr class="click ${u&&u.id===x.id?'sel':''}" data-go="abenutzer" data-id="${x.id}"><td>${esc(x.name)}${x.id===S.me?' (du)':''}</td><td><span class="chip ${x.rolle==='admin'?'c-k':'c-ger'}">${x.rolle==='admin'?'Admin':'Magaziner'}</span></td><td>${esc(x.gesperrt?'gesperrt':x.geraete)}</td><td>${x.aktiv?wann(x.aktiv):'nie'}</td></tr>`).join('')}</table></div>
- <div class="card" style="margin-top:12px"><div class="ti">＋ Benutzer anlegen</div><label class="f"><span>Name</span><input id="un" placeholder="z. B. Magaziner 2"></label><label class="f"><span>Rolle</span><select id="ur"><option value="mag">Magaziner</option><option value="admin" ${tab==='admin'?'selected':''}>Admin</option></select></label><label class="f"><span>PIN (6 Ziffern, für die Anmeldung auf jedem Gerät)</span><input id="upin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn" data-uadd>Anlegen</button></div>`}</div>
- ${ohne?`<div class="card"><div class="ti">＋ Login für ${esc(ohne.h.name)}</div>${kopfd(ohne.h)}<label class="f"><span>Kürzel für die Bestell-Nr. (z. B. ${esc(hwKz(ohne.h))}-00001-${new Date().getFullYear()})</span><input id="hwkz" maxlength="8" autocapitalize="off" autocomplete="off" value="${esc(hwKz(ohne.h))}"></label><label class="f"><span>PIN (6 Ziffern, für die Anmeldung auf jedem Gerät)</span><input id="hwpin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn" data-hwadd="${esc(ohne.h.name)}" ${hwObj(ohne.h).length?'':'disabled'}>Login anlegen</button><button class="btn2" data-als="hw:${esc(ohne.h.name)}">👁 Shop ansehen</button><p class="muted" style="margin-bottom:0">Danach bekommst du einen QR-Code und einen Link. Der Hauswart sieht nur den Shop, seine Favoriten und seine Bestellungen.</p></div>`:''}${u?`<div class="card" style="text-align:center"><div class="ti">Zugang ${esc(u.name)}</div>
- ${uh?kopfd(uh):u.rolle==='hw'?'<div class="warn">Dieser Hauswart fehlt unter «Bezüger & Objekte». Er kann nicht bestellen.</div>':''}${pinKarte(u)}${u.id===S.me?'':z?`<div class="nr">gültig bis ${dch(z.bis)} ${zeit(z.bis)} · einmal verwendbar</div><div class="qrbox" id="qr"></div>
- <textarea class="code" style="height:70px" readonly id="ulink">${esc(z.link)}</textarea>
- <div class="row"><button class="btn2" data-copy="ulink">🔗 Link kopieren</button><button class="btn2" data-permail="${u.id}">✉ per Mail</button></div>
- <p class="muted">Die Person öffnet den Link oder scannt den QR-Code mit dem Handy. Danach bleibt das Gerät angemeldet.</p>`
- :`<p class="muted">Für ein neues Gerät erstellst du einen Einmal-Link (48 Std. gültig).</p><button class="btn" data-zugang="${u.id}">🔗 Neuen Zugang erstellen</button>`}
- ${u.rolle==='mag'&&!u.gesperrt?`<button class="btn2" data-als="${u.id}">📦 Als ${esc(u.name)} arbeiten</button>`:''}${uh?`<button class="btn2" data-als="hw:${esc(uh.name)}">👁 Shop von ${esc(uh.name)} ansehen</button>`:''}${u.id!==S.me&&!u.gesperrt?`<button class="btn2 warn2" data-sperr="${u.id}">Geräte sperren</button>`:''}</div>`:''}</div>`);
-}
+// Registrierungen, Links und E-Mail-Adressen: nur für den Admin, nie im Gerätespeicher
+let REGS=[],RLINKS={},KONT={},BEN={q:'',f:'alle'};const REGW={};
+async function regLaden(){if(!echterAdm())return;
+ const [a,b,c]=await Promise.all([sb.from('registrierungen').select('id,gid,name,kuerzel,email,created_at').eq('status','offen').order('created_at'),sb.from('reg_links').select('gid,token'),sb.from('kontakte').select('user_id,name,email')]);
+ if(!a.error)REGS=a.data||[];if(!b.error)RLINKS=Object.fromEntries((b.data||[]).map(x=>[x.gid,x.token]));if(!c.error)KONT=Object.fromEntries((c.data||[]).map(x=>[x.user_id,x]))}
+const regToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');
+const regLink=gid=>location.origin+location.pathname+'#reg='+RLINKS[gid];
+// Link erstellen oder ersetzen. Der Server schlägt den Gruppennamen nach, darum die Gruppen sichern
+async function regLinkNeu(gid){const token=regToken();save();const {error}=await sb.from('reg_links').upsert({gid,token,created_at:new Date().toISOString()});if(error){toast('⚠️ Link nicht gespeichert: '+error.message);return false}RLINKS[gid]=token;return true}
+const regBanner=()=>REGS.length?`<button class="regb" data-go="abenutzer"><span aria-hidden="true">👤</span><b>${REGS.length===1?'1 neue Registrierung':REGS.length+' neue Registrierungen'}</b><span>Freigeben ›</span></button>`:'';
+const nTeile=n=>String(n).toLowerCase().split(/[\s,]+/).filter(Boolean).sort().join(' ');
+const regWahl=z=>REGW[z.id]=REGW[z.id]||{hw:S.hw.find(h=>nTeile(h.name)===nTeile(z.name)&&!S.users.some(u=>u.hw===h.name))?.name||'',obj:''};
+function regKarten(){if(!REGS.length)return '';
+ const frei=S.hw.filter(h=>!S.users.some(u=>u.hw===h.name)).map(h=>h.name).sort((a,b)=>a.localeCompare(b,'de')),O=S.objekte.filter(o=>!o.inaktiv).map(o=>o.name).sort((a,b)=>a.localeCompare(b,'de'));
+ return `<div class="regk"><div class="regt">${REGS.length===1?'1 neue Registrierung':REGS.length+' neue Registrierungen'}</div>${REGS.map(z=>{const w=regWahl(z),h=S.hw.find(x=>x.name===w.hw),alt=h?hwObj(h):[];
+ return `<div class="regz"><div class="regn"><b>${esc(z.name)}</b><small>${esc(grp(z.gid)?.name||'Gruppe gelöscht')} · ${esc(z.kuerzel)}<br>${esc(z.email)}</small></div>
+ <div class="regf"><label class="f"><span>Person</span><select data-regw="hw" data-id="${z.id}"><option value="">＋ Neue Person</option>${frei.map(n=>`<option ${n===w.hw?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+ <label class="f"><span>Objekt</span><select data-regw="obj" data-id="${z.id}"><option value="">${alt.length?'wie bisher: '+esc(alt.join(', ')):'– bitte wählen –'}</option>${O.map(n=>`<option ${n===w.obj?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+ ${h?'<p class="muted regh">Diese Person gibt es schon. Sie wird verbunden, nicht doppelt angelegt.</p>':''}<div class="regb2"><button class="btn" data-regfrei="${z.id}" ${w.obj||alt.length?'':'disabled'}>✓ Freigeben</button><button class="btn2" data-regnein="${z.id}">Ablehnen</button></div></div>`}).join('')}</div>`}
+const linkKarte=()=>`<div class="uz"><h3>Links zum Registrieren</h3><p class="muted" style="margin:4px 0 6px">Ein Link pro Nutzergruppe. Wer ihn öffnet, meldet sich selbst an. Du gibst danach frei.</p>${S.gruppen.map(g=>`<div class="l"><b class="gn">${esc(g.name)}</b>${RLINKS[g.id]?`<button class="att" data-rlcopy="${esc(g.id)}">🔗 Kopieren</button><button class="att" data-rlqr="${esc(g.id)}">QR</button>`:`<button class="att" data-rlneu="${esc(g.id)}">＋ Link erstellen</button>`}</div>`).join('')||'<p class="muted">Zuerst unter «Artikel & Sortiment» eine Nutzergruppe anlegen.</p>'}</div>`;
+function linkDialog(gid){const g=grp(gid),l=regLink(gid),m=kleinDialog(`<div class="ti">${esc(g.name)}</div><div class="qrbox">${window.QRCode?`<img src="${qrBild(l,220)}" alt="QR-Code zum Registrieren">`:'QR-Code nicht geladen'}</div><textarea class="code" readonly style="height:64px">${esc(l)}</textarea><button class="btn" data-k>🔗 Link kopieren</button><button class="btn2" data-m>✉ per Mail</button><button class="btn2 warn2" data-n>Neuen Link erstellen</button><p class="muted">Mit einem neuen Link gilt der alte nicht mehr. Schon Registrierte behalten ihr Login.</p>`);
+ m.querySelector('[data-k]').onclick=()=>kopieren(l);
+ m.querySelector('[data-m]').onclick=()=>{location.href='mailto:?subject='+encodeURIComponent('Registrieren: Magazin HBA')+'&body='+encodeURIComponent('Guten Tag\n\nÜber diesen Link registrierst du dich für den Material-Shop des Magazins HBA ('+g.name+'):\n\n'+l+'\n\n1. Link am Handy oder PC öffnen und das Formular ausfüllen.\n2. Einen eigenen 6-stelligen PIN wählen.\n3. Sobald du freigegeben bist, öffnet sich der Shop.\n')};
+ m.querySelector('[data-n]').onclick=async()=>{if(!confirm('Neuen Link erstellen? Der alte Link und QR-Code gelten dann nicht mehr.'))return;if(await regLinkNeu(gid)){m.remove();render();linkDialog(gid);toast('✓ Neuer Link erstellt')}}}
+async function kopieren(t){try{await navigator.clipboard.writeText(t);toast('✓ Link kopiert')}catch(x){prompt('Link kopieren:',t)}}
+// Stand eines Logins in Worten: [Text, Farbe]
+const benStand=u=>!u?['kein Login','g']:u.gesperrt?['gesperrt','r']:u.pin_gesperrt?['PIN gesperrt','r']:u.pin_neu?['PIN zurückgesetzt','r']:u.aktiv?['zuletzt '+wann(u.aktiv),'']:['noch nie angemeldet','r'];
+const BEN_F={alle:['Alle',()=>true],ohne:['Ohne Login',x=>!x.u],nie:['Noch nie angemeldet',x=>x.u&&!x.u.aktiv&&!x.u.gesperrt],zu:['Gesperrt',x=>x.u&&(x.u.gesperrt||x.u.pin_gesperrt)]};
+function benListe(tab){
+ if(tab==='hw')return S.hw.filter(h=>!h.inaktiv||S.users.some(x=>x.hw===h.name)).map(h=>({n:h.name,h,u:S.users.find(x=>x.hw===h.name)})).concat(S.users.filter(u=>u.rolle==='hw'&&!S.hw.some(h=>h.name===u.hw)).map(u=>({n:u.name,u}))).sort((a,b)=>a.n.localeCompare(b.n,'de'));
+ return S.users.filter(u=>u.rolle===tab).map(u=>({n:u.name,u})).sort((a,b)=>a.n.localeCompare(b.n,'de'))}
+function benDetail(x,tab){const {h,u}=x,z=u&&ZUGANG[u.id],ich=u?.id===S.me,k=u&&KONT[u.id],Z=(a,b)=>`<div class="l"><span>${a}</span><b>${b}</b></div>`,rot=t=>`<span class="rfehl">${t}</span>`;
+ const best=tab!=='hw'?'':h?`<div class="g">BESTELLT FÜR</div>${Z('Nutzergruppe',esc(grp(h.grp)?.name||'')||rot('Gruppe fehlt'))}${Z(hwObj(h).length>1?'Objekte':'Objekt',hwObj(h).map(esc).join('<br>')||rot('Objekt fehlt'))}${Z('Kürzel',esc(hwKz(h)))}${h.inaktiv?Z('Status',rot('inaktiv, kann nicht bestellen')):''}`:`<div class="warn">Diese Person fehlt unter «Bezüger & Objekte». Sie kann nicht bestellen.</div>`;
+ const kopf=`${modus()==='pc'?`<h3>${esc(x.n)}${ich?' (du)':''}</h3>`:''}<small class="muted">${tab==='hw'?'Besteller'+(h?.funktion?' · '+esc(h.funktion):''):tab==='mag'?'Magaziner':'Admin'}</small>${best}`;
+ if(!u)return `<div class="uz">${kopf}<div class="g">ANMELDUNG</div><p style="margin:6px 0">Noch kein Login. ${grp(h.grp)&&RLINKS[h.grp]?'Schick der Person den Link ihrer Gruppe:':'Am einfachsten registriert sich die Person über den Link ihrer Gruppe.'}</p>${grp(h.grp)&&RLINKS[h.grp]?`<button class="btn" data-rlcopy="${esc(h.grp)}">🔗 Link «${esc(grp(h.grp).name)}» kopieren</button>`:''}
+ <div class="k2"><button class="btn2" data-als="hw:${esc(h.name)}">👁 Shop ansehen</button><button class="btn2" data-m="hw" data-id="${esc(h.name)}">✏️ Angaben ändern</button></div>
+ <details class="uzd"><summary>Login selbst anlegen, ohne Link</summary><label class="f"><span>Kürzel für die Bestell-Nr.</span><input id="hwkz" maxlength="8" autocapitalize="off" autocomplete="off" value="${esc(hwKz(h))}"></label><label class="f"><span>PIN (6 Ziffern)</span><input id="hwpin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn2" data-hwadd="${esc(h.name)}" ${hwObj(h).length?'':'disabled'}>Login anlegen</button></details></div>`;
+ if(ich)return `<div class="uz">${kopf}<div class="g">ANMELDUNG</div>${pinKarte(u)}${h?`<button class="btn2" data-als="hw:${esc(h.name)}">🛒 Mein Besteller-Profil öffnen</button>`:'<p class="muted" style="margin-bottom:0">Dein eigenes Login kannst du nicht sperren oder löschen.</p>'}</div>`;
+ const [st,rf]=benStand(u);
+ return `<div class="uz">${kopf}<div class="g">ANMELDUNG</div>${k?Z('E-Mail',esc(k.email)):''}${k&&nTeile(k.name)!==nTeile(x.n)?Z('Registriert als',esc(k.name)):''}${Z('PIN',u.pin_gesperrt?rot('gesperrt (Fehlversuche)'):u.pin_neu?rot('zurückgesetzt'):u.pin?'gesetzt':rot('noch keiner'))}${Z('Geräte',esc(u.geraete==='gesperrt'?'–':u.geraete||'–'))}${Z('Stand',rf==='r'?rot(st):st)}
+ ${z?`<div class="uzl"><div class="nr">Einmal-Link, gültig bis ${dch(z.bis)} ${zeit(z.bis)}</div><div class="qrbox" id="qr"></div><textarea class="code" style="height:64px" readonly id="ulink">${esc(z.link)}</textarea><div class="k2"><button class="btn2" data-copy="ulink">🔗 Link kopieren</button><button class="btn2" data-permail="${u.id}">✉ per Mail</button></div></div>`:''}
+ ${u.gesperrt?`<button class="btn" data-entsperr="${u.id}">🔓 Zugang entsperren</button>`:`<button class="btn" data-pinreset="${u.id}">🔑 PIN zurücksetzen</button>`}
+ <div class="k2">${u.gesperrt?'':`<button class="btn2" data-zugang="${u.id}">🔗 Link für Gerät</button>`}${h?`<button class="btn2" data-als="hw:${esc(h.name)}">👁 Shop ansehen</button><button class="btn2" data-m="hw" data-id="${esc(h.name)}">✏️ Angaben ändern</button>`:tab==='mag'&&!u.gesperrt?`<button class="btn2" data-als="${u.id}">📦 Als ${esc(u.name)} arbeiten</button>`:''}${u.gesperrt?'':`<button class="btn2 warn2" data-sperr="${u.id}">🔒 Zugang sperren</button>`}</div><button class="btn2 warn2" data-uloesch="${u.id}">🗑 Login löschen</button></div>`}
+function vABenutzer(){const handy=modus()!=='pc',ga=S.users.find(x=>x.id===V.id),tab=ga?ga.rolle==='admin'&&V.tab==='hw'?'hw':ga.rolle:V.tab||'hw',alle=benListe(tab),q=BEN.q.trim().toLowerCase();
+ const wahl=V.id?alle.find(x=>x.u?.id===V.id):V.nr?alle.find(x=>x.n===V.nr):null,rn={mag:'Magaziner',admin:'Admin'}[tab];
+ const neu=rn?`<div class="uz"><h3>＋ ${rn} anlegen</h3><label class="f"><span>Name</span><input id="un" placeholder="z. B. ${rn} 2"></label><input type="hidden" id="ur" value="${tab}"><label class="f"><span>PIN (6 Ziffern)</span><input id="upin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><button class="btn" data-uadd>Anlegen</button></div>`:'';
+ if(handy&&wahl)return shell(wahl.n,'Benutzer & Zugang',null,benDetail(wahl,tab));
+ if(handy&&V.d==='links')return shell('Links','Benutzer & Zugang',null,linkKarte());
+ const passt=x=>!q||[x.n,grp(x.h?.grp)?.name,...(x.h?hwObj(x.h):[]),KONT[x.u?.id]?.email].some(t=>String(t||'').toLowerCase().includes(q)),f=tab==='hw'&&BEN_F[BEN.f]?BEN.f:'alle',L=alle.filter(x=>(q||BEN_F[f][1](x))&&passt(x));
+ const zeile=x=>{const [t,c]=benStand(x.u);return `<button class="ar us ${wahl&&wahl.n===x.n?'hier':''}" data-go="abenutzer" data-tab="${tab}" ${x.u?`data-id="${x.u.id}"`:`data-nr="${esc(x.n)}"`}><span><b>${esc(x.n)}${x.u?.id===S.me?' (du)':''}</b><small>${tab==='hw'?(x.h?(grp(x.h.grp)?esc(grp(x.h.grp).name):'<span class="rfehl">Gruppe fehlt</span>')+' · '+esc(hwObj(x.h)[0]||'kein Objekt')+(hwObj(x.h).length>1?' +'+(hwObj(x.h).length-1):''):'fehlt unter «Bezüger & Objekte»'):esc(x.u.gesperrt?'–':x.u.geraete||'–')}</small></span><span class="st ${c==='r'?'rfehl':''}">${t}</span><span class="p">›</span></button>`};
+ const liste=`<div><div class="atabs">${[['hw','Besteller'],['mag','Magaziner'],['admin','Admin']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-go="abenutzer" data-tab="${k}">${t}</button>`).join('')}</div>${tab==='hw'?regKarten():''}${handy&&tab==='hw'?'<button class="btn2" data-go="abenutzer" data-d="links" style="margin:0 0 14px">🔗 Links zum Registrieren</button>':''}
+ <div class="atb"><label class="asrch"><span>🔍</span><input id="benq" value="${esc(BEN.q)}" placeholder="${handy||tab!=='hw'?'Suchen …':'Name, Gruppe oder Objekt suchen …'}" aria-label="Benutzer suchen"></label></div>${tab==='hw'?`<div class="achips">${Object.entries(BEN_F).map(([k,[t,g]])=>`<button class="${f===k&&!q?'on':''}" data-benf="${k}">${modus()==='handy'&&k==='nie'?'Nie angemeldet':t}<b>${alle.filter(g).length}</b></button>`).join('')}</div>`:''}
+ <div class="ab3">${L.map(zeile).join('')||'<div class="leer">Nichts gefunden.</div>'}</div>${handy&&neu?'<div style="height:14px"></div>'+neu:''}</div>`;
+ return shell('Benutzer & Zugang','Wer sich anmelden kann',null,handy?liste:`<div class="ub2">${liste}<div class="ubr">${wahl?benDetail(wahl,tab):''}${tab==='hw'?linkKarte():neu}</div></div>`)}
+// PIN zurücksetzen: 123456 ist vorgegeben, der Admin kann einen anderen eingeben
+function pinResetDialog(u){const m=kleinDialog(`<div class="ti">PIN zurücksetzen</div><p style="margin:0 0 10px"><b>${esc(u.name)}</b></p><label class="f"><span>Neuer PIN (6 Ziffern)</span><input id="prpin" class="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" value="123456"></label><div class="rfehl" id="prfehl" role="alert"></div><button class="btn" data-ok>🔑 Zurücksetzen</button><p class="muted">Gib den PIN der Person weiter. Er gilt 24 Stunden. Beim Anmelden wählt sie sofort einen eigenen.</p>`),i=m.querySelector('#prpin'),k=m.querySelector('[data-ok]');
+ const ok=async()=>{const pin=i.value.trim(),F=m.querySelector('#prfehl');F.textContent=/^\d{6}$/.test(pin)?'':'Der PIN muss genau 6 Ziffern haben.';if(F.textContent)return;k.disabled=true;
+  const r=await zugangRoh({aktion:'pin_reset',user_id:u.id,pin});if(!r.ok){k.disabled=false;F.textContent=r.fehler||'Hat nicht geklappt.';return}m.remove();delete ZUGANG[u.id];await benutzerLaden();render();toast('✓ PIN ist '+pin+', 24 Stunden gültig')};
+ k.onclick=ok;i.onfocus=()=>i.select();i.onkeydown=e=>{if(e.key==='Enter')ok()}}
+async function benKlick(d,b){if(!isAdm())return false;
+ const nach=async t=>{await Promise.all([benutzerLaden(),regLaden()]);render();toast(t)};
+ if(d.benf){BEN={q:'',f:d.benf};render();return true}
+ if(d.rlcopy){await kopieren(regLink(d.rlcopy));return true}
+ if(d.rlqr){linkDialog(d.rlqr);return true}
+ if(d.rlneu){b.disabled=true;if(await regLinkNeu(d.rlneu)){render();linkDialog(d.rlneu)}else b.disabled=false;return true}
+ if(d.regfrei){const w=REGW[d.regfrei];b.disabled=true;const r=await zugangFn({aktion:'reg_freigeben',id:d.regfrei,hw:w.hw||undefined,objekt:w.obj||undefined});if(!r){b.disabled=false;return true}
+  docUebernehmen('hw',r.hw,r.doc);await nach('✓ '+r.hw+' ist freigegeben');return true}
+ if(d.regnein){const z=REGS.find(x=>x.id===d.regnein);if(!confirm('Registrierung von '+z.name+' ablehnen? Die Angaben werden gelöscht.'))return true;b.disabled=true;if(await zugangFn({aktion:'reg_ablehnen',id:z.id}))await nach('Abgelehnt');else b.disabled=false;return true}
+ const u=S.users.find(x=>x.id===(d.pinreset||d.sperr||d.entsperr||d.uloesch));if(!u)return false;
+ if(d.pinreset){pinResetDialog(u);return true}
+ const [aktion,frage,ok]=d.sperr?['sperren','Zugang von '+u.name+' sperren?\n\nAlle Geräte werden abgemeldet. Du kannst den Zugang später wieder entsperren.','Zugang gesperrt']:d.entsperr?['entsperren','','✓ Zugang entsperrt. Der PIN ist gleich geblieben']:['loeschen','Login von '+u.name+' löschen?\n\nDie Person kann sich nicht mehr anmelden. '+(u.rolle==='hw'?'Bestellungen, Objekte und Nutzergruppe bleiben erhalten.':'Aufträge und Ausgaben bleiben erhalten.'),'Login gelöscht'];
+ if(frage&&!confirm(frage))return true;b.disabled=true;if(!await zugangFn({aktion,user_id:u.id})){b.disabled=false;return true}
+ delete ZUGANG[u.id];if(d.uloesch)V=u.hw&&S.hw.some(h=>h.name===u.hw)?{v:'abenutzer',tab:'hw',nr:u.hw}:{v:'abenutzer',tab:u.rolle};await nach(ok);return true}
 let EF={zeit:'monat',art:'alle',acc:'offen'},ESEL=new Set();
 function exportZeilen(){
  const Z=[...S.orders.filter(o=>['ausgeliefert','abgeschlossen'].includes(o.status)).map(o=>({ref:'order:'+o.id,nr:o.nr,d:o.termin,art:'Bestellung HW',artk:'order',obj:o.objekt,ks:o.ks,acc:o.status==='abgeschlossen'})),...S.ausg.map(a=>({ref:'aus:'+a.id,nr:a.nr,d:a.t,art:'Ausgabe',artk:'aus',obj:a.objekt,ks:a.ks,acc:a.inAccess})),...S.nbs.map(n=>({ref:'nb:'+n.id,nr:n.nr,d:n.gesendet,art:'Nachschub',artk:'nb',obj:'–',ks:'–',acc:n.status==='abgeschlossen'}))];
@@ -2419,7 +2529,7 @@ function vAIcon(){
  +`<p class="muted" style="margin-top:16px">📱 iPhone: Ein Icon, das schon auf dem Homebildschirm liegt, ändert sich nicht von selbst. App dort löschen, die Seite in Safari öffnen und über Teilen › «Zum Home-Bildschirm» neu hinzufügen.</p>`);
 }
 function vAMehr(){
- return shell('Mehr','Admin',null,ADMGRP.map(([g,it])=>`${g?`<h2>${g}</h2>`:'<h2>&nbsp;</h2>'}<div class="list tight">${it.filter(n=>!ADMBOTTOM.some(b=>b[0]===n[0])).map(n=>`<button class="li" data-go="${n[0]}"><span class="lic">${ico(n[1],20)} ${n[2]}</span><span>›</span></button>`).join('')||'<div class="muted" style="padding:10px 0">in der Leiste unten</div>'}</div>`).join('')+'<button class="btn" data-go="apdf" style="margin-top:14px">＋ PDF-Bestellung hochladen</button>');
+ return shell('Mehr','Admin',null,ADMGRP.map(([g,it])=>`${g?`<h2>${g}</h2>`:'<h2>&nbsp;</h2>'}<div class="list tight">${it.filter(n=>!ADMBOTTOM.some(b=>b[0]===n[0])).map(n=>`<button class="li" data-go="${n[0]}"><span class="lic">${ico(n[1],20)} ${n[2]}</span><span>${badge(n[0])?`<i class="badge" style="position:static">${badge(n[0])}</i> `:''}›</span></button>`).join('')||'<div class="muted" style="padding:10px 0">in der Leiste unten</div>'}</div>`).join('')+'<button class="btn" data-go="apdf" style="margin-top:14px">＋ PDF-Bestellung hochladen</button>');
 }
 
 
@@ -2445,7 +2555,7 @@ function shVorschau(n){
   artikel:S.articles.map(a=>({...a,einh:hwDarf(a,h)})).filter(a=>a.einh.length).sort((a,b)=>a.gruppe===b.gruppe?a.name.localeCompare(b.name,'de'):(a.gruppe||'').localeCompare(b.gruppe||'','de'))};
 }
 // Stand auffrischen: jede Minute, solange die App sichtbar ist
-function hwTakt(){clearInterval(SHT);SHT=setInterval(async()=>{if(!echtHw()||document.visibilityState!=='visible')return;try{const alt=JSON.stringify([SH.orders,SH.neu,SH.objekte]);await hwLaden(false);if(alt!==JSON.stringify([SH.orders,SH.neu,SH.objekte]))liveRender()}catch(e){}},60e3)}
+function hwTakt(){clearInterval(SHT);SHT=setInterval(async()=>{if(!echtHw()||document.visibilityState!=='visible')return;await benutzerLaden();if(await zugangWeg())return;try{const alt=JSON.stringify([SH.orders,SH.neu,SH.objekte]);await hwLaden(false);if(alt!==JSON.stringify([SH.orders,SH.neu,SH.objekte]))liveRender()}catch(e){}},60e3)}
 const sArt=nr=>SH.artikel.find(a=>String(a.nr)===String(nr));
 const istFav=nr=>SH.favs.some(f=>String(f)===String(nr));
 // Warenkorb: bleibt auf dem Gerät, gehört aber fest zu diesem Login
@@ -2531,7 +2641,8 @@ function vSBestDet(){
  <div class="list tight">${o.pos.map(p=>`<div class="al"><span class="em shem">${sBild(sArt(p.artnr))}</span><span class="n"><b>${esc(p.name)}</b>${p.best?`<small class="bad">${p.menge?'vom Admin geändert, bestellt war '+esc(p.best):'vom Admin gestrichen, bestellt war '+esc(p.best)}</small>`:''}</span><b style="white-space:nowrap">${p.menge} ${esc(p.einheit)}</b></div>`).join('')}</div>
  <button class="btn2" data-snochmal="${esc(o.id)}">↻ Nochmals bestellen</button>`);
 }
-function vSKonto(){return shopShell(`<h1>Mein Konto</h1><div class="kopfd" style="max-width:620px"><b>🔒 Vom Admin vorgegeben</b><div><span>Name</span><b>${esc(SH.name)}</b></div>${SH.objekte.map(o=>`<div><span>Objekt</span><b>${esc(o.name)} · KS ${esc(o.ks||'–')}</b></div>`).join('')}<p class="muted" style="margin:8px 0 0">Stimmt etwas nicht? Bitte beim Admin melden.</p></div>${alsHwIch()?'<div class="card muted" style="max-width:620px">Das ist dein Admin-Konto mit Besteller-Profil. Push, PIN und Abmelden findest du als Admin unter «Einstellungen».</div>':alsHw()?'<div class="card muted" style="max-width:620px">Push, PIN und Abmelden sieht nur der Besteller selbst. Den PIN setzt du unter «Benutzer & Zugang».</div>':pushKarte()+`<div class="card" style="max-width:620px">${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button></div>`}`,{ohneKorb:1})}
+const hwFaceKarte=()=>{if(!faceMoeglich())return '';const f=JSON.parse(localStorage.getItem(FACEKEY)||'null'),an=f?.user===S.me&&!!f?.id;return `<div class="set"><span><b>Face ID</b><br><span class="muted">${an?'am Handy bei jedem Öffnen':'freiwillig, nur für dieses Gerät'}</span></span><button class="btn2 sm" data-hwface="${an?0:1}">${an?'Ausschalten':'Einschalten'}</button></div>`};
+function vSKonto(){return shopShell(`<h1>Mein Konto</h1><div class="kopfd" style="max-width:620px"><b>🔒 Vom Admin vorgegeben</b><div><span>Name</span><b>${esc(SH.name)}</b></div>${SH.objekte.map(o=>`<div><span>Objekt</span><b>${esc(o.name)} · KS ${esc(o.ks||'–')}</b></div>`).join('')}<p class="muted" style="margin:8px 0 0">Stimmt etwas nicht? Bitte beim Admin melden.</p></div>${alsHwIch()?'<div class="card muted" style="max-width:620px">Das ist dein Admin-Konto mit Besteller-Profil. Push, PIN und Abmelden findest du als Admin unter «Einstellungen».</div>':alsHw()?'<div class="card muted" style="max-width:620px">Push, PIN und Abmelden sieht nur der Besteller selbst. Den PIN setzt du unter «Benutzer & Zugang».</div>':pushKarte()+`<div class="card" style="max-width:620px">${pinKarte(me())}${hwFaceKarte()}<button class="btn2" data-abmelden>Abmelden</button></div>`}`,{ohneKorb:1})}
 function sInKorb(nr,e,m){const k=sKorb(),x=k.pos.find(p=>String(p.artnr)===String(nr)&&p.einheit===e);if(x)x.menge=Math.min(999,x.menge+m);else k.pos.push({artnr:String(nr),einheit:e,menge:m});sKorbNeu()}
 // Klicks im Shop; true = erledigt
 async function shopKlick(d,b){
@@ -2575,18 +2686,18 @@ function hwPosAendern(o,i,neu){const p=o.pos[i],alt=p.menge+' '+p.einheit;if(!p.
 
 const VIEWS={shome:vShop,skat:vSKat,sart:vSArt,sfav:vSFav,skorb:vSKorb,sbest:vSBest,sbestdet:vSBestDet,skonto:vSKonto,login:vLogin,face:vFace,mstart:vMStart,mauftraege:vMAuftraege,mauftrag:vMAuftrag,mausgabe:vMAusgabe,aauferf:vMAusgabe,mnachschub:vMNachschub,mnbdet:vMNbDet,msuche:vMSuche,martikel:vMArtikel,mort:vMOrt,mmeld:vMeld,
  apushicon:vAPushIcon,adash:vDash,aeingang:vAEingang,ameld:vMeld,apdf:vAPdf,aauftraege:vAAuftraege,aauftrag:vAAuftrag,anb:vANb,anbdet:vANbDet,aaus:vAAus,ahist:vAHist,aausdet:vAAusDet,aartikel:vAArtikel,abezueger:vABezueger,abenutzer:vABenutzer,aexport:vAExport,aeinst:vAEinst,aicon:vAIcon,amehr:vAMehr};
-let FACE_OK=false;
+let FACE_OK=false,VOR_FACE=null;// Seite vor der Face-ID-Sperre, danach geht es dort weiter
 function render(){
  if(!S.me||!geladen){if(V.v!=='login')V={v:'login'}}
- else if((faceNoetig()==='einrichten'&&FACE_OK!==true)||(faceNoetig()==='pruefen'&&!FACE_OK))V={v:'face'};
- else if(V.v==='face'||V.v==='login')V={v:startSeite()};
+ else if((faceNoetig()==='einrichten'&&FACE_OK!==true)||(faceNoetig()==='pruefen'&&!FACE_OK)){if(V.v!=='face'&&V.v!=='login')VOR_FACE=V;V={v:'face'}}
+ else if(V.v==='face'||V.v==='login'){V=VOR_FACE||{v:startSeite()};VOR_FACE=null}
  if(S.me&&geladen&&alsHw()){if(S.hw.some(h=>h.name===alsHw())){SH=shVorschau(alsHw());if(alsHwIch())SH.favs=ICHFAV}else S.als=null}
- if(S.me&&geladen&&istHw()!==(V.v[0]==='s'))V={v:startSeite()};
+ if(S.me&&geladen&&V.v!=='face'&&istHw()!==(V.v[0]==='s'))V={v:startSeite()};
  if(S.me&&isAdm()&&V.v[0]==='m')V={v:'adash'};
  if(S.me&&!isAdm()&&!istHw()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
- if(fokus&&/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
+ if(fokus&&/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq|benq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
  if(window.QRCode)document.querySelectorAll('[data-qrbild]').forEach(el=>{try{el.innerHTML=`<img src="${qrBild(el.dataset.qrbild,220)}" alt="QR-Code">`}catch(e){}});
  setTimeout(artLinkPruefen,0);
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
@@ -3000,12 +3111,15 @@ document.addEventListener('click',async e=>{
  if(d.pushein!==undefined){b.disabled=true;await pushEin();return}
  if(d.pushaus!==undefined){b.disabled=true;await pushAus();return}
  if(d.pushtest!==undefined){b.disabled=true;await pushTest();b.disabled=false;return}
+ if(await regKlick(d,b))return;
+ if(d.hwface!==undefined){if(d.hwface==='1'){try{await faceEinrichten();FACE_OK=true;toast('✓ Face ID ist eingeschaltet')}catch(x){toast('Face ID hat nicht geklappt. Nochmals tippen.')}}else{localStorage.removeItem(FACEKEY);toast('Face ID ist ausgeschaltet')}render();return}
+ if(await benKlick(d,b))return;
  if(d.face!==undefined){LOGIN.fehler='';try{faceNoetig()==='einrichten'?await faceEinrichten():await facePruefen();FACE_OK=true;render()}catch(x){LOGIN.fehler='Face ID hat nicht geklappt. Nochmals tippen.';LOGIN.faceFehler=true;render()}return}
  if(d.ohneface!==undefined){localStorage.setItem(FACEKEY,JSON.stringify({ohne:true,user:S.me}));FACE_OK=true;LOGIN.fehler='';render();return}
  if(istHw()&&await shopKlick(d,b))return;
- if(d.go){if(d.go==='abezueger')BZ={...BZ0};if(['mausgabe','mnachschub'].includes(d.go)&&V.v!==d.go){listQ='';listGrp=''}go(d.go,{id:d.id,nr:d.nr,tab:d.tab,step:d.step?+d.step:undefined,korb:d.korb});return}
+ if(d.go){if(d.go==='abezueger')BZ={...BZ0};if(['mausgabe','mnachschub'].includes(d.go)&&V.v!==d.go){listQ='';listGrp=''}go(d.go,{id:d.id,nr:d.nr,tab:d.tab,step:d.step?+d.step:undefined,korb:d.korb,d:d.d});return}
  if(d.openmsg){const m=S.msgs.find(x=>x.id===d.openmsg);m.read=true;save();const [t,id]=m.ref||[];
-  if(isAdm())go(t==='order'?'aauftrag':t==='nb'?'anbdet':t==='aus'?'aausdet':'aeingang',{id});else go(t==='order'?'mauftrag':t==='nb'?'mnachschub':'mmeld',{id,tab:t==='nb'?'unterwegs':undefined});return}
+  if(isAdm())go(t==='order'?'aauftrag':t==='nb'?'anbdet':t==='aus'?'aausdet':t==='reg'?'abenutzer':'aeingang',t==='reg'?{}:{id});else go(t==='order'?'mauftrag':t==='nb'?'mnachschub':'mmeld',{id,tab:t==='nb'?'unterwegs':undefined});return}
  if(d.zu){S.zu=S.zu||{};S.zu[d.zu]=!S.zu[d.zu];save();render();return}
  if(d.hiart){HI.art=d.hiart;render();return}
  if(d.mfilt){MFILT=d.mfilt;render();return}
@@ -3154,7 +3268,6 @@ document.addEventListener('click',async e=>{
   o.status='abgelehnt';o.absage=g;log(o,'abgelehnt: '+g);save();toast('Abgelehnt. Der Hauswart bekommt eine Meldung.');go('aeingang');return}
 
  if(d.zugang){b.disabled=true;const r=await zugangFn({aktion:'erstellen',user_id:d.zugang});if(!r){b.disabled=false;return}ZUGANG[d.zugang]={link:zugangLink(r.token),bis:r.gueltig_bis};await benutzerLaden();go('abenutzer',{id:d.zugang});return}
- if(d.sperr){if(!confirm('Alle Geräte dieser Person sperren? Danach braucht sie einen neuen Zugang.'))return;const r=await zugangFn({aktion:'sperren',user_id:d.sperr});if(!r)return;delete ZUGANG[d.sperr];await benutzerLaden();toast('Geräte gesperrt, neuer Zugang nötig');render();return}
  if(d.permail){const z=ZUGANG[d.permail],u=S.users.find(x=>x.id===d.permail);if(!z)return;location.href='mailto:?subject='+encodeURIComponent('Zugang Magazin HBA')+'&body='+encodeURIComponent('Hallo '+(u?.name||'')+'\n\nMit diesem Link richtest du dein Handy für die App «Magazin HBA» ein. Er ist einmal verwendbar und gültig bis '+dch(z.bis)+' '+zeit(z.bis)+'.\n\n'+z.link+'\n\nTipp: Danach in Safari «Teilen › Zum Home-Bildschirm» wählen.\n');return}
  if(d.bestdl){const n=S.nbs.find(x=>x.id===d.bestdl);if(!n?.bestPfad){toast('Datei nicht vorhanden');return}const w=window.open('','_blank');const {data,error}=await sb.storage.from('dateien').createSignedUrl(n.bestPfad,600);if(error){w?.close();toast('Datei nicht erreichbar');return}if(w)w.location=data.signedUrl;else location.href=data.signedUrl;return}
  if(d.lorte!==undefined){const neu={};$('#lorte').value.split(/\n/).forEach(z=>{const [r,g]=z.split(':');if(!r?.trim())return;const o={};(g||'').split(',').forEach(x=>{const [k,v]=x.split('=');if(k?.trim())o[k.trim()]=Math.max(1,parseInt(v)||5)});if(!Object.keys(o).length)o.A=5;neu[r.trim()]=o});
@@ -3208,6 +3321,9 @@ async function artikelImport(file){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.m&&!document.querySelector('.modal:not(.maske)')){delete V.m;MBILD=null;render()}});
 document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='benq'){BEN.q=t.value;render();return}
+ if(t.id==='rkz'){t.dataset.selbst=t.value?'1':'';return}
+ if((t.id==='rvor'||t.id==='rnach')&&!$('#rkz').dataset.selbst){$('#rkz').value=kzVorschlag($('#rvor').value+' '+$('#rnach').value);return}
  if(t.id==='bzq'){BZ.q=t.value;render();return}
  if(t.id==='m_hwq'){const q=t.value.toLowerCase();document.querySelectorAll('.maske .objwahl label').forEach(l=>l.style.display=l.dataset.on.includes(q)?'':'none');return}
  if(t.id==='hwobjq'){const q=t.value.toLowerCase();document.querySelectorAll('.objwahl label').forEach(l=>l.style.display=l.dataset.on.includes(q)?'':'none');return}
@@ -3261,26 +3377,35 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='fotodirekt'&&t.files[0])bildLaden(t.files[0],u=>{art(t.dataset.nr).foto=u;save();toast('Foto gespeichert');render()});
  if(t.id==='vcsv'&&t.files[0]){const txt=await t.files[0].text();const rows=txt.split(/\r?\n/).filter(Boolean).slice(1).map(r=>r.split(/[;,]/));const typ=V.tab||'hw';let n=0;
   rows.forEach(r=>{if(r.length<2)return;n++;if(typ==='hw')S.hw.push({name:r[0],objekt:r[1],neu:false});if(typ==='obj')S.objekte.push({name:r[0],ks:r[1],neu:false});if(typ==='ks')S.ks.push({nr:r[0],name:r[1],neu:false})});save();toast(n+' Einträge geladen');render()}
+ if(t.dataset.regw){const w=REGW[t.dataset.id];w[t.dataset.regw]=t.value;if(t.dataset.regw==='hw')w.obj='';t.blur();render();return}
  if(t.id==='nbbest'){$('#nbdatn').textContent=t.files[0]?.name||'Bestellbestätigung anhängen (optional)';return}
  if(t.id==='artcsv'&&t.files[0]){artikelImport(t.files[0]);t.value=''}
 });
-async function zugangFn(body){
+// Edge Function «zugang» aufrufen: Antwort oder {fehler}; zugangFn zeigt den Fehler gleich an
+async function zugangRoh(body){
  const {data,error}=await sb.functions.invoke('zugang',{body});
- if(error){let t=error.message;try{t=(await error.context.json()).fehler||t}catch(x){}toast('⚠️ '+t);return null}
- return data;
+ if(error){let t='Keine Verbindung. Internet prüfen und nochmals versuchen.';try{t=(await error.context.json()).fehler||t}catch(x){}return {fehler:t}}
+ return data||{};
 }
+async function zugangFn(body){const r=await zugangRoh(body);if(r.fehler){toast('⚠️ '+r.fehler);return null}return r}
+// Eigener Zugang gesperrt, gelöscht oder PIN zurückgesetzt, während die App offen ist
+async function zugangWeg(){const i=S.users.find(u=>u.id===S.me);if(!S.me||!geladen||(i&&!i.gesperrt&&!i.pin_neu))return false;
+ geladen=false;clearInterval(SHT);try{liveKanal&&sb.removeChannel(liveKanal)}catch(e){}liveKanal=null;onlineStoppen();await sitzungStarten();return true}
 const zugangLink=t=>location.origin+location.pathname+'#zugang='+t;
 function geraetName(){const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'PC':/Macintosh/.test(u)?'Mac':'Gerät'}
 async function sitzungStarten(){
  const {data:{session}}=await sb.auth.getSession();
+ if(!session&&regMerk()){S.me=null;regWarten();regNachfragen();return}
  if(!session){S.me=null;const {data:da}=await sb.rpc('admin_vorhanden');LOGIN.zustand=da===false?'einrichten':'anmelden';render();return}
  S.me=session.user.id;LOGIN.zustand='laden';render();
  // Zuerst prüfen, ob dieses Konto noch Zugang hat
- await benutzerLaden();const ich=S.users.find(u=>u.id===S.me);
+ const da=await benutzerLaden(),ich=S.users.find(u=>u.id===S.me);
+ if(!da){LOGIN.zustand='anmelden';LOGIN.fehler='Daten konnten nicht geladen werden. Internet prüfen und Seite neu laden.';S.me=null;render();return}
  if(!ich||ich.gesperrt){geladen=false;await sb.auth.signOut();S.me=null;S.users=[];LOGIN.zustand='gesperrt';render();return}
+ if(ich.pin_neu){geladen=false;LOGIN.zustand='pinneu';render();return}
  try{if(ich.rolle==='hw'){await hwLaden(true);geladen=true}else await allesLaden()}catch(e){console.error(e);LOGIN.zustand='anmelden';LOGIN.fehler='Daten konnten nicht geladen werden. Internet prüfen und Seite neu laden.';S.me=null;render();return}
  if(ich.rolle==='hw'){sb.rpc('bin_aktiv').then(()=>{});hwTakt();V={v:'shome'};render();pushPruefen().then(render);if(new URLSearchParams(location.search).get('msg')){history.replaceState(null,'',location.pathname);go('sbest')}return}
- sb.from('profiles').update({aktiv:new Date().toISOString()}).eq('id',S.me).then(()=>{});
+ sb.rpc('bin_aktiv').then(()=>{});if(ich.rolle==='admin')regLaden().then(liveRender);
  liveStarten();onlineStarten();V={v:startSeite()};render();if(alsHwIch())ichFavLaden();
  pushPruefen().then(render);
  const mq=new URLSearchParams(location.search).get('msg');
@@ -3299,9 +3424,15 @@ async function abmelden(){
   const r=await zugangFn({aktion:'einloesen',token:m[1],geraet:geraetName()});
   if(r?.token_hash){const {error}=await sb.auth.verifyOtp({token_hash:r.token_hash,type:'magiclink'});if(error)LOGIN.fehler='Anmeldung fehlgeschlagen: '+error.message}
   else LOGIN.fehler='Der Link ist ungültig oder abgelaufen. Bitte beim Admin einen neuen verlangen.'}
- await sitzungStarten();
+ // Link zum Registrieren: nur auf Geräten, die noch nicht angemeldet sind
+ const rg=location.hash.match(/reg=([0-9a-f]{32})/);
+ if(rg){const {data:{session}}=await sb.auth.getSession();
+  if(session){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('Du bist auf diesem Gerät schon angemeldet'),1200)}
+  else if(!regMerk()){render();const i=await zugangRoh({aktion:'reg_info',token:rg[1]});LOGIN.reg={token:rg[1],gruppe:i.gruppe,fehler:i.fehler};LOGIN.zustand='reg';render()}}
+ if(LOGIN.zustand!=='reg')await sitzungStarten();
  // Beim Zurückkehren in die App: am Handy erneut Face ID verlangen und Daten auffrischen
- document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.me&&geladen&&echtHw()){try{await hwLaden(true)}catch(e){}liveRender();return}
+ document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.me&&geladen&&echtHw()){await benutzerLaden();if(await zugangWeg())return;if(modus()==='handy'){FACE_OK=false;if(faceNoetig()){render();return}}try{await hwLaden(true)}catch(e){}liveRender();return}
+  if(document.visibilityState==='visible'&&!S.me&&LOGIN.zustand==='wartet'){regNachfragen();return}
   if(document.visibilityState==='visible'&&S.me&&geladen){if(echterAdm()&&modus()==='handy')FACE_OK=false;if(!offlineGemeldet&&!syncLaeuft&&!syncT){try{await allesLaden()}catch(e){}}render()}});
 })();
 
