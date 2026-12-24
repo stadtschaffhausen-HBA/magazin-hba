@@ -677,6 +677,12 @@ table.apos td.ab{width:56px}.ortk{display:inline-block;background:var(--k);color
 .lf{border-bottom:1px solid var(--line);padding-bottom:6px}.lf:last-child{border-bottom:0}.lfh{display:flex;align-items:center;gap:10px;padding:10px 18px 4px;min-height:44px}.lfh b{flex:1;font-size:15px}.lfh button{background:#fff;border:1.5px solid #BBB;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:bold;min-height:40px;color:#000;white-space:nowrap;cursor:pointer}
 .lp{display:flex;gap:12px;padding:7px 18px;font-size:14px;align-items:center}.lp .em{width:38px;height:38px;flex:none}.lp .q{width:104px;font-weight:bold;flex:none}.lp .t{flex:1;min-width:0}.lp small{color:var(--g);display:block;font-size:12.5px}.lp .ok,.lp .bad{font-size:12.5px;white-space:nowrap}
 .m-handy .lp{gap:10px;padding:7px 14px}.m-handy .lp .q{width:78px}.m-handy .lfh{padding:10px 14px 4px}
+.xg{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.m-handy .xg,.m-tablet .xg{grid-template-columns:minmax(0,1fr);gap:14px}
+.xk{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:18px;min-width:0}.xk h2{margin:0 0 3px;font-size:18px;color:var(--k);text-transform:none;letter-spacing:0}.xk p{margin:0 0 12px;color:var(--g);font-size:14px}.xk p b{color:var(--k)}
+.xz{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #EEE}.xz i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;font-weight:bold;display:grid;place-items:center;font-size:14px}.xz .tx{flex:1;min-width:0;font-size:15px}.xz small,.xs small{display:block;color:var(--g);font-size:13px}
+.xz button,.xf button{border-radius:9px;min-height:44px;padding:0 14px;font-weight:bold;font-size:14px;border:1.5px solid #BBB;background:#fff;color:#000;white-space:nowrap;cursor:pointer}.xz .y,.xf .y{background:var(--y);border-color:var(--y)}.xz .k{background:var(--k);border-color:var(--k);color:#fff}.xf{display:flex;gap:8px}.xf button{flex:1}.xf button:disabled{opacity:.45;cursor:default}
+.xl{font-size:13px;font-weight:bold;color:var(--g);margin:14px 0 6px}.xk .achips,.m-handy .xk .achips{margin:0;padding:0;flex-wrap:wrap;overflow:visible}.xk .achips button{min-height:40px;padding:7px 14px}.xk select{width:100%;min-height:44px}.xs{background:#F6F6F4;border-radius:10px;padding:10px 12px;margin:16px 0 12px;font-size:14px}.xs b{font-size:16px}.xd{margin-top:8px}.xk .hlink{margin-top:6px}
+@media (max-width:360px){.xk{padding:14px}.xz button{padding:0 9px;font-size:13px}.xd{flex-direction:column}}
 .acb{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:10px 14px}.acb .t{flex:1;font-size:13.5px;color:var(--g)}.acb .t b{display:block;font-size:15px;color:var(--k)}.acb button{border-radius:9px;min-height:44px;padding:0 14px;font-weight:bold;font-size:13.5px;border:1.5px solid #BBB;background:#fff;color:#000;cursor:pointer;white-space:nowrap}.acb .k{background:var(--k);border-color:var(--k);color:#fff}
 .m-handy .acb{flex-wrap:wrap}.m-handy .acb .t{flex:1 0 100%}.m-handy .acb button{flex:1}
 .apan>.lp:last-child{padding-bottom:14px}.lp .kq{display:flex;gap:4px;flex:none;align-items:center}.lp .kq>*{margin:0}.kfuss{padding:4px 18px 14px}
@@ -980,7 +986,6 @@ function loeschen(L){
  S.ausg=S.ausg.filter(a=>!weg.aus.has(a.id));
  S.nbs=S.nbs.filter(n=>!weg.nb.has(n.id));
  S.msgs=S.msgs.filter(m=>!weg.msg.has(m.id)&&!['order','aus','nb'].some(k=>[...weg[k]].some(id=>msgZu(m,k,id))));
- ['order','aus','nb'].forEach(k=>weg[k].forEach(id=>ESEL.delete(k+':'+id)));
  WAHL.sel.clear();save();
  toast('🗑 '+(L.length===1?'1 Eintrag':L.length+' Einträge')+' gelöscht');
  return L.length;
@@ -1314,7 +1319,11 @@ function tabelleFuer(ref){
   const L=id==='hw'?S.hw.filter(w).map(x=>[x.name,x.funktion||'',hwObj(x).join(', '),x.objekt||'',akt(x),st(x)]):id==='obj'?S.objekte.filter(w).map(x=>[x.name,x.kurz||'',x.nr??'',x.ks,x.direkt?'ja':'nein',akt(x),st(x)]):S.ks.filter(w).map(x=>[x.nr,x.name,x.gueltigBis||'',akt(x),st(x)]);
   return {titel:'Neue und geänderte Vorlagen',kopf:[],cols:id==='hw'?['Name','Funktion','Objekte','Standard','Aktiv','Status']:id==='obj'?['Name','Kurz','Nr','KS','OhneHW','Aktiv','Status']:['Nr','Bezeichnung','GueltigBis','Aktiv','Status'],rows:L,datei:'Vorlagen_'+id}}
  if(typ==='artikel')return {titel:'Artikel',kopf:[],cols:['ArtikelNr','Bezeichnung','Gruppe','Lieferant','Raum','Regal','Fach','ImShop'],rows:S.articles.map(a=>[a.nr,a.name,a.gruppe,a.lieferant,...[0,1,2].map(i=>ortTeile(a.ort)[i]||''),a.shop?1:0]),datei:'Artikel_Lagerorte'};
- const rows=[],acc=typ==='access'?new Set(accOffen(id).map(x=>x.ref)):null,nur=r=>acc?acc.has(r):typ!=='auswahl'||ESEL.has(r);S.orders.filter(o=>!['hwneu','abgelehnt'].includes(o.status)&&nur('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,o.erfasst==='admin'?'Admin-Auftrag':'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit,o.besteller||'',gerichtetVon(o)])));S.ausg.filter(a=>nur('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,artX(p.artnr).name,ausMg(p).m,ausMg(p).e,a.hw||'',vonPlain(a)])));
+ if(typ==='ausw')return auswTabelle();
+ // Für Access: 'access:0' alle offenen, 'access:aus' nur Ausgaben, 'lauf:ZEIT' eine frühere Übernahme nochmals
+ const nur=new Set((typ==='lauf'?accLaeufe().find(x=>x.t===+id)?.L||[]:accOffen(id)).map(x=>x.ref)),rows=[];
+ S.orders.filter(o=>nur.has('order:'+o.id)).forEach(o=>o.pos.forEach(p=>rows.push([o.nr,o.erfasst==='admin'?'Admin-Auftrag':'HW-Bestellung',dch(o.termin),o.objekt,o.ks,p.artnr||'',p.name,p.ger??p.menge,p.einheit,o.besteller||'',gerichtetVon(o)])));
+ S.ausg.filter(a=>nur.has('aus:'+a.id)).forEach(a=>a.pos.forEach(p=>rows.push([a.nr,'Ausgabe',dch(a.t),a.objekt,a.ks,p.artnr,artX(p.artnr).name,ausMg(p).m,ausMg(p).e,a.hw||'',vonPlain(a)])));
  return {titel:'Export',kopf:[],cols:['Nr','Art','Datum','Objekt','KS','ArtikelNr','Bezeichnung','Menge','Einheit','Hauswart','ErfasstVon'],rows,datei:'Export_Magazin'};
 }
 const csv=t=>[t.cols,...t.rows].map(r=>r.map(c=>{c=String(c??'');return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\r\n');
@@ -1324,7 +1333,7 @@ function makePdf(t){
  d.setTextColor(0);d.setFont('helvetica','bold');d.setFontSize(17);d.text(t.titel,25,26);d.setDrawColor(248,220,0);d.setLineWidth(1);d.line(25,29,185,29);d.setLineWidth(.2);
  let y=37;d.setFontSize(9.5);t.kopf.forEach(([k,v])=>{d.setFillColor(242);d.rect(25,y-4.5,40,7,'F');d.setFont('helvetica','bold');d.text(k,27,y);d.setFont('helvetica','normal');d.text(String(v),68,y);y+=7});
  // Spaltenbreiten nach Inhalt: Bezeichnung breit, Zahlen schmal; lange Texte umbrechen statt abschneiden
- const gew=t.cols.map(c=>/Bezeichnung/.test(c)?3.8:/Grund|Bemerkung|Objekt|Hauswart|Lieferant|Erfasst/.test(c)?2:1.3);
+ const gew=t.gew||t.cols.map(c=>/Bezeichnung/.test(c)?3.8:/Grund|Bemerkung|Objekt|Hauswart|Lieferant|Erfasst/.test(c)?2:1.3);
  const sum=gew.reduce((a,b)=>a+b,0),ws=gew.map(g=>160*g/sum),xs=ws.map((_,i)=>25+ws.slice(0,i).reduce((a,b)=>a+b,0));
  y+=5;d.setFillColor(26);d.rect(25,y-5,160,7,'F');d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(8.5);t.cols.forEach((c,i)=>d.text(d.splitTextToSize(String(c),ws[i]-2)[0]||'',xs[i]+2,y));d.setTextColor(0);d.setFont('helvetica','normal');d.setFontSize(9.5);y+=7;
  t.rows.forEach(r=>{const z=r.map((c,i)=>d.splitTextToSize(String(c??''),ws[i]-3));const h=Math.max(1,...z.map(l=>l.length))*4.2;
@@ -1339,7 +1348,7 @@ async function datei(art,ref){
  try{
   if(art==='csv')data='﻿'+csv(t);
   else if(art==='xlsx'){const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet([[t.titel],[],...t.kopf,[],t.cols,...t.rows]);XLSX.utils.book_append_sheet(wb,ws,'Daten');data=new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'}))}
-  else data=new Uint8Array(makePdf(t));
+  else data=new Uint8Array(makePdf(t.pdf||t));
  }catch(e){toast('Datei konnte nicht erstellt werden: '+e.message);return}
  // Datei im Browser herunterladen
  const typ={csv:'text/csv;charset=utf-8',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pdf:'application/pdf'}[art];
@@ -1383,7 +1392,7 @@ function go(v,p={}){if(WAHL.liste&&WAHL.liste!==v)WAHL={liste:null,sel:new Set()
 function zurueck(){let z;while((z=VERLAUF.pop())&&z.v===V.v&&JSON.stringify(z)===JSON.stringify(V));
  if(WAHL.liste)WAHL={liste:null,sel:new Set()};V=z||{v:startSeite()};render();window.scrollTo(0,0)}
 const MAGNAV=[['mstart','layout-dashboard','Dashboard'],['mauftraege','clipboard-check','Aufträge'],['mausgabe','send','Ausgabe'],['mnachschub','package','Nachschub'],['msuche','search','Suche']];
-const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['ahist','history','Historie'],['aexport','download','Exporte & Archiv']]],['',[['aeinst','settings','Einstellungen']]]];
+const ADMGRP=[['',[['adash','layout-dashboard','Dashboard']]],['TAGESGESCHÄFT',[['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['aaus','send','Ausgaben']]],['STAMMDATEN',[['aartikel','folder-open','Artikel & Sortiment'],['abezueger','building-2','Bezüger & Objekte'],['abenutzer','users','Benutzer & Zugang']]],['AUSWERTUNG',[['ahist','history','Historie'],['aexport','download','Access & Exporte']]],['',[['aeinst','settings','Einstellungen']]]];
 const ADMBOTTOM=[['adash','layout-dashboard','Dashboard'],['aeingang','inbox','Eingang'],['aauftraege','clipboard-check','Aufträge'],['anb','package','Nachschub'],['amehr','menu','Mehr']];
 const navGroup={mauftrag:'mauftraege',martikel:'msuche',mort:'msuche',mnbdet:'mnachschub',mmeld:'mstart',aauftrag:'aauftraege',aauferf:'aauftraege',apdf:'aauftraege',anbdet:'anb',aausdet:'aaus',ameld:'adash',apushicon:'aeinst',aicon:'aeinst'};
 function badge(k){
@@ -2093,6 +2102,26 @@ function vAEingang(){
    damit später Dazugekommenes nicht aus Versehen als übernommen gilt. */
 // art 'aus' = nur Ausgaben, sonst Aufträge und Ausgaben
 const accOffen=art=>[...S.orders.filter(o=>art!=='aus'&&o.status==='ausgeliefert').map(o=>({ref:'order:'+o.id,t:'Auftrag '+o.nr+' · '+o.objekt})),...S.ausg.filter(a=>!a.inAccess).map(a=>({ref:'aus:'+a.id,t:'Ausgabe '+a.nr+' · '+a.objekt}))];
+// Übernahme festhalten: accT = Zeitpunkt der Übernahme (gleich für alle zusammen). Einzeln abgehakt: Tagesbeginn, damit ein Tag zusammen bleibt.
+const accTag=()=>new Date().setHours(0,0,0,0);
+function accSetzen(ref,t){const [k,...x]=ref.split(':'),id=x.join(':');
+ if(k==='order'){const o=S.orders.find(y=>y.id===id);if(!o||o.status!=='ausgeliefert')return 0;o.status='abgeschlossen';o.inAccess=true;o.accT=t;log(o,'in Access übernommen, abgeschlossen');return 1}
+ const a=S.ausg.find(y=>y.id===id);if(!a||a.inAccess)return 0;a.inAccess=true;a.accT=t;return 1}
+// Frühere Übernahmen, neueste zuerst: [{t, L:[{ref,t}]}]
+function accLaeufe(){const M=new Map(),zu=(t,x)=>{if(!M.has(t))M.set(t,[]);M.get(t).push(x)};
+ S.orders.forEach(o=>{if(o.accT&&o.status==='abgeschlossen')zu(o.accT,{ref:'order:'+o.id,t:'Auftrag '+o.nr+' · '+o.objekt})});
+ S.ausg.forEach(a=>{if(a.accT&&a.inAccess)zu(a.accT,{ref:'aus:'+a.id,t:'Ausgabe '+a.nr+' · '+a.objekt})});
+ return [...M].map(([t,L])=>({t,L})).sort((a,b)=>b.t-a.t)}
+const laufText=t=>dch(t)+' · '+(new Date(t).setHours(0,0,0,0)===t?'einzeln':zeit(t));
+function accZurueckFragen(t){
+ if(!isAdm())return;const l=accLaeufe().find(x=>x.t===t);if(!l)return;
+ const m=kleinDialog(`<div class="ti">↩ Übernahme zurücknehmen?</div><p style="margin:0 0 8px">${laufText(t)}. Angekreuzte Einträge sind danach wieder offen.</p>
+ <div class="objwahl">${l.L.map((x,i)=>`<label><input type="checkbox" data-i="${i}" checked><span>${esc(x.t)}</span></label>`).join('')}</div>
+ <div class="dwarn">⚠️ In Access bleibt alles stehen. Lösche diese Einträge dort zuerst, sonst sind sie nachher doppelt.</div><button class="btn" data-ok>Wieder öffnen</button>`);
+ m.querySelector('[data-ok]').onclick=()=>{const W=[...m.querySelectorAll('[data-i]:checked')].map(x=>l.L[+x.dataset.i]);if(!W.length){toast('Nichts angekreuzt');return}
+  W.forEach(({ref})=>{const [k,...x]=ref.split(':'),id=x.join(':'),y=(k==='order'?S.orders:S.ausg).find(z=>z.id===id);if(!y)return;y.inAccess=false;delete y.accT;if(k==='order'){y.status='ausgeliefert';log(y,'Übernahme in Access zurückgenommen')}});
+  const weg=new Set(W.map(x=>x.ref));S.accCsv=(S.accCsv||[]).filter(x=>!weg.has(x));m.remove();save();render();toast('↩ '+(W.length===1?'1 Eintrag':W.length+' Einträge')+' wieder offen')};
+}
 function accAlleFragen(art){
  if(!isAdm())return;
  const A=accOffen(art);if(!A.length){toast('Nichts offen');return}
@@ -2105,10 +2134,7 @@ function accAlleFragen(art){
  <p>Bestätige nur, wenn die Daten in Access wirklich eingelesen sind. Die Einträge stehen danach in der Historie.</p>
  <button class="btn" id="accok">Ja, in Access übernommen</button><button class="btn2" data-x>Abbrechen</button></div>`;
  document.body.append(m);
- m.querySelector('#accok').onclick=()=>{m.remove();let n=0;
-  L.forEach(({ref})=>{const [k,...x]=ref.split(':'),id=x.join(':');
-   if(k==='order'){const o=S.orders.find(y=>y.id===id);if(o&&o.status==='ausgeliefert'){o.status='abgeschlossen';o.inAccess=true;log(o,'in Access übernommen, abgeschlossen');n++}}
-   else{const a=S.ausg.find(y=>y.id===id);if(a&&!a.inAccess){a.inAccess=true;n++}}});
+ m.querySelector('#accok').onclick=()=>{m.remove();const t=Date.now();let n=0;L.forEach(x=>n+=accSetzen(x.ref,t));
   const weg=new Set(L.map(x=>x.ref));S.accCsv=art?(S.accCsv||[]).filter(x=>!weg.has(x)):[];save();render();toast('✓ '+(n===1?'1 Eintrag':n+' Einträge')+' in Access übernommen')};
 }
 let pdfErg=null;
@@ -2477,16 +2503,46 @@ async function benKlick(d,b){if(!isAdm())return false;
  const [aktion,frage,ok]=d.sperr?['sperren','Zugang von '+u.name+' sperren?\n\nAlle Geräte werden abgemeldet. Du kannst den Zugang später wieder entsperren.','Zugang gesperrt']:d.entsperr?['entsperren','','✓ Zugang entsperrt. Der PIN ist gleich geblieben']:['loeschen','Login von '+u.name+' löschen?\n\nDie Person kann sich nicht mehr anmelden. '+(u.rolle==='hw'?'Bestellungen, Objekte und Nutzergruppe bleiben erhalten.':'Aufträge und Ausgaben bleiben erhalten.'),'Login gelöscht'];
  if(frage&&!confirm(frage))return true;b.disabled=true;if(!await zugangFn({aktion,user_id:u.id})){b.disabled=false;return true}
  delete ZUGANG[u.id];if(d.uloesch)V=u.hw&&S.hw.some(h=>h.name===u.hw)?{v:'abenutzer',tab:'hw',nr:u.hw}:{v:'abenutzer',tab:u.rolle};await nach(ok);return true}
-let EF={zeit:'monat',art:'alle',acc:'offen'},ESEL=new Set();
-function exportZeilen(){
- const Z=[...S.orders.filter(o=>['ausgeliefert','abgeschlossen'].includes(o.status)).map(o=>({ref:'order:'+o.id,nr:o.nr,d:o.termin,art:'Bestellung HW',artk:'order',obj:o.objekt,ks:o.ks,acc:o.status==='abgeschlossen'})),...S.ausg.map(a=>({ref:'aus:'+a.id,nr:a.nr,d:a.t,art:'Ausgabe',artk:'aus',obj:a.objekt,ks:a.ks,acc:a.inAccess})),...S.nbs.map(n=>({ref:'nb:'+n.id,nr:n.nr,d:n.gesendet,art:'Nachschub',artk:'nb',obj:'–',ks:'–',acc:n.status==='abgeschlossen'}))];
- const n=new Date();return Z.filter(z=>(EF.art==='alle'||z.artk===EF.art)&&(EF.acc==='alle'||(EF.acc==='offen'?!z.acc:z.acc))&&(EF.zeit==='alle'||(new Date(z.d).getMonth()===n.getMonth()&&new Date(z.d).getFullYear()===n.getFullYear())));
+/* Access & Exporte: links Übernahme in Access, rechts Liste für die Auswertung (ändert nichts) */
+let EF={zeit:'monat',art:'alle',ks:'',von:'',bis:''},accMehr=false;
+const EFART=[['alle','Alles'],['order','Aufträge'],['aus','Ausgaben'],['nb','Nachschub']];
+const efMonat=v=>{const n=new Date();return [new Date(n.getFullYear(),n.getMonth()+v,1),new Date(n.getFullYear(),n.getMonth()+v+1,1)]};
+// Zeitraum als [ab, vor] und als Text
+function efZeit(){
+ if(EF.zeit==='monat')return efMonat(0);if(EF.zeit==='vormonat')return efMonat(-1);
+ if(EF.zeit==='frei'){const d=(x,p)=>{if(!x)return null;const [j,m,t]=x.split('-').map(Number);return new Date(j,m-1,t+p)};return [d(EF.von,0),d(EF.bis,1)]}
+ return [new Date(+EF.zeit,0,1),new Date(+EF.zeit+1,0,1)]}
+function efText(){const [a,b]=efZeit(),e=b&&new Date(b.getFullYear(),b.getMonth(),b.getDate()-1);return a&&e?dch(a)+' – '+dch(e):a?'ab '+dch(a):e?'bis '+dch(e):'alle Daten'}
+// Was wirklich bewegt wurde: ausgelieferte Aufträge, Ausgaben und erhaltener Nachschub
+function auswAlle(){
+ return [...S.orders.filter(o=>['ausgeliefert','abgeschlossen'].includes(o.status)).map(o=>({k:'order',d:o.termin,nr:o.nr,art:o.erfasst==='admin'?'Admin-Auftrag':'Auftrag',obj:o.objekt,ks:o.ks,wer:o.besteller,pos:o.pos.map(p=>[p.artnr||'',p.name,p.ger??p.menge,p.einheit])})),
+  ...S.ausg.map(a=>({k:'aus',d:a.t,nr:a.nr,art:'Ausgabe',obj:a.objekt,ks:a.ks,wer:a.hw,pos:a.pos.map(p=>{const g=ausMg(p);return [p.artnr,artX(p.artnr).name,g.m,g.e]})})),
+  ...S.nbs.filter(n=>['teil','erhalten','abgeschlossen'].includes(n.status)).map(n=>({k:'nb',d:n.gesendet,nr:n.nr,art:'Nachschub',obj:'',ks:'',wer:n.von,pos:n.pos.map(p=>{const a=artX(p.artnr);return [p.artnr,a.name,p.erh??(n.status==='abgeschlossen'?(p.vpe||0)+(p.pal||0)*(a.palVpe||0):0),'VPE']})}))
+ ].map(x=>({...x,pos:x.pos.filter(p=>+p[2]>0)}));
+}
+function auswZeilen(){const [a,b]=efZeit();return auswAlle().filter(x=>x.pos.length&&(!a||new Date(x.d)>=a)&&(!b||new Date(x.d)<b)&&(EF.art==='alle'||x.k===EF.art)&&(!EF.ks||String(x.ks)===EF.ks)).sort((x,y)=>new Date(x.d)-new Date(y.d))}
+function auswTabelle(){
+ const L=auswZeilen(),kopf=[['Zeitraum',efText()],['Was',EFART.find(x=>x[0]===EF.art)[1]],['Kostenstelle',EF.ks||'Alle'],['Einträge',L.length]],titel='Liste Magazin',datei='Liste_Magazin_'+(/^\d+$/.test(EF.zeit)?EF.zeit:efText().replace(/ – /,'_bis_').replace(/ /g,'_'));
+ return {titel,kopf,datei,cols:['Datum','Nr.','Art','Objekt','KS','Person','Art.-Nr.','Bezeichnung','Menge','Einheit'],rows:L.flatMap(x=>x.pos.map(p=>[dch(x.d),x.nr,x.art,x.obj,x.ks,x.wer||'',...p])),
+  pdf:{titel,kopf,datei,gew:[2,2.1,2.6,1.1,1.3,3.8,1.2,1.4],cols:['Datum','Nr.','Objekt','KS','Art.-Nr.','Bezeichnung','Menge','Einheit'],rows:L.flatMap(x=>x.pos.map(p=>[dch(x.d),x.nr,x.obj||x.art,x.ks,...p]))}};
 }
 function vAExport(){
- const Z=exportZeilen();const o=(k,v,t)=>`<option value="${v}" ${EF[k]===v?'selected':''}>${t}</option>`;
- return shell('Exporte & Archiv','',null,`<div class="row"><label class="f"><span>Zeitraum</span><select id="efz">${o('zeit','monat','dieser Monat')}${o('zeit','alle','alle')}</select></label><label class="f"><span>Art</span><select id="efa">${o('art','alle','Alle')}${o('art','order','Bestellung HW')}${o('art','aus','Ausgabe')}${o('art','nb','Nachschub')}</select></label><label class="f"><span>Status Access</span><select id="efc">${o('acc','offen','noch nicht übernommen')}${o('acc','alle','alle')}${o('acc','ja','übernommen')}</select></label></div>
- <div class="scroll"><table><tr><th></th><th>Nr.</th><th>Datum</th><th>Art</th><th>Objekt</th><th>KS</th><th>Access</th><th>Dateien</th></tr>${Z.map(z=>`<tr class="${ESEL.has(z.ref)?'sel':''}"><td><input type="checkbox" data-esel="${z.ref}" ${ESEL.has(z.ref)?'checked':''} aria-label="wählen"></td><td>${esc(z.nr)}</td><td>${dch(z.d)}</td><td>${z.art}</td><td>${esc(z.obj)}</td><td>${esc(z.ks)}</td><td>${z.acc?'✓':'☐'}</td><td>${dateiKnoepfe(z.ref)}</td></tr>`).join('')}</table></div>${Z.length?'':'<p class="muted">Keine Einträge für diesen Filter.</p>'}
- <div class="row" style="margin-top:12px"><button class="btn" data-file="csv" data-ref="alle:0">⬇ ${ESEL.size?'Auswahl':'Alles'} als CSV für Access</button><button class="btn2" data-file="xlsx" data-ref="alle:0">📊 Excel</button><button class="btn2" data-markacc ${ESEL.size?'':'disabled'}>✓ Als «in Access» markieren</button></div>`);
+ const A=accOffen(),no=A.filter(x=>x.ref.startsWith('order:')).length,na=A.length-no,H=accLaeufe(),HL=accMehr?H:H.slice(0,3);
+ const z=(n,t,s,b='')=>`<div class="xz"><i>${n}</i><span class="tx"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${b}</div>`;
+ const chips=(k,L)=>`<div class="achips">${L.map(([v,t])=>`<button class="${EF[k]===v?'on':''}" data-ef="${k}" data-v="${v}" aria-pressed="${EF[k]===v}">${t}</button>`).join('')}</div>`;
+ const alle=auswAlle(),j=new Date().getFullYear(),jahre=[...new Set([j,...alle.map(x=>new Date(x.d).getFullYear())])].filter(x=>x<=j).sort((a,b)=>b-a).slice(0,3).map(x=>[String(x),x]);
+ const KS=[...new Set(alle.map(x=>String(x.ks||'')).filter(Boolean))].sort(),L=auswZeilen(),n=L.reduce((s,x)=>s+x.pos.length,0),aus=L.length?'':'disabled';
+ return shell('Access & Exporte','',null,`<div class="xg"><div class="xk"><h2>💾 In Access übernehmen</h2>
+ ${A.length?`<p><b>${A.length} offen:</b> ${[no?no+(no===1?' Auftrag':' Aufträge'):'',na?na+(na===1?' Ausgabe':' Ausgaben'):''].filter(Boolean).join(', ')}</p>
+ ${z(1,'CSV holen','nur was noch nicht in Access ist','<button class="y" data-file="csv" data-ref="access:0">⬇ CSV</button>')}${z(2,'In Access einlesen','')}${z(3,'Abhaken','kommt danach in die Historie','<button class="k" data-accalle>✓ Übernommen</button>')}`:'<p>Alles ist übernommen. 👍</p>'}
+ ${H.length?`<div class="xl">Letzte Übernahmen</div>${HL.map(x=>`<div class="xz"><span class="tx"><b>${laufText(x.t)}</b><small>${x.L.length===1?'1 Eintrag':x.L.length+' Einträge'}</small></span><button data-file="csv" data-ref="lauf:${x.t}" aria-label="CSV vom ${laufText(x.t)} nochmals holen">⬇ CSV</button><button data-acczur="${x.t}" aria-label="Übernahme vom ${laufText(x.t)} zurücknehmen">↩ Zurück</button></div>`).join('')}${H.length>3?`<button class="hlink" data-accmehr>${accMehr?'Weniger anzeigen':'Alle '+H.length+' anzeigen ›'}</button>`:''}`:''}</div>
+ <div class="xk"><h2>📊 Liste für Auswertung</h2><p>Zum Anschauen oder Weitergeben. In Access ändert sich nichts.</p>
+ <div class="xl">Zeitraum</div>${chips('zeit',[['monat','Dieser Monat'],['vormonat','Letzter Monat'],...jahre,['frei','Von – bis']])}
+ ${EF.zeit==='frei'?`<div class="row xd"><label class="f"><span>Von</span><input type="date" id="efvon" value="${EF.von}"></label><label class="f"><span>Bis</span><input type="date" id="efbis" value="${EF.bis}"></label></div>`:''}
+ <div class="xl">Was</div>${chips('art',EFART)}
+ <div class="xl">Kostenstelle</div><select id="efks" class="hjahr" aria-label="Kostenstelle"><option value="">Alle Kostenstellen</option>${KS.map(k=>`<option value="${esc(k)}" ${EF.ks===k?'selected':''}>${esc(k)}${S.ks.find(x=>String(x.nr)===k)?.name?' · '+esc(S.ks.find(x=>String(x.nr)===k).name):''}</option>`).join('')}</select>
+ <div class="xs" aria-live="polite"><b>${L.length===1?'1 Eintrag':L.length+' Einträge'}</b> · ${n===1?'1 Artikelzeile':n+' Artikelzeilen'}<small>${efText()}${EF.ks&&EF.art!=='nb'?' · ohne Nachschub, er hat keine Kostenstelle':''}</small></div>
+ <div class="xf"><button class="y" data-file="xlsx" data-ref="ausw:0" ${aus}>📊 Excel</button><button data-file="pdf" data-ref="ausw:0" ${aus}>📄 PDF</button></div></div></div>`);
 }
 /* Einstellungen in Kategorien: Handy/Tablet = Kacheln, jede öffnet eine eigene Seite;
    PC = links Kategorien, rechts der Inhalt (nutzt die Breite) */
@@ -3213,7 +3269,7 @@ document.addEventListener('click',async e=>{
  if(d.entsch){const o=S.orders.find(x=>x.id===V.id);o.restOffen=d.entsch!=='warten'&&fehlPos(o).length>0;o.status=d.entsch;o.adminText=$('#atext').value;
   const t={ausliefern:'Bitte liefern',abholung:'Hauswart holt ab',warten:'Warten auf Nachschub'}[d.entsch];const an=empf();if(an)o.an=an;else delete o.an;log(o,t);melden('mag',t,o.nr+' · '+o.objekt+' · '+o.adminText,['order',o.id],false,an);entsch=null;zurueck();return}
  if(d.adminausg!==undefined){const o=S.orders.find(x=>x.id===V.id);o.pos.forEach(p=>p.geliefert=p.ger||0);if(o.restOffen&&fehlPos(o).length){o.status='warten';log(o,'Teil ausgeliefert (vom Admin bestätigt), Rest offen')}else{o.status='ausgeliefert';log(o,'ausgeliefert (vom Admin bestätigt)')}save();render();return}
- if(d.abschluss!==undefined){const o=S.orders.find(x=>x.id===V.id);o.status='abgeschlossen';o.inAccess=true;log(o,'in Access übernommen, abgeschlossen');save();zurueck();return}
+ if(d.abschluss!==undefined){accSetzen('order:'+V.id,accTag());save();zurueck();return}
  if(d.nbkopie){const n=S.nbs.find(x=>x.id===V.id);try{await navigator.clipboard.writeText(nbText(n,d.nbkopie));toast('📋 Kopiert: '+d.nbkopie)}catch(x){toast('Kopieren nicht möglich. Nimm ⋯ › PDF oder Excel')}return}
  if(d.nbtermin){const n=S.nbs.find(x=>x.id===d.nbtermin),t=$('#nbneu').value;if(!t||t<isoLokal(new Date())){toast('Bitte einen Termin ab heute wählen');return}if(n.liefertermin&&t===isoLokal(n.liefertermin)){toast('Der Termin ist unverändert');return}
   n.liefertermin=t;melden('mag','Nachschub bestellt · neuer Termin',n.nr+' · neu erwartet '+dwt(t),['nb',n.id],false,empf());zurueck();return}
@@ -3222,7 +3278,7 @@ document.addEventListener('click',async e=>{
   n.status='bestellt';n.liefertermin=$('#nblt').value;n.nachricht=$('#nbmsg').value;
   melden('mag','Nachschub bestellt',n.nr+' · voraussichtlich '+dwt(n.liefertermin)+' · '+n.nachricht,['nb',n.id],false,empf());zurueck();return}
  if(d.nbab){const n=S.nbs.find(x=>x.id===d.nbab);n.status='abgeschlossen';save();zurueck();return}
- if(d.ausacc){S.ausg.find(x=>x.id===d.ausacc).inAccess=true;save();zurueck();return}
+ if(d.ausacc){accSetzen('aus:'+d.ausacc,accTag());save();zurueck();return}
  if(d.korr!==undefined&&isAdm()){V.korr=+d.korr;render();return}
  if(d.korrok){ausKorrigieren(d.korrok);return}
  if(d.bulk){if(d.bulk==='none'){SEL.clear();AWAHL=false}else{S.articles.forEach(a=>{if(SEL.has(a.nr))a.shop=d.bulk==='shopja'});toast(SEL.size+' Artikel '+(d.bulk==='shopja'?'ins Sortiment':'aus dem Sortiment'));save()}render();return}
@@ -3273,7 +3329,9 @@ document.addEventListener('click',async e=>{
  if(d.lorte!==undefined){const neu={};$('#lorte').value.split(/\n/).forEach(z=>{const [r,g]=z.split(':');if(!r?.trim())return;const o={};(g||'').split(',').forEach(x=>{const [k,v]=x.split('=');if(k?.trim())o[k.trim()]=Math.max(1,parseInt(v)||5)});if(!Object.keys(o).length)o.A=5;neu[r.trim()]=o});
   if(!Object.keys(neu).length){toast('Mindestens ein Raum nötig');return}S.lagerorte=neu;save();toast('Lagerorte gespeichert');render();return}
  if(d.copy){const el=document.getElementById(d.copy);try{await navigator.clipboard.writeText(el.value);toast('Kopiert')}catch(x){el.select();toast('Markiert, bitte kopieren')}return}
- if(d.markacc!==undefined){ESEL.forEach(r=>{const [t,id]=r.split(':');if(t==='order'){const o=S.orders.find(x=>x.id===id);o.status='abgeschlossen';o.inAccess=true}if(t==='aus')S.ausg.find(x=>x.id===id).inAccess=true;if(t==='nb')S.nbs.find(x=>x.id===id).status='abgeschlossen'});toast(ESEL.size+' als «in Access» markiert');ESEL.clear();save();render();return}
+ if(d.ef){EF[d.ef]=d.v;render();return}
+ if(d.accmehr!==undefined){accMehr=!accMehr;render();return}
+ if(d.acczur){accZurueckFragen(+d.acczur);return}
  // Löschen (nur Admin): einzeln von der Detail-Seite, mehrere über «Auswählen»
  if(d.del1&&isAdm()){const zur={order:'aauftraege',aus:'aaus',nb:'anb'}[d.del1.split(':')[0]];loeschFragen([d.del1],()=>go(zur));return}
  if(d.lwahl!==undefined&&isAdm()){WAHL={liste:d.lwahl==='1'?V.v:null,sel:new Set()};render();return}
@@ -3287,7 +3345,7 @@ document.addEventListener('click',async e=>{
  if(d.accalle!==undefined){accAlleFragen(d.accalle);return}
  if(d.file){if(d.ref==='access:0'&&isAdm()){S.accCsv=accOffen().map(x=>x.ref);save()}
   if(d.ref==='access:aus'&&isAdm()){S.accCsv=[...(S.accCsv||[]).filter(x=>!x.startsWith('aus:')),...accOffen('aus').map(x=>x.ref)];save()}
-  datei(d.file,d.ref==='alle:0'&&ESEL.size?'auswahl:0':d.ref);return}
+  datei(d.file,d.ref);return}
 });
 function neuerArtikel(){
  const m=document.createElement('div');m.className='modal';
@@ -3365,8 +3423,7 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='og'){const a=art(V.nr);a.ort=[$('#or').value,t.value,'1'].join('|');render()}
  if(t.dataset.af){AF[t.dataset.af]=t.value;render();return}
  if(t.classList.contains('m_gr')&&t.checked&&$('#m_shop'))$('#m_shop').checked=true;
- if(t.id==='efz'){EF.zeit=t.value;render()}if(t.id==='efa'){EF.art=t.value;render()}if(t.id==='efc'){EF.acc=t.value;render()}
- if(t.dataset.esel){t.checked?ESEL.add(t.dataset.esel):ESEL.delete(t.dataset.esel);render()}
+ if(t.id==='efks'){EF.ks=t.value;render()}if(t.id==='efvon'||t.id==='efbis'){EF[t.id.slice(2)]=t.value;render()}
  if(t.dataset.sel){const n=+t.dataset.sel;t.checked?SEL.add(n):SEL.delete(n);render()}
  if(t.id==='selall'){artFilter().forEach(a=>t.checked?SEL.add(a.nr):SEL.delete(a.nr));render()}
  if(['bl','bg','bo'].includes(t.id)&&t.value){if(!SEL.size){toast('Zuerst Artikel wählen');t.value='';return}
