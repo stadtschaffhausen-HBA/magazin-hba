@@ -24,11 +24,12 @@ button{cursor:pointer}
 .proto button{background:#333;border:0;color:#fff;border-radius:14px;padding:5px 11px;font-size:13px}
 .proto button.on{background:var(--y);color:#000;font-weight:bold}
 .proto .sp{margin-left:auto}
-@media(max-width:600px){.proto .pl{display:none}header.top img{height:28px}header.top .t{font-size:16px}header.top .s{font-size:11px}}
+@media(max-width:600px){.proto .pl{display:none}header.top .t{font-size:16px}header.top .s{font-size:11px}}
 header.top{background:#fff;border-bottom:4px solid var(--y);display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;z-index:5}
 header.top .t{font-weight:bold;font-size:18px;line-height:1.15}
 header.top .s{font-size:12px;color:var(--g)}
 header.top img{height:36px;margin-left:auto}
+@media(max-width:600px){header.top img{height:28px}}
 .back{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;line-height:1;display:grid;place-items:center;padding:0 0 3px;margin-right:4px;cursor:pointer}.back:hover{background:var(--y);border-color:var(--y)}
 .bell{position:relative;background:none;border:0;font-size:22px;padding:4px}
 .bell i,.badge{font-style:normal;background:var(--rot);color:#fff;font-size:11px;font-weight:bold;border-radius:9px;padding:1px 6px}
@@ -492,10 +493,13 @@ tr.wsel td{background:#FBE3E5}
 .schalter{flex:none;width:52px;height:30px;border-radius:15px;border:0;background:#C9C9C9;position:relative;padding:0}
 .schalter i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
 .schalter.an{background:#1E7B34}.schalter.an i{left:25px}
-.ekach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.ekach button{background:#fff;border:0;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:16px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:120px}
-.ekach .ei,.ekat .ei{font-size:26px;width:46px;height:46px;border-radius:12px;background:#F2F2F2;display:flex;align-items:center;justify-content:center;flex:none}
-.ekach b{font-size:15px;margin-top:4px}.ekach small{color:var(--g);font-size:12.5px;line-height:1.3}
+.ekat .ei,.eiz .ei{font-size:20px;width:38px;height:38px;border-radius:10px;background:#F2F2F2;display:flex;align-items:center;justify-content:center;flex:none}
+.ekat h4{margin:14px 10px 4px;font-size:11.5px;letter-spacing:.06em;color:var(--g);text-transform:uppercase}.ekat h4:first-child{margin-top:6px}
+.eil{font-size:13px;font-weight:bold;color:var(--g);margin:0 4px 7px}.eib{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);overflow:hidden;margin-bottom:16px;max-width:760px}
+.eiz{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid #EEE;background:#fff;padding:11px 14px;text-align:left;min-height:58px}.eiz:last-child{border:0}.eiz .tx{flex:1;min-width:0}.eiz b{display:block;font-size:15px}.eiz small{color:var(--g);font-size:12.5px}
+.einh>.btn2{max-width:760px}.lagr{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:14px 16px;margin-bottom:12px;max-width:760px}.lagh,.lagz{display:flex;align-items:center;gap:8px}.lagh{margin-bottom:6px}.lagh b{font-size:17px;overflow-wrap:anywhere}.lagh small{color:var(--g);flex:1;white-space:nowrap}
+.lagh button,.lagz button{border:1.5px solid #BBB;background:#fff;border-radius:9px;min-width:44px;height:44px;font-weight:bold;font-size:16px;flex:none}.lagz button:disabled{opacity:.35}.lagz{padding:7px 0;border-top:1px solid #EEE}
+.lagz .lagn{flex:1;min-width:0;border:0;padding:0;text-align:left;font-size:15px}.lagn b{display:block;overflow-wrap:anywhere}.lagn i{font-style:normal;font-size:12px;opacity:.7}.lagn small{color:var(--g);font-weight:normal;font-size:12.5px}.lagf{min-width:68px;text-align:center;font-size:14px}.lagr .hlink{margin:6px 0 0}
 .einst2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
 .ekat{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:6px;position:sticky;top:80px}
 .ekat button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;border-radius:10px;padding:8px;text-align:left;border-left:4px solid transparent}
@@ -800,9 +804,9 @@ function pushIconsKarte(){
 }
 // Seite «Push-Icon wählen» für eine Meldungsart
 function vAPushIcon(){
- const nr=V.id,art=PUSH_ARTEN.find(a=>a[0]===nr);if(!art)return shell('Push-Icon','','aeinst" data-tab="meldungen','');
+ const nr=V.id,art=PUSH_ARTEN.find(a=>a[0]===nr);if(!art)return shell('Push-Icon','','aeinst" data-tab="bild','');
  const akt=pushIconId(nr);
- return shell('Push-Icon: '+art[1],'gilt für alle Geräte','aeinst" data-tab="meldungen',PUSH_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${[1,2,3,4].map(v=>{const id=st+'/'+nr+'-'+v;
+ return shell('Push-Icon: '+art[1],'gilt für alle Geräte','aeinst" data-tab="bild',PUSH_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${[1,2,3,4].map(v=>{const id=st+'/'+nr+'-'+v;
   return `<button class="icw ${akt===id?'on':''}" data-pushiconwahl="${nr}|${id}" aria-label="${t} Variante ${v}"><img src="icons/push/${id}.png" alt="" loading="lazy"><span>Variante ${v}</span></button>`}).join('')}</div>`).join('')
   +`<h2>Ohne eigenes Bild</h2><div class="icg"><button class="icw ${akt==='aus'?'on':''}" data-pushiconwahl="${nr}|aus"><img src="${iconPfad(S.einst.icon)?iconPfad(S.einst.icon)+'.png':'icon-192.png'}" alt=""><span>App-Icon</span></button></div>`);
 }
@@ -842,15 +846,15 @@ const plusTage=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 
 /* ===== Datenstand ===== */
 // Gemeinsame Daten kommen aus dem Online-Speicher; nur Geräte-Einstellungen und Warenkörbe bleiben lokal.
-const LOKAL=['accCsv','zu','zeigeOrt','ansicht','als','hwRecent','cart','ausKopf','ausBem','ausId','ausT','ausOffen','aufKopf','aufBem','aufBez','aufTermin','shop','seq','test'];
+const LOKAL=['accCsv','zu','ansicht','als','hwRecent','cart','ausKopf','ausBem','ausId','ausT','ausOffen','aufKopf','aufBem','aufBez','aufTermin','shop','seq','test'];
 // Nutzergruppen der Besteller: {id, name, einh:[erlaubte Einheiten]}. Diese vier sind der Anfang, der Admin legt weitere an.
 const GR_START=()=>[['g1','Grün SH'],['g2','KJB'],['g3','Hauswarte Verwaltung'],['g4','Hauswarte Schulen']].map(([id,name])=>({id,name,einh:['Stk.']}));
-function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{mail:true,push:true,face:true},pdfZuo:{},gruppen:GR_START(),cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
+function leerStand(){return {v:1,articles:[],lagerorte:{'Magazin':{A:5,B:5,C:5}},ks:[],objekte:[],hw:[],users:[],orders:[],nbs:[],ausg:[],msgs:[],einst:{push:true,face:true},pdfZuo:{},gruppen:GR_START(),cart:{nb:[],aus:[]},ausKopf:null,seq:{},me:null}}
 let S=leerStand();
 try{const L=JSON.parse(localStorage.getItem(KEY)||'{}');LOKAL.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]})}catch(e){}
 S.cart=S.cart||{nb:[],aus:[]};S.cart.auf=S.cart.auf||[];S.pdfZuo=S.pdfZuo||{};
 // Standardwerte für Einstellungen
-if(S.zeigeOrt===undefined)S.zeigeOrt=false;S.ansicht=S.ansicht||'auto';
+S.ansicht=S.ansicht||'auto';
 // Speichern: lokale Teile sofort, gemeinsame Daten kurz danach online (nur was sich geändert hat)
 let syncT=null;
 const save=()=>{try{const L={};LOKAL.forEach(k=>L[k]=S[k]);localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}
@@ -894,7 +898,7 @@ async function allesLaden(){
 async function benutzerLaden(){const {data,error}=await sb.from('profiles').select('*').order('created_at');if(error)return false;S.users=(data||[]).map(u=>({...u,aktiv:u.aktiv?Date.parse(u.aktiv):0}));return true}
 // Live-Änderungen von anderen Geräten
 let liveKanal=null,renderWartet=false;
-function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq|benq)$/.test(a.id)}
+function tipptGerade(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq|benq|eanq)$/.test(a.id)}
 function liveRender(){if(tipptGerade()||document.querySelector('.modal')){renderWartet=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(renderWartet&&!tipptGerade()&&!document.querySelector('.modal')){renderWartet=false;render()}},50));
 function liveStarten(){
@@ -1423,9 +1427,6 @@ const alsAkt=()=>{const a=S.als||'';return a.startsWith('hw:')?'hw':a?'mag':'adm
 const alsEintrag=(x,ic)=>{const an=x.als!==undefined&&(S.als||'')===x.als;
  return `<button ${x.als!==undefined?`data-als="${esc(x.als)}"`:`data-go="abenutzer" data-id="${x.id}"`} class="${an?'a':''}"><span>${ic}</span><span><b>${esc(x.n)}</b><small>${esc(x.s)}</small></span>${an?'<i>✓</i>':''}</button>`};
 const alsListe=()=>alsGruppen().map(g=>`<details class="agr" name="agr" ${g.k===alsAkt()?'open':''}><summary><span>${g.ic}</span><b>${g.t}</b><em>${g.L.length}</em></summary><div>${g.L.map(x=>alsEintrag(x,g.ic)).join('')||'<p class="muted">Noch niemand.</p>'}</div></details>`).join('');
-function alsKarte(){
- return `<div class="card" style="max-width:620px"><div class="ti">Ansicht wechseln</div><p class="muted" style="margin-top:0">Gruppe öffnen, dann die Person wählen. Als Magaziner arbeitest du unter dem gewählten Namen. Mit deinem eigenen Besteller-Profil kannst du bestellen, andere Shops siehst du nur an. Zurück geht es über die gelbe Leiste oben.</p><div class="agl">${alsListe()}</div></div>`;
-}
 /* Profil-Wechsel oben im Balken (nur Admin-Konto): Gruppen Admin, Magaziner, Besteller mit allen Personen */
 function profilMenue(){
  if(!echterAdm())return '';
@@ -1644,7 +1645,7 @@ function vMAuftraege(){
  ${tab==='wartet'&&L.wartet.length?'<p class="muted">Ist fehlendes Material eingetroffen? Auftrag öffnen und «Nachlieferung richten» tippen.</p>':''}`);
 }
 function posZeile(o,p,i,edit){
- const a=artX(p.artnr),z=posZustand(p),nach=o.status==='nachrichten',ort=S.zeigeOrt;
+ const a=artX(p.artnr),z=posZustand(p),nach=o.status==='nachrichten',ort=ein('ort');
  const sym={g:'✓',t:'−',f:'✕'}[z]||'';
  let h=`<div class="r2 ${z==='g'&&!edit?'':''}">${edit?`<button class="cb ${z}" data-wahl="${z==='g'?'reset':'g'}" data-i="${i}" aria-label="ganz gerichtet">${sym}</button>`:`<span class="cb ${z}">${sym}</span>`}
  <span class="em">${artBild(a)}</span><span class="q">${p.menge}<small>${esc(p.einheit)}</small></span><span class="n">${esc(p.name)}${!p.artnr?' <span class="chip c-ger">eigener</span>':''}<small>${p.artnr||'ohne Nr.'}${ort&&a?' · <b>'+ortKurz(a.ort)+'</b>':''}${p.bem?' · '+esc(p.bem):''}${nach&&p.ger0>0?' · '+p.ger0+' schon gerichtet':''}</small></span>
@@ -1673,14 +1674,14 @@ function vMAuftrag(){
   // PC und Tablet: links die Positionen, rechts Zusammenfassung mit den Knöpfen
   const knopf=act.replace('<div class="act">','<div class="aside-act">');
   return shell('Auftrag richten',o.nr,'mauftraege',`<div class="arich"><div>${kopfM}
-  <div class="tools"><span class="muted">${nach?'Nur offene Positionen sind wählbar.':edit?'Kästchen = ganz · rechts Teil oder Fehlt':oChip(o)}</span><button class="tog ${S.zeigeOrt?'on':''}" data-ortan>📍 Lagerort</button></div>
+  <div class="tools"><span class="muted">${nach?'Nur offene Positionen sind wählbar.':edit?'Kästchen = ganz · rechts Teil oder Fehlt':oChip(o)}</span></div>
   <div class="list tight">${liste.map(([p,i])=>posZeile(o,p,i,edit)).join('')}</div>
   ${erl.length?`<p class="muted">Schon erledigt: ${erl.map(p=>p.menge+' '+esc(p.einheit)+' '+esc(p.name)).join(' · ')}</p>`:''}</div>
   <div class="card asum"><div class="nr">FORTSCHRITT</div><div class="abig">${fertig} / ${o.pos.length}</div><span class="bar"><i style="width:${fortschritt(o)}%"></i></span>
   <p style="margin:12px 0 4px">${artIcon(o)} ${kurzTag(o.termin)} · ${esc(o.besteller)}<br><span class="muted">${esc(o.nr)} · KS ${esc(o.ks)}</span></p>${aufSchritte(o)}${knopf}${info}</div></div>`);
  }
  return shell('Auftrag richten',o.nr,'mauftraege',`<div class="sum2"><span><b class="w">${esc(o.objekt)}</b><small>${o.bezug==='Abholen'?'Abholung':'Lieferung'} ${kurzTag(o.termin)} · ${esc(o.besteller)}${bemTxt(o)}</small></span><span><b>${fertig} / ${o.pos.length}</b> erledigt</span></div><div class="bar sq"><i style="width:${fortschritt(o)}%"></i></div>
- <div class="tools"><span class="muted">${nach?'Nur offene Positionen sind wählbar.':edit?'Kästchen = ganz · rechts Teil oder Fehlt':oChip(o)}</span><button class="tog ${S.zeigeOrt?'on':''}" data-ortan>📍 Lagerort</button></div>
+ <div class="tools"><span class="muted">${nach?'Nur offene Positionen sind wählbar.':edit?'Kästchen = ganz · rechts Teil oder Fehlt':oChip(o)}</span></div>
  <div class="list tight">${liste.map(([p,i])=>posZeile(o,p,i,edit)).join('')}</div>
  ${erl.length?`<p class="muted">Schon erledigt: ${erl.map(p=>p.menge+' '+esc(p.einheit)+' '+esc(p.name)).join(' · ')}</p>`:''}${info}`,act);
 }
@@ -1897,7 +1898,7 @@ function vMArtikel(){
 }
 function vMOrt(){
  const a=art(V.nr);if(!a)return vMSuche();
- const [r,g,f]=ortTeile(a.ort);const raeume=Object.keys(S.lagerorte);const rr=r||raeume[0];const regale=Object.keys(S.lagerorte[rr]);const anz=(S.lagerorte[rr]||{})[g]||5;
+ const [r,g,f]=ortTeile(a.ort);const raeume=Object.keys(S.lagerorte);const rr=S.lagerorte[r]?r:raeume[0];const regale=Object.keys(S.lagerorte[rr]);const anz=(S.lagerorte[rr]||{})[g]||5;
  return shell('Lagerort ändern',a.nr+' · '+a.name,'martikel',`
  <div class="row"><label class="f"><span>Raum</span><select id="or">${raeume.map(x=>`<option ${x===rr?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
  <label class="f"><span>Regal</span><select id="og">${regale.map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}</select></label>
@@ -2544,43 +2545,80 @@ function vAExport(){
  <div class="xs" aria-live="polite"><b>${L.length===1?'1 Eintrag':L.length+' Einträge'}</b> · ${n===1?'1 Artikelzeile':n+' Artikelzeilen'}<small>${efText()}${EF.ks&&EF.art!=='nb'?' · ohne Nachschub, er hat keine Kostenstelle':''}</small></div>
  <div class="xf"><button class="y" data-file="xlsx" data-ref="ausw:0" ${aus}>📊 Excel</button><button data-file="pdf" data-ref="ausw:0" ${aus}>📄 PDF</button></div></div></div>`);
 }
-/* Einstellungen in Kategorien: Handy/Tablet = Kacheln, jede öffnet eine eigene Seite;
-   PC = links Kategorien, rechts der Inhalt (nutzt die Breite) */
-const EINST_KAT=[['ansicht','🖥','Ansicht & Bedienung','Gerät, Lagerort beim Richten'],['meldungen','🔔','Meldungen','Mail und Push aufs Handy'],
- ['scan','📷','Scannen & QR-Codes','Scan-Knopf, QR, Strichcodes'],['lager','🗄','Lagerorte','Räume, Regale, Fächer'],['icon','🎨','App-Icon','Bild auf dem Homebildschirm'],
- ['wechseln','🔄','Ansicht wechseln','Admin, Magaziner, Besteller'],['konto','👤','Mein Konto','PIN, Face ID, Abmelden']];
+/* Einstellungen in zwei Gruppen: «Ich und dieses Gerät» und «Gilt für alle».
+   Handy/Tablet = Liste, jede Zeile öffnet eine eigene Seite; PC = links die Liste, rechts der Inhalt */
+const mz=(n,e,m)=>n+' '+(n===1?e:m);
+const EINST_GRP=[['Ich und dieses Gerät',[['konto','👤','Mein Konto',()=>'PIN, Face ID, Abmelden'],['geraet','📱','Dieses Gerät',()=>'Push, Darstellung']]],
+ ['Gilt für alle',[['mag','📦','Magaziner',()=>'Lagerort, Scannen, Strichcodes'],['lager','🗄','Lagerorte',()=>{const R=Object.values(S.lagerorte);return mz(R.length,'Raum','Räume')+', '+mz(R.reduce((n,g)=>n+Object.keys(g).length,0),'Regal','Regale')}],['bild','🎨','Bilder',()=>'App-Icon, Push-Bilder']]]];
+const EINST_KAT=EINST_GRP.flatMap(g=>g[1]);
+let eanQ='';// Suche in den gelernten Strichcodes
+const eanAlle=()=>S.articles.flatMap(a=>eanListe(a).map(e=>({a,e}))).sort((x,y)=>(y.e.t||0)-(x.e.t||0));
+const einstKarte=(t,h)=>`<div class="card"><div class="ti">${t}</div>${h}</div>`;
+// Eine Zeile mit Schalter; attr sagt, was beim Antippen passiert
+const einstZeile=(t,u,an,attr)=>`<div class="set"><span><b>${t}</b><br><span class="muted">${u}</span></span><button class="schalter ${an?'an':''}" ${attr} role="switch" aria-checked="${!!an}" aria-label="${t}"><i></i></button></div>`;
 function einstInhalt(k){
- const sw=(x,v)=>`<button class="${(S.ansicht||'auto')===x?'on':''}" data-ansicht="${x}">${v}</button>`;
- const tg=(x,t,u)=>`<div class="set"><span><b>${t}</b>${u?'<br><span class="muted">'+u+'</span>':''}</span><button class="chip ${S.einst[x]?'c-ger':'c-neu'}" data-einst="${x}" style="border:0">${S.einst[x]?'Ein':'Aus'}</button></div>`;
- const tg2=(x,t,u)=>`<div class="set"><span><b>${t}</b>${u?'<br><span class="muted">'+u+'</span>':''}</span><button class="schalter ${ein(x)?'an':''}" data-ein2="${x}" role="switch" aria-checked="${ein(x)}" aria-label="${t}"><i></i></button></div>`;
- const karte=(t,h)=>`<div class="card"><div class="ti">${t}</div>${h}</div>`;
- if(k==='ansicht')return karte('Ansicht & Bedienung',`<div class="set" style="border-top:0"><span><b>Ansicht</b><br><span class="muted">gilt für dieses Gerät · jetzt: ${({pc:'PC',tablet:'Tablet',handy:'Handy'})[modus()]}</span></span><span class="sw">${sw('auto','Auto')}${sw('pc','PC')}${sw('tablet','Tablet')}${sw('handy','Handy')}</span></div>
- <div class="set"><span><b>Lagerort beim Richten anzeigen</b><br><span class="muted">Standard für den Magaziner</span></span><button class="chip ${S.zeigeOrt?'c-ger':'c-neu'}" data-ortan style="border:0">${S.zeigeOrt?'Ein':'Aus'}</button></div>`);
- if(k==='meldungen')return karte('Meldungen',tg('mail','Meldungen per Mail','mit PDF, Excel, CSV'))+pushKarte()+pushIconsKarte()+'<p class="muted">Mail folgt im nächsten Schritt. Push wird pro Gerät eingeschaltet (hier oder unter 🔔 Meldungen).</p>';
- if(k==='scan'){const L=S.articles.flatMap(a=>eanListe(a).map(e=>({a,e}))).sort((x,y)=>(y.e.t||0)-(x.e.t||0));
-  return karte('Scannen & QR-Codes',`<div style="margin-top:-4px"></div>${tg2('scan','📷 Scan-Knopf für Magaziner','in Ausgabe, Nachschub und Suche')}${tg2('qr','▦ QR-Code beim Artikel anzeigen','auf der Artikelseite des Magaziners')}${tg2('alleArtikel','📚 Auch Artikel ausserhalb des Sortiments','in Ausgabe und Nachschub suchen und wählen')}${tg2('eanMag','🏷 Magaziner ordnet Strichcodes zu','Aus: nur der Admin ordnet unbekannte Strichcodes zu')}
-  <p class="muted" style="margin-bottom:0">QR-Listen und Etiketten druckst du unter <button class="linkbtn" data-go="aartikel">Artikel & Sortiment</button>.</p>`)
-  +karte('Gelernte Strichcodes · '+L.length,L.length?`<div class="list tight">${L.map(({a,e})=>`<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${esc(e.c)} · ${esc(e.von||'–')}${e.t?' · '+dch(e.t):''}</small></span><button class="att" data-eandel="${a.nr}|${esc(e.c)}" aria-label="Strichcode entfernen">✕</button></div>`).join('')}</div>`:'<p class="muted" style="margin:0">Noch keine. Sie entstehen beim Scannen: Einen unbekannten Strichcode ordnet man einmal einem Artikel zu.</p>')}
- if(k==='lager')return karte('Lagerorte',`<p class="muted" style="margin-top:0">Pro Zeile ein Raum, dann Doppelpunkt, dann die Regale mit Anzahl Fächern. Beispiel: <code>Magazin 1: A=5, B=5, C=3</code></p>
- <textarea id="lorte" rows="6" class="code" style="height:auto">${esc(Object.entries(S.lagerorte).map(([r,g])=>r+': '+Object.entries(g).map(([x,v])=>x+'='+v).join(', ')).join('\n'))}</textarea>
- <button class="btn" data-lorte>Lagerorte speichern</button>`);
- if(k==='icon')return karte('App-Icon',`<div class="set" style="border-top:0"><span><b>Aktuelles Icon</b><br><span class="muted">für alle Geräte · ${esc(iconTitel(S.einst.icon))}</span></span><img src="${iconPfad(S.einst.icon)?iconPfad(S.einst.icon)+'.png':'icon-192.png'}" alt="" class="icv"></div><button class="btn2" data-go="aicon">Icon wählen</button>`);
- if(k==='wechseln')return alsKarte();
- return karte('Mein Konto',`<div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · Admin</div>${tg('face','Face ID','am Handy bei jedem Öffnen')}${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button>`);
+ const tg=(x,t,u)=>einstZeile(t,u,ein(x),`data-ein2="${x}"`);
+ if(k==='geraet'){const sw=(x,v)=>`<button class="${(S.ansicht||'auto')===x?'on':''}" data-ansicht="${x}">${v}</button>`;
+  return pushKarte()+einstKarte('Darstellung',`<div class="set" style="border-top:0"><span><b>Ansicht</b><br><span class="muted">jetzt: ${({pc:'PC',tablet:'Tablet',handy:'Handy'})[modus()]}</span></span><span class="sw">${sw('auto','Auto')}${sw('pc','PC')}${sw('tablet','Tablet')}${sw('handy','Handy')}</span></div>`)}
+ if(k==='mag')return einstKarte('Magaziner',tg('ort','Lagerort beim Richten','zeigt Raum, Regal und Fach')+tg('scan','Scan-Knopf','in Ausgabe, Nachschub und Suche')+tg('qr','QR-Code beim Artikel','auf der Artikelseite')+tg('alleArtikel','Artikel ausserhalb des Sortiments','in Ausgabe und Nachschub suchen und wählen')+tg('eanMag','Magaziner ordnet Strichcodes zu','Aus: nur der Admin ordnet unbekannte zu'))
+  +`<div class="eib"><button class="eiz" data-go="aeinst" data-tab="ean"><span class="ei">🏷</span><span class="tx"><b>Gelernte Strichcodes</b><small>${eanAlle().length} gespeichert, durchsuchen und entfernen</small></span><span>›</span></button></div>`;
+ if(k==='ean'){const A=eanAlle(),q=eanQ.trim().toLowerCase(),L=A.filter(({a,e})=>!q||(a.name+' '+a.nr+' '+e.c+' '+(e.von||'')).toLowerCase().includes(q)),P=seite('ean',L,q);
+  return A.length?`<div class="atb"><label class="asrch"><span>🔍</span><input id="eanq" value="${esc(eanQ)}" placeholder="Artikel, Nummer oder Strichcode …" aria-label="Strichcodes durchsuchen"></label></div>
+  ${L.length?`<div class="list tight">${P.teil.map(({a,e})=>`<div class="al"><span class="em">${artBild(a)}</span><span class="n"><b>${esc(a.name)}</b><small>${esc(e.c)} · ${esc(e.von||'–')}${e.t?' · '+dch(e.t):''}</small></span><button class="att" data-eandel="${a.nr}|${esc(e.c)}" aria-label="Strichcode ${esc(e.c)} entfernen">✕</button></div>`).join('')}</div>${P.nav}`:'<div class="card muted">Nichts gefunden.</div>'}`
+  :'<div class="card muted">Noch keine. Sie entstehen beim Scannen: Einen unbekannten Strichcode ordnet man einmal einem Artikel zu.</div>'}
+ if(k==='lager')return lagKarte();
+ if(k==='bild')return einstKarte('App-Icon',`<div class="set" style="border-top:0"><span><b>${esc(iconTitel(S.einst.icon))}</b><br><span class="muted">Bild auf dem Homebildschirm</span></span><img src="${iconPfad(S.einst.icon)?iconPfad(S.einst.icon)+'.png':'icon-192.png'}" alt="" class="icv"></div><button class="btn2" data-go="aicon">Icon wählen</button>`)+pushIconsKarte();
+ return einstKarte('Mein Konto',`<div class="nr">Angemeldet als</div><div class="ti">${esc(me()?.name||'')} · Admin</div>${einstZeile('Face ID','am Handy bei jedem Öffnen',S.einst.face,'data-einst="face"')}${pinKarte(me())}<button class="btn2" data-abmelden>Abmelden</button>`);
 }
 function vAEinst(){
- const k=V.tab;
- if(modus()==='pc'){const akt=EINST_KAT.some(x=>x[0]===k)?k:'ansicht';
-  return shell('Einstellungen',EINST_KAT.find(x=>x[0]===akt)[2],null,`<div class="einst2"><nav class="ekat" aria-label="Kategorien">${EINST_KAT.map(x=>`<button data-go="aeinst" data-tab="${x[0]}" class="${akt===x[0]?'on':''}"><span class="ei">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('')}</nav><div class="einh">${einstInhalt(akt)}</div></div>`)}
+ const k=V.tab,pc=modus()==='pc';
+ const knopf=(x,cl)=>`<button class="${cl}" data-go="aeinst" data-tab="${x[0]}"><span class="ei">${x[1]}</span><span class="tx"><b>${x[2]}</b><small>${x[3]()}</small></span>${pc?'':'<span>›</span>'}</button>`;
+ if(pc){const akt=k==='ean'?'mag':EINST_KAT.some(x=>x[0]===k)?k:'konto';
+  return shell('Einstellungen',k==='ean'?'Gelernte Strichcodes':EINST_KAT.find(x=>x[0]===akt)[2],k==='ean'?'aeinst" data-tab="mag':null,`<div class="einst2"><nav class="ekat" aria-label="Kategorien">${EINST_GRP.map(([g,L])=>`<h4>${g}</h4>${L.map(x=>knopf(x,akt===x[0]?'on':'')).join('')}`).join('')}</nav><div class="einh">${einstInhalt(k==='ean'?k:akt)}</div></div>`)}
+ if(k==='ean')return shell('Gelernte Strichcodes','Einstellungen','aeinst" data-tab="mag',einstInhalt(k));
  const kat=EINST_KAT.find(x=>x[0]===k);
- if(!kat)return shell('Einstellungen','Kategorie wählen',null,`<div class="ekach">${EINST_KAT.map(x=>`<button data-go="aeinst" data-tab="${x[0]}"><span class="ei">${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`);
- return shell(kat[2],'Einstellungen','aeinst',einstInhalt(kat[0]));
+ if(!kat)return shell('Einstellungen','',null,EINST_GRP.map(([g,L])=>`<div class="eil">${g}</div><div class="eib">${L.map(x=>knopf(x,'eiz')).join('')}</div>`).join(''));
+ return shell(kat[2],EINST_GRP.find(g=>g[1].includes(kat))[0],'aeinst',einstInhalt(k));
 }
+/* Lagerorte: Räume, Regale und Fächer antippen. Artikel merken sich 'Raum|Regal|Fach' und wandern beim Umbenennen mit */
+const lagSort=o=>Object.keys(o).sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
+const lagArt=(r,g)=>S.articles.filter(a=>{const t=ortTeile(a.ort);return t[0]===r&&(g===undefined||t[1]===g)});
+function lagKarte(){
+ return lagSort(S.lagerorte).map(r=>{const G=S.lagerorte[r];
+  return `<div class="lagr"><div class="lagh"><b>${esc(r)}</b><small>${lagArt(r).length} Artikel</small><button data-lag="raum" data-r="${esc(r)}" aria-label="${esc(r)} bearbeiten">✏️</button><button data-lag="raumweg" data-r="${esc(r)}" aria-label="${esc(r)} löschen">🗑</button></div>
+  ${lagSort(G).map(g=>{const x=`data-r="${esc(r)}" data-g="${esc(g)}"`;return `<div class="lagz"><button class="lagn" data-lag="regal" ${x} aria-label="Regal ${esc(g)} bearbeiten"><b>Regal ${esc(g)} <i>✏️</i></b><small>${lagArt(r,g).length} Artikel</small></button><button data-lag="minus" ${x} aria-label="Regal ${esc(g)}: ein Fach weniger" ${G[g]<2?'disabled':''}>−</button><span class="lagf"><b>${G[g]}</b> ${G[g]===1?'Fach':'Fächer'}</span><button data-lag="plus" ${x} aria-label="Regal ${esc(g)}: ein Fach mehr">＋</button></div>`}).join('')}
+  <button class="hlink" data-lag="regalneu" data-r="${esc(r)}">＋ Regal</button></div>`}).join('')+'<button class="btn2" data-lag="raumneu">＋ Raum hinzufügen</button>';
+}
+// Fenster für einen Namen; pruefen(name) gibt einen Fehlertext oder speichert und gibt nichts zurück
+function lagName(titel,wert,knopf,pruefen,weg){
+ const m=kleinDialog(`<div class="ti">${esc(titel)}</div><label class="f"><span>Name</span><input id="lagin" maxlength="30" autocomplete="off" value="${esc(wert)}"></label><div class="rfehl" id="lagfehl" role="alert"></div><button class="btn" data-ok>${knopf}</button>${weg?`<button class="btn2" data-weg style="color:var(--rot)">🗑 ${weg[0]}</button>`:''}`),i=m.querySelector('#lagin');
+ const ok=()=>{const n=i.value.trim().replace(/\s+/g,' '),f=!n?'Bitte einen Namen eingeben.':n.includes('|')?'Das Zeichen | ist nicht erlaubt.':pruefen(n);if(f){m.querySelector('#lagfehl').textContent=f;return}m.remove()};
+ m.querySelector('[data-ok]').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()};if(weg)m.querySelector('[data-weg]').onclick=()=>{m.remove();weg[1]()};i.focus();i.select()}
+const lagDoppelt=(o,n,alt)=>Object.keys(o).some(x=>x!==alt&&x.toLowerCase()===n.toLowerCase());
+const lagNeuName=(o,alt,neu)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k===alt?neu:k,v]));
+function lagFertig(t){save();render();toast(t)}
+function lagLoeschen(r,g){
+ const raum=g===undefined,o=raum?S.lagerorte:S.lagerorte[r],A=lagArt(r,g),was=raum?r:'Regal '+g+' in '+r;
+ if(Object.keys(o).length<2){toast(raum?'Mindestens ein Raum muss bleiben':'Mindestens ein Regal muss bleiben. Du kannst den ganzen Raum löschen.');return}
+ if(!confirm(was+' löschen?\n\n'+(A.length?mz(A.length,'Artikel verliert','Artikel verlieren')+' den Lagerort.':'Es liegen keine Artikel dort.')))return;
+ A.forEach(a=>a.ort='');delete o[raum?r:g];lagFertig(was+' gelöscht')}
+function lagKlick(d){
+ if(!isAdm())return;const {lag:k,r,g}=d,G=S.lagerorte[r];
+ if(k==='raumneu')return lagName('Neuer Raum','','＋ Hinzufügen',n=>{if(lagDoppelt(S.lagerorte,n))return 'Diesen Raum gibt es schon.';S.lagerorte[n]={A:4};lagFertig('✓ '+n+' mit Regal A angelegt')});
+ if(!G)return;
+ if(k==='raumweg')return lagLoeschen(r);
+ if(k==='raum')return lagName('Raum umbenennen',r,'✓ Speichern',n=>{if(lagDoppelt(S.lagerorte,n,r))return 'Diesen Raum gibt es schon.';const A=lagArt(r);S.lagerorte=lagNeuName(S.lagerorte,r,n);A.forEach(a=>{const t=a.ort.split('|');t[0]=n;a.ort=t.join('|')});lagFertig('✓ Gespeichert')});
+ if(k==='regalneu'){const frei=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(x=>!lagDoppelt(G,x))||'';return lagName('Neues Regal in '+r,frei,'＋ Hinzufügen',n=>{if(lagDoppelt(G,n))return 'Dieses Regal gibt es schon.';G[n]=4;lagFertig('✓ Regal '+n+' angelegt')})}
+ if(!(g in G))return;
+ if(k==='regal')return lagName('Regal in '+r+' umbenennen',g,'✓ Speichern',n=>{if(lagDoppelt(G,n,g))return 'Dieses Regal gibt es schon.';const A=lagArt(r,g);S.lagerorte[r]=lagNeuName(G,g,n);A.forEach(a=>{const t=a.ort.split('|');t[1]=n;a.ort=t.join('|')});lagFertig('✓ Gespeichert')},['Regal löschen',()=>lagLoeschen(r,g)]);
+ if(k==='plus')G[g]++;
+ if(k==='minus'){if(G[g]<2)return;const n=lagArt(r,g).filter(a=>+ortTeile(a.ort)[2]>=G[g]).length;if(n){toast('In Fach '+G[g]+(n===1?' liegt noch 1 Artikel':' liegen noch '+n+' Artikel')+'. Zuerst umräumen.');return}G[g]--}
+ save();render()}
 function iconTitel(id){if(!iconPfad(id))return 'Standard';const [st,nr]=id.split('/');return ICON_STILE.find(x=>x[0]===st)[1]+' · '+stilNamen(st)[+nr-1]}
 // Seite «App-Icon wählen»: alle Icons nach Stil
 function vAIcon(){
  const akt=S.einst.icon||'';
- return shell('App-Icon wählen','gilt für alle Geräte','aeinst" data-tab="icon',ICON_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${stilNamen(st).map((n,i)=>{const id=st+'/'+String(i+1).padStart(2,'0');
+ return shell('App-Icon wählen','gilt für alle Geräte','aeinst" data-tab="bild',ICON_STILE.map(([st,t])=>`<h2>${t}</h2><div class="icg">${stilNamen(st).map((n,i)=>{const id=st+'/'+String(i+1).padStart(2,'0');
   return `<button class="icw ${akt===id?'on':''}" data-iconwahl="${id}" aria-label="${t} ${n}"><img src="icons/${id}.png" alt="" loading="lazy"><span>${n}</span></button>`}).join('')}</div>`).join('')
  +`<p class="muted" style="margin-top:16px">📱 iPhone: Ein Icon, das schon auf dem Homebildschirm liegt, ändert sich nicht von selbst. App dort löschen, die Seite in Safari öffnen und über Teilen › «Zum Home-Bildschirm» neu hinzufügen.</p>`);
 }
@@ -2753,7 +2791,7 @@ function render(){
  if(S.me&&!isAdm()&&!istHw()&&V.v[0]==='a')V={v:'mstart'};
  const fokus=document.activeElement?.id,pos=document.activeElement?.selectionStart;
  $('#app').innerHTML=(VIEWS[V.v]||vLogin)()+(V.m&&isAdm()?vMaske():'');nachObenPruefen();badgeSetzen();
- if(fokus&&/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq|benq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
+ if(fokus&&/^(listq|suchq|afq|hwq|aufq|bzq|shopq|histq|nbq|ausq|benq|eanq)$/.test(fokus)&&document.getElementById(fokus)){const el=document.getElementById(fokus);el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}
  if(window.QRCode)document.querySelectorAll('[data-qrbild]').forEach(el=>{try{el.innerHTML=`<img src="${qrBild(el.dataset.qrbild,220)}" alt="QR-Code">`}catch(e){}});
  setTimeout(artLinkPruefen,0);
  const q=$('#qr');if(q&&window.QRCode){try{new QRCode(q,{text:$('#ulink').value,width:160,height:160})}catch(e){q.textContent='QR-Code'}}
@@ -3185,7 +3223,6 @@ document.addEventListener('click',async e=>{
  // Richten
  if(d.pushiconwahl){const [nr,id]=d.pushiconwahl.split('|');if(id!=='aus'&&!pushIconPfad(id))return;S.einst.pushIcons={...(S.einst.pushIcons||{}),[nr]:id};save();toast('✓ Push-Icon gespeichert');render();return}
  if(d.iconwahl){if(!iconPfad(d.iconwahl))return;S.einst.icon=d.iconwahl;save();iconAnwenden(d.iconwahl);toast('✓ App-Icon: '+iconTitel(d.iconwahl));render();return}
- if(d.ortan!==undefined){S.zeigeOrt=!S.zeigeOrt;save();render();return}
  if(d.wahl){const o=S.orders.find(x=>x.id===V.id),p=o.pos[+d.i],min=p.ger0||0;
   if(d.wahl==='reset'){p.ger=o.status==='nachrichten'?min:null;if(o.status!=='nachrichten')p.grund=''}
   else if(d.wahl==='g'){p.ger=p.menge;p.grund=''}
@@ -3326,8 +3363,7 @@ document.addEventListener('click',async e=>{
  if(d.zugang){b.disabled=true;const r=await zugangFn({aktion:'erstellen',user_id:d.zugang});if(!r){b.disabled=false;return}ZUGANG[d.zugang]={link:zugangLink(r.token),bis:r.gueltig_bis};await benutzerLaden();go('abenutzer',{id:d.zugang});return}
  if(d.permail){const z=ZUGANG[d.permail],u=S.users.find(x=>x.id===d.permail);if(!z)return;location.href='mailto:?subject='+encodeURIComponent('Zugang Magazin HBA')+'&body='+encodeURIComponent('Hallo '+(u?.name||'')+'\n\nMit diesem Link richtest du dein Handy für die App «Magazin HBA» ein. Er ist einmal verwendbar und gültig bis '+dch(z.bis)+' '+zeit(z.bis)+'.\n\n'+z.link+'\n\nTipp: Danach in Safari «Teilen › Zum Home-Bildschirm» wählen.\n');return}
  if(d.bestdl){const n=S.nbs.find(x=>x.id===d.bestdl);if(!n?.bestPfad){toast('Datei nicht vorhanden');return}const w=window.open('','_blank');const {data,error}=await sb.storage.from('dateien').createSignedUrl(n.bestPfad,600);if(error){w?.close();toast('Datei nicht erreichbar');return}if(w)w.location=data.signedUrl;else location.href=data.signedUrl;return}
- if(d.lorte!==undefined){const neu={};$('#lorte').value.split(/\n/).forEach(z=>{const [r,g]=z.split(':');if(!r?.trim())return;const o={};(g||'').split(',').forEach(x=>{const [k,v]=x.split('=');if(k?.trim())o[k.trim()]=Math.max(1,parseInt(v)||5)});if(!Object.keys(o).length)o.A=5;neu[r.trim()]=o});
-  if(!Object.keys(neu).length){toast('Mindestens ein Raum nötig');return}S.lagerorte=neu;save();toast('Lagerorte gespeichert');render();return}
+ if(d.lag){lagKlick(d);return}
  if(d.copy){const el=document.getElementById(d.copy);try{await navigator.clipboard.writeText(el.value);toast('Kopiert')}catch(x){el.select();toast('Markiert, bitte kopieren')}return}
  if(d.ef){EF[d.ef]=d.v;render();return}
  if(d.accmehr!==undefined){accMehr=!accMehr;render();return}
@@ -3395,6 +3431,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='nbq'){NBQ=t.value;render()}
  if(t.id==='ausq'){AUSQ=t.value;render()}
  if(t.id==='histq'){HI.q=t.value;render()}
+ if(t.id==='eanq'){eanQ=t.value;render()}
  if(t.id==='ausbem')S.ausBem=t.value;
 });
 document.addEventListener('change',async e=>{const t=e.target;
